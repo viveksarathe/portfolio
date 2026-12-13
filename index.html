@@ -1,73 +1,136 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Vivek Sarathe · Ember Bay</title>
-    <meta
-      name="description"
-      content="Explore Vivek Sarathe’s full-stack projects in an interactive island portfolio."
-    />
-    <link rel="stylesheet" href="island.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
-        }
-      }
-    </script>
-  </head>
-  <body>
-    <main>
-      <canvas
-        id="sea"
-        tabindex="0"
-        aria-label="Ember Bay. Drag to rotate, scroll to zoom, or choose a landmark."
-      ></canvas>
-      <div id="labels"></div>
-      <header>
-        <button class="identity panel" id="bio">
-          <img src="avatar.png" alt="" /><span
-            >Vivek Sarathe<small>Full-stack developer</small></span
-          >
-        </button>
-        <nav class="panel">
-          <button id="world" aria-pressed="true">World</button
-          ><button id="walk" aria-pressed="false">Adventure</button
-          ><button id="resume">Recruiter</button>
-        </nav>
-        <div class="panel settings">
-          <button id="time" aria-label="Change time of day">☀ Day</button
-          ><button id="sound" aria-label="Toggle music" aria-pressed="false">
-            ♫
-          </button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vivek Sarathe’s competitive programming results, full-stack projects, and playable Ember Bay portfolio.">
+  <title>Vivek Sarathe · Developer Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script type="module" src="portfolio.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="wordmark" href="./">VIVEK SARATHE</a>
+      <nav aria-label="Main navigation">
+        <a href="#codeforces">Codeforces</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/viveksarathe">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="eyebrow">Builder &amp; competitive programmer</p>
+        <h1 id="intro">Vivek<br> Sarathe</h1>
+        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <strong>1,230</strong>.</p>
+        <div class="actions">
+          <a class="button solid" href="#codeforces">Codeforces stats</a>
+          <a class="button" href="#projects">View projects</a>
         </div>
-      </header>
-      <div class="tools panel">
-        <button id="plus" aria-label="Zoom in">+</button
-        ><button id="minus" aria-label="Zoom out">−</button
-        ><button id="reset" aria-label="Reset camera" title="Reset camera">
-          ◎</button
-        ><button id="full" aria-label="Fullscreen">⛶</button>
       </div>
-      <div class="island panel">
-        <b>Ember Bay</b><small id="progress">0 / 6 places visited</small>
+      <a class="world-card" href="ember-bay.html">
+        <img src="ember-cover.webp" alt="" width="410" height="315" fetchpriority="high">
+        <span><strong>Explore Ember Bay</strong><small>Playable 3D portfolio</small></span>
+      </a>
+    </section>
+
+    <section id="codeforces" class="section" aria-labelledby="cf-title">
+      <div class="section-header">
+        <div><p class="eyebrow">Competitive programming</p><h2 id="cf-title">Codeforces</h2></div>
+        <a href="https://codeforces.com/profile/Viveksarathe">Viveksarathe</a>
       </div>
-      <button id="all" class="panel red">View projects</button>
-      <div id="guide" class="panel">Drag to rotate · Select a landmark</div>
-      <div id="pad" hidden>
-        <button data-key="w">▲</button><button data-key="a">◀︎</button
-        ><button data-key="s">▼</button><button data-key="d">▶︎</button>
+      <dl class="metrics">
+        <div><dt>Peak rating</dt><dd>1,230 <small>Pupil</small></dd></div>
+        <div><dt>Latest contest rating</dt><dd>1,169</dd></div>
+        <div><dt>Problems solved</dt><dd>628</dd></div>
+        <div><dt>Contests recorded</dt><dd>37</dd></div>
+      </dl>
+      <div class="trend box">
+        <div class="trend-header">
+          <div><h3>Rating history</h3><p>Last 12 contests in this snapshot</p></div>
+          <a href="https://codeforces.com/contests/with/Viveksarathe">Full results</a>
+        </div>
+        <div class="chart" id="rating-chart" hidden></div>
+        <details>
+          <summary>View contest ratings</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Contest</th><th scope="col">Date</th><th scope="col">Rating</th></tr></thead>
+              <tbody id="rating-data">
+                <tr><td>Round 1125</td><td><time datetime="2026-10-07">Oct 7</time></td><td>1092</td></tr>
+                <tr><td>DeepInfra Round 1</td><td><time datetime="2026-10-10">Oct 10</time></td><td>1106</td></tr>
+                <tr><td>Round 1127</td><td><time datetime="2026-10-11">Oct 11</time></td><td>1103</td></tr>
+                <tr><td>Educational Round 195</td><td><time datetime="2026-10-14">Oct 14</time></td><td>1107</td></tr>
+                <tr><td>Round 1131</td><td><time datetime="2026-10-31">Oct 31</time></td><td>1073</td></tr>
+                <tr><td>Round 1132</td><td><time datetime="2026-11-06">Nov 6</time></td><td>1003</td></tr>
+                <tr><td>Round 1134</td><td><time datetime="2026-11-12">Nov 12</time></td><td>1077</td></tr>
+                <tr><td>Round 1135</td><td><time datetime="2026-11-15">Nov 15</time></td><td>1148</td></tr>
+                <tr><td>Round 1136</td><td><time datetime="2026-11-21">Nov 21</time></td><td>1188</td></tr>
+                <tr><td>Round 1137</td><td><time datetime="2026-11-22">Nov 22</time></td><td>1201</td></tr>
+                <tr><td>Round 1138</td><td><time datetime="2026-11-27">Nov 27</time></td><td>1230</td></tr>
+                <tr><td>Round 1140</td><td><time datetime="2026-12-11">Dec 11</time></td><td>1169</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
-      <dialog>
-        <form method="dialog"><button aria-label="Close">×</button></form>
-        <section id="content"></section>
-      </dialog>
-    </main>
-    <noscript
-      >Vivek Sarathe · Full-stack developer.
-      <a href="https://github.com/viveksarathe">GitHub</a></noscript
-    >
-    <script type="module" src="main.js"></script>
-  </body>
+      <p class="source">Codeforces snapshot · 13 Dec 2026</p>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="project-title">
+      <div class="section-header">
+        <div><p class="eyebrow">Selected work</p><h2 id="project-title">Projects</h2></div>
+        <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
+      </div>
+      <div class="projects">
+        <article class="box project commerce">
+          <p class="eyebrow">Live storefront · Sole developer</p>
+          <h3>Sahuji Papad</h3>
+          <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
+          <p class="stack">React · Express · MongoDB · Razorpay</p>
+          <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+        </article>
+        <article class="box project recovery">
+          <p class="eyebrow">Backend reliability · Team project</p>
+          <h3>DevForge Recovery Console</h3>
+          <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
+          <p class="stack">Python · Crash recovery · Key rotation</p>
+          <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+        </article>
+        <article class="box project rendering">
+          <p class="eyebrow">Interactive web · 3D</p>
+          <h3>Ember Bay</h3>
+          <p>Explore a voxel island on foot or jump straight to a project. The world has day and night lighting and a software renderer for browsers without WebGL.</p>
+          <p class="stack">JavaScript · Three.js · Canvas</p>
+          <div class="project-links"><a href="ember-bay.html">Play Ember Bay</a><a href="https://github.com/viveksarathe/portfolio">Source</a></div>
+        </article>
+        <article class="box project ai">
+          <p class="eyebrow">Applied AI · Team prototype</p>
+          <h3>YAML Multi-Agent Engine</h3>
+          <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
+          <p class="stack">Python · YAML · ChromaDB · MCP</p>
+          <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section github" aria-labelledby="gh-title">
+      <div class="section-header">
+        <div><p class="eyebrow">Public development</p><h2 id="gh-title">GitHub activity</h2></div>
+        <a href="https://github.com/viveksarathe">GitHub profile</a>
+      </div>
+      <dl class="metrics github-metrics">
+        <div><dt>Contributions in the preceding year</dt><dd>422</dd></div>
+        <div><dt>Active weeks out of 52</dt><dd>32</dd></div>
+      </dl>
+      <p class="source">ShowProof report snapshot · 13 Dec 2026</p>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Vivek Sarathe · Bengaluru</span>
+    <div><a href="https://www.linkedin.com/in/viveksarathe/">LinkedIn</a><a href="mailto:senv9098@gmail.com">Email</a></div>
+  </footer>
+</body>
 </html>
