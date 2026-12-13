@@ -403,3 +403,32 @@ header button:hover,
     padding: 4px 5px;
   }
 }
+
+#guide:has(#inspect:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 4px;
+}
+#inspect {
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 44px;
+  padding-inline: 12px;
+}
+@media (max-width: 900px) {
+  #pad:not([hidden]), #all, .island {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .tools {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  #guide {
+    bottom: calc(154px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px) {
+  header nav { gap: 0; white-space: nowrap; }
+  header nav button, header nav .home-link { padding-inline: 8px; }
+  #pad:not([hidden]) { left: 12px; }
+}

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Vivek Sarathe · Ember Bay</title>
     <meta
       name="description"
@@ -59,10 +59,15 @@
         <b>Ember Bay</b><small id="progress">0 / 6 places visited</small>
       </div>
       <button id="all" class="panel red">View projects</button>
-      <div id="guide" class="panel">Drag to rotate · Select a landmark</div>
-      <div id="pad" hidden>
-        <button data-key="w">▲</button><button data-key="a">◀︎</button
-        ><button data-key="s">▼</button><button data-key="d">▶︎</button>
+      <div id="guide" class="panel">
+        <span id="guide-text">Drag to rotate · Select a landmark</span>
+        <button id="inspect" type="button" hidden>Inspect</button>
+      </div>
+      <div id="pad" role="group" aria-label="Move player" hidden>
+        <button type="button" data-key="w" aria-label="Move up">▲</button>
+        <button type="button" data-key="a" aria-label="Move left">◀︎</button>
+        <button type="button" data-key="s" aria-label="Move down">▼</button>
+        <button type="button" data-key="d" aria-label="Move right">▶︎</button>
       </div>
       <dialog>
         <form method="dialog"><button aria-label="Close">×</button></form>
