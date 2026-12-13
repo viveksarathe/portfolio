@@ -147,6 +147,7 @@ async function launch() {
   const renderer = gl
     ? new T.WebGLRenderer({ canvas, context: gl, antialias: true })
     : (await import("./software.js")).softwareRenderer(canvas);
+  canvas.dataset.renderer = gl ? "webgl" : "software";
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -310,8 +311,9 @@ async function launch() {
     button.onpointerdown = (e) => {
       button.setPointerCapture(e.pointerId);
       keys.add(button.dataset.key);
+      move(0.08);
     };
-    button.onlostpointercapture = () => keys.delete(button.dataset.key);
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = () => keys.delete(button.dataset.key);
     button.onclick = (e) => {
       if (e.detail === 0) move(0.12, button.dataset.key);
     };
@@ -343,8 +345,9 @@ async function launch() {
   }
   let last = 0;
   renderer.shadowMap.needsUpdate = true;
-  const guide = get("guide");
-  guide.onclick = () => {
+  const guideText = get("guide-text");
+  const inspect = get("inspect");
+  inspect.onclick = () => {
     if (adventure && nearby) openPlace(nearby);
   };
   function frame(now) {
@@ -390,13 +393,12 @@ async function launch() {
       if (Math.abs(point.x) > 1.04) pin.hidden = true;
       pin.style.top = (1 - point.y) * 50 + "%";
     });
-    const message = adventure
-      ? nearby
-        ? "Inspect " + get(nearby).textContent + " · Enter"
-        : "Move with WASD or the D-pad"
-      : "Drag to rotate · Select a landmark";
-    guide.style.cursor = adventure && nearby ? "pointer" : "default";
-    if (guide.textContent !== message) guide.textContent = message;
+    const canInspect = adventure && Boolean(nearby);
+    const message = canInspect ? get(nearby).textContent
+      : adventure ? "Move with WASD or the D-pad"
+        : "Drag to rotate · Select a landmark";
+    inspect.hidden = !canInspect;
+    if (guideText.textContent !== message) guideText.textContent = message;
     renderer.render(scene, camera);
   }
   renderer.setAnimationLoop(frame);
@@ -406,6 +408,6 @@ launch().catch((error) => {
   get("labels").hidden = true;
   document.querySelector(".tools").hidden = true;
   get("walk").hidden = get("world").hidden = get("time").hidden = true;
-  get("guide").textContent = "3D unavailable on this device";
+  get("guide-text").textContent = "3D unavailable on this device";
   list(true);
 });
