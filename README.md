@@ -1,6 +1,6 @@
 # Vivek Sarathe’s portfolio
 
-[Open the portfolio](https://vivekportfolio-omega.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/viveksarathe/)
+[Open the portfolio](https://viveksarathe.tech/) · [LinkedIn](https://www.linkedin.com/in/viveksarathe/)
 
 ## Selected work
 
