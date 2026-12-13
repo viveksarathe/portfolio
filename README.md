@@ -1,11 +1,16 @@
 # Vivek Sarathe’s portfolio
 
-[Open the portfolio](https://viveksarathe.tech/) · [LinkedIn](https://www.linkedin.com/in/viveksarathe/)
+[Open the portfolio](https://viveksarathe.tech/) · [Play Ember Bay](https://viveksarathe.tech/ember-bay.html)
 
 ## Selected work
 
-- [Sahuji Papad](https://github.com/KillerMeritus/sahujipapad) — e-commerce storefront with Razorpay checkout and an admin dashboard.
-- [DevForge Recovery Console](https://github.com/KillerMeritus/devforge-key-identity-guard) — team hackathon project demonstrating device revocation and recovery from interrupted key rotation.
-- [Scaler Bus App](https://github.com/KillerMeritus/Scaler-bus-app) — campus transport tracker with live GPS and student, driver, and admin views.
+- [Sahuji Papad](https://github.com/viveksarathe/sahujipapad) is an e-commerce storefront with Razorpay checkout and an admin dashboard.
+- [DevForge Recovery Console](https://github.com/viveksarathe/devforge-key-identity-guard) demonstrates device revocation and recovery from an interrupted key rotation.
+- [Java Shell](https://github.com/viveksarathe/shell-java) is a Unix-style Java shell with pipes, redirection, and background jobs.
+- [YAML Multi-Agent Engine](https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine) runs agent workflows defined in YAML.
 
-Serve the repository over HTTP to preview the portfolio. `index.html` is the homepage and `ember-bay.html` opens the playable world. The homepage ships with `stats.json` and fetches any newer snapshot from the `portfolio-data` branch. The **Refresh public portfolio stats** workflow runs daily after it reaches the default branch and can also be run from Actions. Each source keeps its last successful refresh date. GitHub language counts use the primary language of each owned public repo, excluding forks and archived repos. To refresh the bundled snapshot locally, run `node scripts/refresh-stats.mjs`.
+## Preview locally
+
+Serve the repository over HTTP, then open `index.html` for the homepage or `ember-bay.html` for the playable world.
+
+The homepage starts from `stats.json` and checks the `portfolio-data` branch for newer snapshots. The [stats workflow](.github/workflows/portfolio-stats.yml) is configured to run daily. To update the bundled snapshot locally, run `node scripts/refresh-stats.mjs`. The language chart counts each owned public repo by its primary language and excludes forks and archived repos.
