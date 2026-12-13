@@ -24,7 +24,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Builder &amp; competitive programmer</p>
         <h1 id="intro">Vivek<br> Sarathe</h1>
-        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <strong>1,230</strong>.</p>
+        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <strong id="hero-peak">1,230</strong>.</p>
         <div class="actions">
           <a class="button solid" href="#codeforces">Codeforces stats</a>
           <a class="button" href="#projects">View projects</a>
@@ -42,14 +42,14 @@
         <a href="https://codeforces.com/profile/Viveksarathe">Viveksarathe</a>
       </div>
       <dl class="metrics">
-        <div><dt>Peak rating</dt><dd>1,230 <small>Pupil</small></dd></div>
-        <div><dt>Latest contest rating</dt><dd>1,169</dd></div>
-        <div><dt>Problems solved</dt><dd>628</dd></div>
-        <div><dt>Contests recorded</dt><dd>37</dd></div>
+        <div><dt>Peak rating</dt><dd id="cf-peak">1,230</dd></div>
+        <div><dt>Latest contest rating</dt><dd id="cf-current">1,169</dd></div>
+        <div><dt>Problems solved</dt><dd>628</dd><small>Profile snapshot · 13 Dec</small></div>
+        <div><dt>Rated contests</dt><dd id="cf-contests">37</dd></div>
       </dl>
       <div class="trend box">
         <div class="trend-header">
-          <div><h3>Rating history</h3><p>Last 12 contests in this snapshot</p></div>
+          <div><h3>Rating history</h3><p>Last 12 rated contests</p></div>
           <a href="https://codeforces.com/contests/with/Viveksarathe">Full results</a>
         </div>
         <div class="chart" id="rating-chart" hidden></div>
@@ -76,7 +76,12 @@
           </div>
         </details>
       </div>
-      <p class="source">Codeforces snapshot · 13 Dec 2026</p>
+      <div class="box stats-plot" id="contest-panel" hidden>
+        <h3>Rated contests by month</h3>
+        <p>Last six months, including this month</p>
+        <ul class="bar-chart months" id="contest-bars"></ul>
+      </div>
+      <p class="source" id="cf-source">Codeforces snapshot · 13 Dec 2026</p>
     </section>
 
     <section id="projects" class="section" aria-labelledby="project-title">
@@ -121,7 +126,19 @@
         <div><p class="eyebrow">Public development</p><h2 id="gh-title">GitHub activity</h2></div>
         <a href="https://github.com/viveksarathe">GitHub profile</a>
       </div>
-      <dl class="metrics github-metrics">
+      <div id="github-live" hidden>
+        <dl class="metrics github-metrics">
+          <div><dt>Public repos</dt><dd id="gh-repos"></dd></div>
+          <div><dt>Stars across these repos</dt><dd id="gh-stars"></dd></div>
+        </dl>
+        <div class="box stats-plot">
+          <h3>Languages across repos</h3>
+          <p>One primary language per public repo. Forks and archived repos are excluded.</p>
+          <ul class="bar-chart" id="language-bars"></ul>
+        </div>
+        <p class="source" id="gh-source"></p>
+      </div>
+      <dl class="metrics github-metrics activity-snapshot">
         <div><dt>Contributions in the preceding year</dt><dd>422</dd></div>
         <div><dt>Active weeks out of 52</dt><dd>32</dd></div>
       </dl>
