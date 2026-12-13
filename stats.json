@@ -1,0 +1,258 @@
+{
+  "codeforces": {
+    "updatedAt": "2026-12-13T10:36:25.456Z",
+    "current": 1169,
+    "peak": 1230,
+    "contests": [
+      {
+        "id": 2195,
+        "name": "Codeforces Round 1080 (Div. 3)",
+        "date": "2026-02-15",
+        "rating": 374
+      },
+      {
+        "id": 2200,
+        "name": "Codeforces Round 1084 (Div. 3)",
+        "date": "2026-02-27",
+        "rating": 598
+      },
+      {
+        "id": 2227,
+        "name": "Codeforces Round 1096 (Div. 3)",
+        "date": "2026-04-30",
+        "rating": 804
+      },
+      {
+        "id": 2224,
+        "name": "Codeforces Round 1097 (Div. 2,  Based on Zhili Cup 2026)",
+        "date": "2026-05-06",
+        "rating": 927
+      },
+      {
+        "id": 2228,
+        "name": "Codeforces Round 1098 (Div. 2)",
+        "date": "2026-05-16",
+        "rating": 1020
+      },
+      {
+        "id": 2230,
+        "name": "Educational Codeforces Round 190 (Rated for Div. 2)",
+        "date": "2026-05-18",
+        "rating": 975
+      },
+      {
+        "id": 2231,
+        "name": "Codeforces Round 1099 (Div. 2)",
+        "date": "2026-05-21",
+        "rating": 938
+      },
+      {
+        "id": 2229,
+        "name": "Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)",
+        "date": "2026-05-23",
+        "rating": 903
+      },
+      {
+        "id": 2232,
+        "name": "Codeforces Round 1101 (Div. 2)",
+        "date": "2026-05-30",
+        "rating": 922
+      },
+      {
+        "id": 2234,
+        "name": "Codeforces Round 1102 (Div. 2)",
+        "date": "2026-06-07",
+        "rating": 895
+      },
+      {
+        "id": 2233,
+        "name": "Educational Codeforces Round 191 (Rated for Div. 2)",
+        "date": "2026-06-09",
+        "rating": 893
+      },
+      {
+        "id": 2236,
+        "name": "Codeforces Round 1103 (Div. 3)",
+        "date": "2026-06-12",
+        "rating": 912
+      },
+      {
+        "id": 2237,
+        "name": "Order Capital Round 2 (Codeforces Round 1104, Div. 1 + Div. 2)",
+        "date": "2026-06-18",
+        "rating": 881
+      },
+      {
+        "id": 2242,
+        "name": "Educational Codeforces Round 192 (Rated for Div. 2)",
+        "date": "2026-07-06",
+        "rating": 870
+      },
+      {
+        "id": 2246,
+        "name": "Codeforces Round 1108 (Div. 2)",
+        "date": "2026-07-12",
+        "rating": 853
+      },
+      {
+        "id": 2253,
+        "name": "Educational Codeforces Round 193 (Rated for Div. 2)",
+        "date": "2026-08-07",
+        "rating": 987
+      },
+      {
+        "id": 2256,
+        "name": "Codeforces Round 1116 (Div. 2)",
+        "date": "2026-08-09",
+        "rating": 953
+      },
+      {
+        "id": 2257,
+        "name": "Codeforces Round 1117 (Div. 2)",
+        "date": "2026-08-17",
+        "rating": 986
+      },
+      {
+        "id": 2258,
+        "name": "Codeforces Round 1118 (Div. 2)",
+        "date": "2026-08-29",
+        "rating": 982
+      },
+      {
+        "id": 2259,
+        "name": "Codeforces Round 1119 (Div. 3)",
+        "date": "2026-09-05",
+        "rating": 1019
+      },
+      {
+        "id": 2260,
+        "name": "Educational Codeforces Round 194 (Rated for Div. 2)",
+        "date": "2026-09-08",
+        "rating": 1005
+      },
+      {
+        "id": 2264,
+        "name": "Codeforces Round 1121 (Div. 2)",
+        "date": "2026-09-13",
+        "rating": 1014
+      },
+      {
+        "id": 2266,
+        "name": "Codeforces Round 1122 (Div. 3)",
+        "date": "2026-09-21",
+        "rating": 1055
+      },
+      {
+        "id": 2267,
+        "name": "Codeforces Round 1123 (Div. 2)",
+        "date": "2026-09-25",
+        "rating": 1117
+      },
+      {
+        "id": 2269,
+        "name": "Codeforces Round 1124 (Div. 2)",
+        "date": "2026-09-26",
+        "rating": 1177
+      },
+      {
+        "id": 2275,
+        "name": "Codeforces Round 1125 (Div. 3)",
+        "date": "2026-10-07",
+        "rating": 1092
+      },
+      {
+        "id": 2271,
+        "name": "DeepInfra Round 1 (Codeforces Round 1126, Div. 1 + Div. 2)",
+        "date": "2026-10-10",
+        "rating": 1106
+      },
+      {
+        "id": 2274,
+        "name": "Codeforces Round 1127 (Div. 2, Based on Mexican Olympiad in Informatics 2026)",
+        "date": "2026-10-11",
+        "rating": 1103
+      },
+      {
+        "id": 2276,
+        "name": "Educational Codeforces Round 195 (Rated for Div. 2)",
+        "date": "2026-10-14",
+        "rating": 1107
+      },
+      {
+        "id": 2278,
+        "name": "Codeforces Round 1131 (Div. 3)",
+        "date": "2026-10-31",
+        "rating": 1073
+      },
+      {
+        "id": 2284,
+        "name": "Codeforces Round 1132 (Div. 2)",
+        "date": "2026-11-06",
+        "rating": 1003
+      },
+      {
+        "id": 2290,
+        "name": "Codeforces Round 1134 (Div. 4)",
+        "date": "2026-11-12",
+        "rating": 1077
+      },
+      {
+        "id": 2285,
+        "name": "Codeforces Round 1135 (Div. 2)",
+        "date": "2026-11-15",
+        "rating": 1148
+      },
+      {
+        "id": 2288,
+        "name": "Codeforces Round 1136 (Div. 2)",
+        "date": "2026-11-21",
+        "rating": 1188
+      },
+      {
+        "id": 2289,
+        "name": "Codeforces Round 1137 (Div. 2)",
+        "date": "2026-11-22",
+        "rating": 1201
+      },
+      {
+        "id": 2292,
+        "name": "Codeforces Round 1138 (Div. 3)",
+        "date": "2026-11-27",
+        "rating": 1230
+      },
+      {
+        "id": 2295,
+        "name": "Codeforces Round 1140 (Div. 3)",
+        "date": "2026-12-11",
+        "rating": 1169
+      }
+    ]
+  },
+  "github": {
+    "updatedAt": "2026-12-13T10:36:25.456Z",
+    "repositories": 27,
+    "stars": 4,
+    "languages": [
+      {
+        "name": "JavaScript",
+        "count": 11
+      },
+      {
+        "name": "Python",
+        "count": 7
+      },
+      {
+        "name": "HTML",
+        "count": 4
+      },
+      {
+        "name": "CSS",
+        "count": 2
+      },
+      {
+        "name": "Java",
+        "count": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vivek Sarathe · Ember Bay</title>
+    <meta
+      name="description"
+      content="Explore Vivek Sarathe’s full-stack projects in an interactive island portfolio."
+    />
+    <link rel="stylesheet" href="island.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+      }
+    </script>
+      <style>
+      .home-link { display: grid; place-items: center; padding: 7px 11px; font-weight: 700; font-size: 14px; }
+      .home-link:focus-visible { outline: 3px solid #ffc04e; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="sea"
+        tabindex="0"
+        aria-label="Ember Bay. Drag to rotate, scroll to zoom, or choose a landmark."
+      ></canvas>
+      <div id="labels"></div>
+      <header>
+        <button class="identity panel" id="bio">
+          <img src="avatar.png" alt="" /><span
+            >Vivek Sarathe<small>Full-stack developer</small></span
+          >
+        </button>
+        <nav class="panel">
+          <a class="home-link" href="./">Portfolio</a>
+          <button id="world" aria-pressed="true">World</button
+          ><button id="walk" aria-pressed="false">Adventure</button
+          ><button id="resume">Recruiter</button>
+        </nav>
+        <div class="panel settings">
+          <button id="time" aria-label="Change time of day">☀ Day</button
+          ><button id="sound" aria-label="Toggle music" aria-pressed="false">
+            ♫
+          </button>
+        </div>
+      </header>
+      <div class="tools panel">
+        <button id="plus" aria-label="Zoom in">+</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="reset" aria-label="Reset camera" title="Reset camera">
+          ◎</button
+        ><button id="full" aria-label="Fullscreen">⛶</button>
+      </div>
+      <div class="island panel">
+        <b>Ember Bay</b><small id="progress">0 / 6 places visited</small>
+      </div>
+      <button id="all" class="panel red">View projects</button>
+      <div id="guide" class="panel">Drag to rotate · Select a landmark</div>
+      <div id="pad" hidden>
+        <button data-key="w">▲</button><button data-key="a">◀︎</button
+        ><button data-key="s">▼</button><button data-key="d">▶︎</button>
+      </div>
+      <dialog>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <section id="content"></section>
+      </dialog>
+    </main>
+    <noscript
+      >Vivek Sarathe · Full-stack developer.
+      <a href="https://github.com/viveksarathe">GitHub</a></noscript
+    >
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
