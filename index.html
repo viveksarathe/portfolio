@@ -1,149 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vivek Sarathe's Portfolio</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- ✨ Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css" >
-    
-
-
-    <style>
-
-    </style>
-</head>
-
-<body>
-    <header class="header">
-        <h1 class="Logo">Vivek Sarathe</h1>
-        <ul class="List">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </header>
-
-    <section id="hero" class="Hero">
-        <div class="avatar-ring">
-            <div class="headshot">
-                <img src="Images/profile_picture.png" alt="profile_picture">
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vivek Sarathe · Sakura Island</title>
+    <meta
+      name="description"
+      content="Explore Vivek Sarathe’s full-stack projects in an interactive island portfolio."
+    />
+    <link rel="stylesheet" href="island.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="sea"
+        tabindex="0"
+        aria-label="Sakura Island. Drag to rotate, scroll to zoom, or choose a landmark."
+      ></canvas>
+      <div id="labels"></div>
+      <header>
+        <button class="identity panel" id="bio">
+          <img src="avatar.png" alt="" /><span
+            >Vivek Sarathe<small>Full-stack developer</small></span
+          >
+        </button>
+        <nav class="panel">
+          <button id="world" aria-pressed="true">World</button
+          ><button id="walk" aria-pressed="false">Adventure</button
+          ><button id="resume">Recruiter</button>
+        </nav>
+        <div class="panel settings">
+          <button id="time" aria-label="Change time of day">☀ Day</button
+          ><button id="sound" aria-label="Toggle music" aria-pressed="false">
+            ♫
+          </button>
         </div>
-        <h1>Hi, I'm Vivek 👋</h1>
-        <p> Computer Science and AI student building full-stack apps and backend systems</p>
-        <a href="#projects" class="btn">View My Work</a>
-    </section>
-
-    <section id="about" class="about">
-        <h2>About Me</h2>
-        <p>
-            I study Computer Science and AI at Scaler School of Technology. My projects include
-            an e-commerce checkout with Razorpay, a campus bus tracker with live GPS, and a team
-            hackathon project on device revocation and crash recovery.
-        </p>
-        <div class="skills">
-            <p>Python • Java • HTML • CSS • JavaScript • Git</p>
-        </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-
-            <div class="project-card">
-                <h3>Sahuji Papad</h3>
-                <p>Full-stack e-commerce with Razorpay checkout, payment verification, and an admin dashboard.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/sahujipapad">Code</a>
-                    <a class="project-btn" href="https://github.com/KillerMeritus/sahujipapad/pull/2">Payment PR</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>DevForge Recovery Console</h3>
-                <p>Team hackathon project for device revocation, crash recovery during key rotation, and evidence verification.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/devforge-key-identity-guard">Code</a>
-                    <a class="project-btn" href="https://github.com/KillerMeritus/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Scaler Bus App</h3>
-                <p>Campus bus tracking with live GPS and separate student, driver, and admin views.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/Scaler-bus-app">Code</a>
-                    <a class="project-btn" href="https://www.loom.com/share/0df28d0521504cac85128895d81e194e">Watch demo</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Weird Analog Watch</h3>
-                <img class="Images" src="Images/AnalogWatch.png" alt="Clickable Image">
-                <p>A watch with 24 hours timeline</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/Analog-Watch"
-                        alt="github btn">Code</a>
-                    <a class="project-btn" href="https://analog-watch-seven.vercel.app" alt="github">Demo</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Tic Tac Toe</h3>
-                <img class="Images" src="Images/TicTacToe.png" alt="Clickable Image">
-                <p>A browser game for two players.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/Tic-Tac-Toe" alt="github btn">Code</a>
-                    <a class="project-btn" href="https://tic-tac-toe-vert-seven.vercel.app/" alt="github">Demo</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Calculator</h3>
-                <img class="Images" src="Images/Calculator.png" alt="Clickable Image">
-                <p>A browser calculator for basic arithmetic.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/Calculator" alt="github btn">Code</a>
-                    <a class="project-btn" href="https://killermeritus.github.io/Calculator/" alt="github">Demo</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Timer</h3>
-                <img class="Images" src="Images/Timer.png" alt="Clickable Image">
-                <p>A browser countdown timer.</p>
-                <div class="btns">
-                    <a class="project-btn" href="https://github.com/KillerMeritus/Timer" alt="github btn">Code</a>
-                    <a class="project-btn" href="https://killermeritus.github.io/Timer/" alt="github">Demo</a>
-                </div>
-            </div>
-
-
-
-        </div>
-    </section>
-
-    <!-- Contact Section with Icons -->
-    <section id="contact" class="contact">
-        <h2>Contact Me</h2>
-        <div class="contact-icons">
-            <a href="mailto:Senv9098@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://linkedin.com/in/viveksarathe" target="_blank" title="LinkedIn"><i
-                    class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/KillerMeritus" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <p>© 2025 Vivek Sarathe • Built with curiosity and consistency</p>
-    </footer>
-</body>
-
+      </header>
+      <div class="tools panel">
+        <button id="plus" aria-label="Zoom in">+</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="reset" aria-label="Reset camera" title="Reset camera">
+          ◎</button
+        ><button id="full" aria-label="Fullscreen">⛶</button>
+      </div>
+      <div class="island panel">
+        <b>Sakura Island</b><small id="progress">0 / 6 places visited</small>
+      </div>
+      <button id="all" class="panel red">View projects</button>
+      <div id="guide" class="panel">Drag to rotate · Select a landmark</div>
+      <div id="pad" hidden>
+        <button data-key="w">▲</button><button data-key="a">◀︎</button
+        ><button data-key="s">▼</button><button data-key="d">▶︎</button>
+      </div>
+      <dialog>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <section id="content"></section>
+      </dialog>
+    </main>
+    <noscript
+      >Vivek Sarathe · Full-stack developer.
+      <a href="https://github.com/viveksarathe">GitHub</a></noscript
+    >
+    <script type="module" src="main.js"></script>
+  </body>
 </html>
