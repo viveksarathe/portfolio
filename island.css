@@ -342,3 +342,64 @@ section .row small {
     bottom: 82px;
   }
 }
+:root {
+  --ink: #17212b;
+  --cream: #fff1cd;
+  --red: #a83519;
+}
+.panel,
+dialog,
+nav button,
+.settings button,
+.tools button,
+.identity img,
+section button,
+section a {
+  border-radius: 2px;
+}
+.panel {
+  border: 2px solid #17212b;
+  box-shadow:
+    inset 0 2px #ffffff50,
+    inset 0 -3px #0002,
+    3px 4px #17212bd9;
+}
+.identity,
+.tools,
+.settings,
+.island,
+#guide {
+  background: #19242ff5;
+  color: #fff2ce;
+}
+header button:hover,
+.tools button:hover {
+  color: #e5923c;
+}
+.pin {
+  background: #19242ff2;
+  color: #fff4d7;
+  box-shadow: 0 3px 0 #10161e;
+  border: 1px solid #d8b879;
+  font: 700 14px monospace;
+  padding: 7px 12px;
+}
+.pin:after {
+  background: #ffb13c;
+}
+#all {
+  background: #ffc04e;
+  color: #1a2530;
+}
+#all:hover {
+  background: #ffd682;
+}
+.island b {
+  color: #ffce70;
+}
+@media (max-width: 650px) {
+  .pin {
+    font-size: 10px;
+    padding: 4px 5px;
+  }
+}

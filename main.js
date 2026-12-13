@@ -6,16 +6,16 @@ const get = (id) => document.getElementById(id);
 const dialog = document.querySelector("dialog");
 const content = get("content");
 const places = [
-  ["trekking", "Trek Cabin", -9, -4.2, 2.6],
-  ["academy", "Academy", 0, -4.85, 5.7],
-  ["devforge", "DevForge", 9, -4.55, 3.6],
-  ["sahuji", "Papad Shop", -9, 1.8, 2.45],
-  ["home", "Trainer House", 0, 1.9, 2.4],
+  ["trekking", "Trek Cabin", -9, -4.2, 3.98],
+  ["academy", "Academy", 0, -4.85, 6.7],
+  ["devforge", "DevForge", 9, -4.55, 4.42],
+  ["sahuji", "Papad Shop", -9, 1.8, 3.78],
+  ["home", "Home Base", 0, 1.9, 4.1],
   ["orchestrator", "AI Lab", 9, 1.8, 3.95],
 ];
 let visited = new Set();
 try {
-  visited = new Set(JSON.parse(localStorage.getItem("sakura-visits") || "[]"));
+  visited = new Set(JSON.parse(localStorage.getItem("ember-visits") || "[]"));
 } catch {}
 function progress() {
   get("progress").textContent = visited.size + " / 6 places visited";
@@ -53,12 +53,12 @@ function openPlace(id) {
   visited.add(id);
   progress();
   try {
-    localStorage.setItem("sakura-visits", JSON.stringify([...visited]));
+    localStorage.setItem("ember-visits", JSON.stringify([...visited]));
   } catch {}
   get(id).classList.add("visited");
   if (id === "home")
     return show(
-      "<small>TRAINER HOUSE · BENGALURU</small><h2>Hi, I’m Vivek.</h2><p>I build full-stack apps and enjoy the backend details, like making sure a retry never deducts inventory twice. Outside projects I practise competitive programming.</p>" +
+      "<small>HOME BASE · BENGALURU</small><h2>Hi, I’m Vivek.</h2><p>I build full-stack apps and enjoy the backend details, like making sure a retry never deducts inventory twice. Outside projects I practise competitive programming.</p>" +
         actions,
     );
   if (id === "academy")
@@ -152,9 +152,11 @@ async function launch() {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new T.Scene();
+  scene.userData.accelerated = !!gl;
+  scene.fog = new T.Fog(0xffeacb, 64, 77);
   const camera = new T.OrthographicCamera(-20, 20, 12, -12, 0.1, 160);
-  const sky = new T.HemisphereLight(0xfff8ef, 0xffcebc, 1.85);
-  const sun = new T.DirectionalLight(0xfff2cd, 2.15);
+  const sky = new T.HemisphereLight(0xfff8ef, 0x95a6c7, 1.85);
+  const sun = new T.DirectionalLight(0xffd299, 2.15);
   sun.position.set(-14, 24, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -170,14 +172,36 @@ async function launch() {
   scene.add(sky, sun);
   const water = new T.Mesh(
     new T.PlaneGeometry(300, 300),
-    new T.MeshBasicMaterial({ color: 0x46bdcb }),
+    new T.MeshBasicMaterial({ color: 0x258ba9 }),
   );
   water.rotation.x = -Math.PI / 2;
   water.position.y = -1.5;
+  const clock = { value: 0 };
+  water.material.onBeforeCompile = (shader) => {
+    shader.uniforms.tide = clock;
+    shader.vertexShader =
+      "varying vec2 waterPoint;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\nwaterPoint=position.xy;",
+      );
+    shader.fragmentShader =
+      "varying vec2 waterPoint; uniform float tide;\n" +
+      shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `
+      #include <color_fragment>
+      vec2 cell=floor(waterPoint*vec2(2.,6.));
+      float ripple=sin(cell.y*.41+tide+sin(cell.x*.43+tide*.7));
+      float shine=pow(max(0.,ripple),12.)*max(0.,sin(cell.y*5.+cell.x*.8));
+      diffuseColor.rgb*=.91+.12*ripple+.34*shine;
+    `,
+      );
+  };
   scene.add(water);
-  const { trainer, crystal, feet } = buildIsland(scene);
+  const { trainer, crystal, feet, ripples } = buildIsland(scene);
   const times = [
-    ["☀ Day", 0x46bdcb, 0xfff2cd, 1.85, 2.15],
+    ["☀ Day", 0x258ba9, 0xffd299, 1.85, 2.15],
     ["◒ Dusk", 0x788ebd, 0xff9853, 1.25, 2.7],
     ["☾ Night", 0x193b61, 0x95bcff, 0.48, 1.1],
     ["◐ Dawn", 0x77c4c8, 0xffdbc2, 1.5, 1.85],
@@ -189,12 +213,13 @@ async function launch() {
     get("time").textContent = label;
     water.material.color.set(seaColor);
     sun.color.set(sunColor);
+    scene.fog.color.set(time % 4 === 2 ? 0x39486a : 0xffeacb);
     sky.intensity = ambient;
     sun.intensity = direct;
     sun.position.x = time % 4 === 1 ? 22 : -14;
     renderer.shadowMap.needsUpdate = true;
   };
-  let angle = -0.16,
+  let angle = -0.27,
     zoom = 1,
     adventure = false,
     drag,
@@ -222,7 +247,7 @@ async function launch() {
     get("pad").hidden = !walking;
     document.querySelector(".island").hidden = walking;
     zoom = 1;
-    angle = walking ? 0 : -0.16;
+    angle = walking ? 0 : -0.27;
     canvas.focus({ preventScroll: true });
   }
   get("world").onclick = () => mode(false);
@@ -300,7 +325,8 @@ async function launch() {
     const p = trainer.position;
     function clear(x, z) {
       return (
-        (x / 14.3) ** 2 + (z / 8.6) ** 2 < 1 &&
+        ((x / 14.3) ** 2 + (z / 8.6) ** 2 < 1 ||
+          (Math.abs(x) < 0.9 && z > 4 && z < 12)) &&
         z > -5.7 &&
         !places.some(
           ([, , a, b]) => Math.abs(x - a) < 2 && Math.abs(z - b) < 1.6,
@@ -322,12 +348,16 @@ async function launch() {
     if (adventure && nearby) openPlace(nearby);
   };
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.06);
+    const dt = Math.min((now - last) / 1000, 0.18);
     last = now;
     if (dialog.open) return;
-    const walking = adventure && !dialog.open && move(dt);
+    const walking = adventure && move(dt);
     feet[0].position.z = walking ? Math.sin(now * 0.016) * 0.16 : 0;
     feet[1].position.z = -feet[0].position.z;
+    clock.value = now * 0.001;
+    ripples.position.x = Math.sin(now * 0.00085) * 0.51;
+    ripples.position.z = Math.cos(now * 0.00062) * 0.23;
+    crystal.rotation.z = 0.68;
     crystal.rotation.y = now * 0.001;
     crystal.position.y = 3.29 + 0.17 * Math.sin(now * 0.003);
     const blend = 1 - Math.exp(-dt * 7);
