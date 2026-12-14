@@ -85,6 +85,10 @@ function renderCodeforces(stats) {
     "cf-current": stats.current,
     "cf-contests": contests.length,
   })) get(id).textContent = number.format(value);
+  if (Number.isSafeInteger(stats.problemsSolved) && stats.problemsSolved >= 0) {
+    get("cf-solved").textContent = number.format(stats.problemsSolved);
+    get("cf-solved-source").hidden = true;
+  }
 
   const table = get("rating-data");
   table.replaceChildren();
@@ -121,7 +125,7 @@ function renderGitHub(stats) {
 
 async function loadStats(url) {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(8000) });
     if (!response.ok) return;
     const data = await response.json();
     for (const [source, render] of Object.entries({ codeforces: renderCodeforces, github: renderGitHub })) {
