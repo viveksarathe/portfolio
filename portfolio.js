@@ -9,6 +9,24 @@ const chart = get("rating-chart");
 const canvas = document.createElement("canvas");
 const context = canvas.getContext("2d");
 let rows = Array.from(get("rating-data").rows);
+const ratingRange = get("rating-round");
+const ratingSelection = get("rating-selection");
+let selectedRound = rows.length - 1;
+
+function selectRound(index) {
+  selectedRound = index;
+  ratingRange.max = rows.length - 1;
+  ratingRange.value = index;
+  const [contest, date, score] = rows[index].cells;
+  const rating = Number(score.textContent);
+  const milestone = date.querySelector("time").dateTime === "2026-11-22" ? " · Pupil milestone" : "";
+  const change = index ? rating - Number(rows[index - 1].cells[2].textContent) : null;
+  const delta = change === null ? "" : ` (${change > 0 ? "+" : ""}${change})`;
+  ratingSelection.textContent = `${date.textContent} · ${contest.textContent} · ${number.format(rating)}${delta}${milestone}`;
+  ratingRange.setAttribute("aria-valuetext", ratingSelection.textContent);
+  get("rating-explorer").hidden = false;
+  drawRatings();
+}
 
 function drawRatings() {
   if (!context || rows.length < 2) return;
@@ -51,10 +69,14 @@ function drawRatings() {
   ratings.slice(1).forEach((rating, index) => context.lineTo(x(index + 1), y(rating)));
   context.stroke();
   ratings.forEach((rating, index) => {
-    const size = index === peak ? 9 : 4;
-    context.fillStyle = index === peak ? "#9c4b11" : "#172439";
+    const pupil = rows[index].querySelector("time").dateTime === "2026-11-22";
+    const size = index === peak || pupil ? 9 : 4;
+    context.fillStyle = index === peak ? "#9c4b11" : pupil ? "#48796b" : "#172439";
     context.fillRect(x(index) - size / 2, y(rating) - size / 2, size, size);
   });
+  context.strokeStyle = "#873e20";
+  context.lineWidth = 2;
+  context.strokeRect(x(selectedRound) - 6, y(ratings[selectedRound]) - 6, 12, 12);
 }
 
 function barChart(id, values) {
@@ -102,7 +124,7 @@ function renderCodeforces(stats) {
     row.insertCell().textContent = contest.rating;
   }
   rows = Array.from(table.rows);
-  drawRatings();
+  if (context && rows.length > 1) selectRound(rows.length - 1);
 
   const date = new Date(updatedAt);
   const months = Array.from({ length: 6 }, (_, index) => {
@@ -142,9 +164,82 @@ async function loadStats(url) {
 if (context) {
   canvas.setAttribute("aria-hidden", "true");
   chart.append(canvas);
-  drawRatings();
+  if (rows.length > 1) selectRound(rows.length - 1);
+  ratingRange.addEventListener("input", () => selectRound(Number(ratingRange.value)));
+  canvas.addEventListener("click", (event) => {
+    const { left, width } = canvas.getBoundingClientRect();
+    const index = Math.round((event.clientX - left - 44) / (width - 56) * (rows.length - 1));
+    selectRound(Math.max(0, Math.min(rows.length - 1, index)));
+  });
   if ("ResizeObserver" in window) new ResizeObserver(drawRatings).observe(chart);
   else window.addEventListener("resize", drawRatings);
 }
 loadStats("stats.json");
 loadStats("https://raw.githubusercontent.com/viveksarathe/portfolio/portfolio-data/stats.json");
+
+const lightbox = document.querySelector(".journal-lightbox");
+const previews = Array.from(document.querySelectorAll("[data-preview]"));
+let previewIndex = 0;
+
+function showPreview(index) {
+  previewIndex = (index + previews.length) % previews.length;
+  const link = previews[previewIndex];
+  const image = lightbox.querySelector("img");
+  image.src = link.href;
+  image.alt = link.querySelector("img").alt;
+  get("journal-caption").textContent = link.closest("figure").querySelector("figcaption").textContent;
+}
+
+if (typeof lightbox.showModal === "function") {
+  previews.forEach((link, index) => link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showPreview(index);
+    lightbox.showModal();
+  }));
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      showPreview(previewIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  lightbox.querySelectorAll("[data-gallery-step]").forEach((button) => {
+    button.addEventListener("click", () => showPreview(previewIndex + Number(button.dataset.galleryStep)));
+  });
+}
+
+for (const demo of document.querySelectorAll("[data-replay]")) {
+  const steps = Array.from(demo.querySelectorAll(".journal-steps li"));
+  const controls = document.createElement("div");
+  controls.className = "journal-controls";
+  const previous = document.createElement("button");
+  const next = document.createElement("button");
+  const progress = document.createElement("output");
+  for (const [button, label] of [[previous, "Previous"], [next, "Next"]]) {
+    button.className = "button";
+    button.type = "button";
+    button.textContent = label;
+  }
+  let current = 0;
+  function showStep(index) {
+    current = Math.max(0, Math.min(steps.length - 1, index));
+    steps.forEach((step, i) => { step.hidden = i !== current; });
+    previous.setAttribute("aria-disabled", String(current === 0));
+    next.setAttribute("aria-disabled", String(current === steps.length - 1));
+    progress.textContent = `Step ${current + 1} of ${steps.length}`;
+  }
+  previous.addEventListener("click", () => showStep(current - 1));
+  next.addEventListener("click", () => showStep(current + 1));
+  controls.append(previous, progress, next);
+  demo.append(controls);
+  showStep(0);
+}
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("is-current", entry.isIntersecting);
+    }
+  }, { rootMargin: "-15% 0px -35%", threshold: 0 });
+  document.querySelectorAll(".timeline-entry").forEach((entry) => observer.observe(entry));
+}
