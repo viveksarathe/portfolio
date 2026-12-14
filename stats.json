@@ -1,8 +1,9 @@
 {
   "codeforces": {
-    "updatedAt": "2026-12-13T10:36:25.456Z",
+    "updatedAt": "2026-12-14T14:23:35.152Z",
     "current": 1169,
     "peak": 1230,
+    "problemsSolved": 473,
     "contests": [
       {
         "id": 2195,
@@ -229,7 +230,7 @@
     ]
   },
   "github": {
-    "updatedAt": "2026-12-13T10:36:25.456Z",
+    "updatedAt": "2026-12-14T14:23:35.152Z",
     "repositories": 27,
     "stars": 4,
     "languages": [
