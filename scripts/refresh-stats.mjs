@@ -84,6 +84,12 @@ async function collectGitHub() {
 
 const base = `${github}/repos/${repository}`;
 if (publish && (!token || !process.env.GITHUB_SHA)) throw new Error("Publishing requires the GitHub Actions context");
+if (publish && !await json(`${base}/git/ref/heads/${branch}`, { missing: true })) {
+  await json(`${base}/git/refs`, {
+    method: "POST",
+    body: { ref: `refs/heads/${branch}`, sha: process.env.GITHUB_SHA },
+  });
+}
 const existing = publish
   ? await json(`${base}/contents/stats.json?ref=${branch}`, { missing: true })
   : null;
@@ -109,10 +115,6 @@ if (!refreshed) throw new Error("Neither source could be refreshed");
 const output = JSON.stringify(snapshot, null, 2) + "\n";
 
 if (publish) {
-  const ref = await json(`${base}/git/ref/heads/${branch}`, { missing: true });
-  if (!ref) {
-    await json(`${base}/git/refs`, { method: "POST", body: { ref: `refs/heads/${branch}`, sha: process.env.GITHUB_SHA } });
-  }
   await json(`${base}/contents/stats.json`, {
     method: "PUT",
     body: { branch, sha: existing?.sha, message: "Refresh public portfolio statistics", content: Buffer.from(output).toString("base64") },
