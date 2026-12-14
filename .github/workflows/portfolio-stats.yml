@@ -2,8 +2,13 @@ name: Refresh public portfolio stats
 
 on:
   schedule:
-    - cron: "23 2 * * *"
+    - cron: "23 2 * * *" # 7:53 a.m. IST
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/portfolio-stats.yml"
+      - "scripts/refresh-stats.mjs"
 
 permissions:
   contents: write

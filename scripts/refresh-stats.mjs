@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
 
 const handle = "Viveksarathe";
 const login = "viveksarathe";
@@ -9,6 +10,7 @@ const token = process.env.GITHUB_TOKEN;
 const publish = process.argv.includes("--publish");
 const file = new URL("../stats.json", import.meta.url);
 const now = new Date().toISOString();
+let lastCodeforcesRequest = 0;
 
 async function json(url, { method = "GET", body, missing = false } = {}) {
   const headers = { Accept: "application/json" };
@@ -24,9 +26,26 @@ async function json(url, { method = "GET", body, missing = false } = {}) {
 }
 
 async function codeforces(method, params) {
+  const wait = lastCodeforcesRequest + 2100 - Date.now();
+  if (wait > 0) await delay(wait);
+  lastCodeforcesRequest = Date.now();
   const data = await json(`https://codeforces.com/api/${method}?${new URLSearchParams(params)}`);
   if (data.status !== "OK" || !Array.isArray(data.result)) throw new Error(`${method} returned no results`);
   return data.result;
+}
+
+async function countSolvedProblems() {
+  const solved = new Set();
+  const count = 1000;
+  for (let from = 1; ; from += count) {
+    const submissions = await codeforces("user.status", { handle, from, count });
+    for (const { verdict, problem } of submissions) {
+      if (verdict !== "OK" || !problem?.index) continue;
+      const problemSet = problem.contestId ?? problem.problemsetName ?? problem.name;
+      if (problemSet != null) solved.add(JSON.stringify([problemSet, problem.index]));
+    }
+    if (submissions.length < count) return solved.size;
+  }
 }
 
 async function collectCodeforces() {
@@ -38,7 +57,8 @@ async function collectCodeforces() {
     date: new Date(contest.ratingUpdateTimeSeconds * 1000).toISOString().slice(0, 10),
     rating: contest.newRating,
   })).sort((a, b) => a.date.localeCompare(b.date));
-  return { updatedAt: now, current: contests.at(-1).rating, peak: Math.max(...contests.map(({ rating }) => rating)), contests };
+  const problemsSolved = await countSolvedProblems();
+  return { updatedAt: now, current: contests.at(-1).rating, peak: Math.max(...contests.map(({ rating }) => rating)), problemsSolved, contests };
 }
 
 async function collectGitHub() {
