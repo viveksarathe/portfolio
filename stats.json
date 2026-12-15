@@ -1,9 +1,9 @@
 {
   "codeforces": {
-    "updatedAt": "2026-12-14T17:41:37.833Z",
-    "current": 1169,
+    "updatedAt": "2026-12-15T21:51:21.336Z",
+    "current": 1116,
     "peak": 1230,
-    "problemsSolved": 475,
+    "problemsSolved": 478,
     "contests": [
       {
         "id": 2195,
@@ -226,11 +226,23 @@
         "name": "Codeforces Round 1140 (Div. 3)",
         "date": "2026-12-11",
         "rating": 1169
+      },
+      {
+        "id": 2293,
+        "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
+        "date": "2026-12-14",
+        "rating": 1119
+      },
+      {
+        "id": 2297,
+        "name": "Codeforces Round 1141 (Div. 2)",
+        "date": "2026-12-15",
+        "rating": 1116
       }
     ]
   },
   "github": {
-    "updatedAt": "2026-12-14T17:41:37.833Z",
+    "updatedAt": "2026-12-15T21:51:21.336Z",
     "repositories": 27,
     "stars": 4,
     "languages": [
