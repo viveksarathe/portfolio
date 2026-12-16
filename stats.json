@@ -1,9 +1,9 @@
 {
   "codeforces": {
-    "updatedAt": "2026-12-15T21:51:21.336Z",
+    "updatedAt": "2026-12-16T13:35:03.789Z",
     "current": 1116,
     "peak": 1230,
-    "problemsSolved": 478,
+    "problemsSolved": 479,
     "contests": [
       {
         "id": 2195,
@@ -242,8 +242,8 @@
     ]
   },
   "github": {
-    "updatedAt": "2026-12-15T21:51:21.336Z",
-    "repositories": 27,
+    "updatedAt": "2026-12-16T13:35:03.789Z",
+    "repositories": 28,
     "stars": 4,
     "languages": [
       {
@@ -265,6 +265,10 @@
       {
         "name": "Java",
         "count": 2
+      },
+      {
+        "name": "TypeScript",
+        "count": 1
       }
     ]
   }
