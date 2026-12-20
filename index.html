@@ -26,11 +26,11 @@
       <div class="hero-copy">
         <p class="eyebrow">Builder &amp; competitive programmer</p>
         <h1 id="intro">Vivek<br> Sarathe</h1>
-        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <strong id="hero-peak">1,230</strong>.</p>
+        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <a class="hero-rating" href="#codeforces"><strong id="hero-peak">1,230</strong></a>.</p>
         <div class="actions">
-          <a class="button solid" href="#codeforces">Codeforces stats</a>
-          <a class="button" href="#projects">View projects</a>
+          <a class="button solid" href="#projects">View projects</a>
           <a class="button" href="https://viveksarathe.cv/">Résumé</a>
+          <a class="hero-contact" href="mailto:senv9098@gmail.com">Email me</a>
         </div>
       </div>
       <a class="world-card" href="ember-bay.html">
@@ -101,34 +101,41 @@
         <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
       </div>
       <div class="projects">
-        <article class="box project commerce">
+        <article class="project commerce">
           <p class="eyebrow">Live storefront · Sole developer</p>
           <h3>Sahuji Papad</h3>
           <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
           <p class="stack">React · Express · MongoDB · Razorpay</p>
           <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
         </article>
-        <article class="box project recovery">
+        <article class="project recovery">
           <p class="eyebrow">Backend reliability · Team project</p>
           <h3>DevForge Recovery Console</h3>
           <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
           <p class="stack">Python · Crash recovery · Key rotation</p>
           <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
         </article>
-        <article class="box project rendering">
+        <article class="project rendering">
           <p class="eyebrow">Command-line tools · CodeCrafters</p>
           <h3>Java Shell</h3>
           <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
           <p class="stack">Java · ProcessBuilder · Java NIO</p>
           <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
         </article>
-        <article class="box project ai">
+        <article class="project ai">
           <p class="eyebrow">Applied AI · Team prototype</p>
           <h3>YAML Multi-Agent Engine</h3>
           <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
           <p class="stack">Python · YAML · ChromaDB · MCP</p>
           <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
         </article>
+      </div>
+      <div class="project-demos" aria-labelledby="demos-title">
+        <h3 id="demos-title">Try a demo</h3>
+        <div class="demo-links">
+          <a href="ember-bay.html"><strong>Explore Ember Bay</strong><span>Visit six landmarks in the playable island.</span></a>
+          <a href="#shell-demo"><strong>Try Java Shell examples</strong><span>Step through pipes, redirection, and background jobs.</span></a>
+        </div>
       </div>
     </section>
 
@@ -204,7 +211,7 @@
             <div class="timeline-entry-copy">
               <h4>Shell-Java</h4>
               <p>Built a Unix-like shell in Java featuring command parsing, pipelines, I/O redirection, and background job execution.</p>
-              <details class="journal-demo" data-replay>
+              <details id="shell-demo" class="journal-demo" data-replay>
                 <summary>Step through shell examples</summary>
                 <ol class="journal-steps">
                   <li><code>echo hello | wc -c</code><br>Passes output to the next command.</li>
