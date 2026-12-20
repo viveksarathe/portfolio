@@ -100,34 +100,53 @@
         <div><p class="eyebrow">Selected work</p><h2 id="project-title">Projects</h2></div>
         <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
       </div>
+      <div class="project-selector" role="group" aria-label="Select a project" hidden>
+        <button type="button" aria-controls="showcase-store" aria-pressed="true">Sahuji Papad</button>
+        <button type="button" aria-controls="showcase-recovery" aria-pressed="false">DevForge</button>
+        <button type="button" aria-controls="showcase-shell" aria-pressed="false">Java Shell</button>
+        <button type="button" aria-controls="showcase-yaml" aria-pressed="false">YAML Engine</button>
+      </div>
       <div class="projects">
-        <article class="project commerce">
-          <p class="eyebrow">Live storefront · Sole developer</p>
-          <h3>Sahuji Papad</h3>
-          <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
-          <p class="stack">React · Express · MongoDB · Razorpay</p>
-          <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+        <article class="project commerce" id="showcase-store">
+          <div class="project-copy">
+            <p class="eyebrow">Live storefront · Sole developer</p>
+            <h3>Sahuji Papad</h3>
+            <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
+            <p class="stack">React · Express · MongoDB · Razorpay</p>
+            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+          </div>
+          <div class="project-visual"><img src="sahuji-storefront.webp" alt="Sahuji Papad’s live storefront" loading="lazy" decoding="async"></div>
         </article>
-        <article class="project recovery">
-          <p class="eyebrow">Backend reliability · Team project</p>
-          <h3>DevForge Recovery Console</h3>
-          <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
-          <p class="stack">Python · Crash recovery · Key rotation</p>
-          <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+        <article class="project recovery" id="showcase-recovery">
+          <div class="project-copy">
+            <p class="eyebrow">Backend reliability · Team project</p>
+            <h3>DevForge Recovery Console</h3>
+            <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
+            <p class="stack">Python · Crash recovery · Key rotation</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>Crash recovery · before commit</span><p>01  Stage key rotation<br>02  Interrupt the worker<br>03  Restart and verify</p><strong>Previous key version survives</strong></div></div>
         </article>
-        <article class="project rendering">
-          <p class="eyebrow">Command-line tools · CodeCrafters</p>
-          <h3>Java Shell</h3>
-          <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
-          <p class="stack">Java · ProcessBuilder · Java NIO</p>
-          <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
+        <article class="project rendering" id="showcase-shell">
+          <div class="project-copy">
+            <p class="eyebrow">Command-line tools · CodeCrafters</p>
+            <h3>Java Shell</h3>
+            <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
+            <p class="stack">Java · ProcessBuilder · Java NIO</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>Java Shell · pipeline example</span><pre><code>$ echo hello | wc -c
+6</code></pre><strong>Output flows between processes</strong></div></div>
         </article>
-        <article class="project ai">
-          <p class="eyebrow">Applied AI · Team prototype</p>
-          <h3>YAML Multi-Agent Engine</h3>
-          <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
-          <p class="stack">Python · YAML · ChromaDB · MCP</p>
-          <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
+        <article class="project ai" id="showcase-yaml">
+          <div class="project-copy">
+            <p class="eyebrow">Applied AI · Team prototype</p>
+            <h3>YAML Multi-Agent Engine</h3>
+            <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
+            <p class="stack">Python · YAML · ChromaDB · MCP</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>YAML workflow · offline example</span><p>Reviewer → Editor → Publisher</p><strong>Stages run in order</strong></div></div>
         </article>
       </div>
       <div class="project-demos" aria-labelledby="demos-title">

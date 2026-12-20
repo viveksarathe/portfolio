@@ -243,3 +243,37 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-15% 0px -35%", threshold: 0 });
   document.querySelectorAll(".timeline-entry").forEach((entry) => observer.observe(entry));
 }
+
+const projectSelector = document.querySelector(".project-selector");
+const projectButtons = Array.from(projectSelector.querySelectorAll("button"));
+const projectPanels = projectButtons.map((button) => get(button.getAttribute("aria-controls")));
+
+function showProject(selected) {
+  projectButtons.forEach((button, index) => {
+    const active = index === selected;
+    button.setAttribute("aria-pressed", String(active));
+    projectPanels[index].hidden = !active;
+  });
+}
+
+projectButtons.forEach((button, index) => {
+  button.addEventListener("click", () => showProject(index));
+});
+projectPanels[0].parentElement.classList.add("is-interactive");
+showProject(0);
+projectSelector.hidden = false;
+
+const worldCard = document.querySelector(".world-card");
+const mapMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+worldCard.addEventListener("pointermove", (event) => {
+  if (!mapMotion.matches || event.pointerType !== "mouse") return;
+  const bounds = worldCard.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  worldCard.style.setProperty("--map-x", `${x * -12}px`);
+  worldCard.style.setProperty("--map-y", `${y * -10}px`);
+});
+worldCard.addEventListener("pointerleave", () => {
+  worldCard.style.removeProperty("--map-x");
+  worldCard.style.removeProperty("--map-y");
+});
