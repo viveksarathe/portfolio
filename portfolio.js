@@ -108,7 +108,10 @@ function renderCodeforces(stats) {
     "cf-contests": contests.length,
   })) get(id).textContent = number.format(value);
   if (Number.isSafeInteger(stats.problemsSolved) && stats.problemsSolved >= 0) {
-    get("cf-solved").textContent = number.format(stats.problemsSolved);
+    const solved = number.format(stats.problemsSolved);
+    get("cf-solved").textContent = solved;
+    get("hero-solved").textContent = solved;
+    get("hero-solved-stat").hidden = false;
     get("cf-solved-source").hidden = true;
   }
 
@@ -243,6 +246,27 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-15% 0px -35%", threshold: 0 });
   document.querySelectorAll(".timeline-entry").forEach((entry) => observer.observe(entry));
 }
+
+const timelineArchive = get("timeline-archive");
+const shellDemo = get("shell-demo");
+
+function revealTimelineLink() {
+  const target = get(location.hash.slice(1));
+  if (!target || target === timelineArchive || !timelineArchive.contains(target)) return;
+  timelineArchive.open = true;
+  if (target === shellDemo) shellDemo.open = true;
+  const focusTarget = target === shellDemo ? shellDemo.querySelector("summary") : target;
+  focusTarget.focus({ preventScroll: true });
+  target.scrollIntoView();
+}
+
+window.addEventListener("hashchange", revealTimelineLink);
+document.querySelectorAll('a[href="#shell-demo"], .timeline-highlights a').forEach((link) => {
+  link.addEventListener("click", () => {
+    if (link.hash === location.hash) revealTimelineLink();
+  });
+});
+revealTimelineLink();
 
 const projectSelector = document.querySelector(".project-selector");
 const projectButtons = Array.from(projectSelector.querySelectorAll("button"));
