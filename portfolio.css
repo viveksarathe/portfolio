@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .hero { display: grid; grid-template-columns: 1.13fr 1fr; gap: clamp(28px, 6vw, 74px); align-items: center; padding-block: clamp(40px, 7vw, 76px); }
 .eyebrow { margin: 0 0 .65rem; color: var(--copper); font: 800 .78rem/1.45 var(--display); letter-spacing: .085em; text-transform: uppercase; }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
-h1 { font-size: clamp(2.7rem, 7.7vw, 6.55rem); line-height: .98; letter-spacing: -.075em; text-shadow: 3px 3px var(--amber); }
+h1 { font-size: clamp(2.7rem, 7.7vw, 6.55rem); line-height: .98; letter-spacing: -.075em; }
 h2 { font-size: clamp(1.85rem, 4.8vw, 3.25rem); line-height: 1.12; letter-spacing: -.065em; }
 h3 { font-size: clamp(1.25rem, 2.7vw, 1.75rem); line-height: 1.17; letter-spacing: -.045em; }
 .hero-copy > p:not(.eyebrow) { max-width: 43ch; font-size: 1.12rem; line-height: 1.65; margin: 1.2rem 0 1.55rem; }
