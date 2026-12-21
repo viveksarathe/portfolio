@@ -13,8 +13,8 @@
     <div class="wrap top-inner">
       <a class="wordmark" href="./">VIVEK SARATHE</a>
       <nav aria-label="Main navigation">
-        <a href="#codeforces">Codeforces</a>
         <a href="#projects">Projects</a>
+        <a href="#codeforces">Codeforces</a>
         <a href="#timeline">Timeline</a>
         <a href="https://viveksarathe.cv/">Resume</a>
         <a href="https://github.com/viveksarathe">GitHub</a>
@@ -26,7 +26,12 @@
       <div class="hero-copy">
         <p class="eyebrow">Builder &amp; competitive programmer</p>
         <h1 id="intro">Vivek<br> Sarathe</h1>
-        <p>I build full-stack web apps and backend systems. I also compete on Codeforces, where my peak rating is <a class="hero-rating" href="#codeforces"><strong id="hero-peak">1,230</strong></a>.</p>
+        <p>I build full-stack web apps and backend systems. I also compete on Codeforces.</p>
+        <a class="hero-stats" href="#codeforces">
+          <span>Codeforces <span aria-hidden="true">↗</span></span>
+          <span><strong id="hero-peak">1,230</strong> peak rating</span>
+          <span id="hero-solved-stat" hidden><strong id="hero-solved"></strong> problems solved</span>
+        </a>
         <div class="actions">
           <a class="button solid" href="#projects">View projects</a>
           <a class="button" href="https://viveksarathe.cv/">Résumé</a>
@@ -40,6 +45,80 @@
         </span>
         <span class="world-card-action">Explore island <span aria-hidden="true">↗</span></span>
       </a>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="project-title">
+      <div class="section-header">
+        <div><p class="eyebrow">Selected work</p><h2 id="project-title">Projects</h2></div>
+        <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
+      </div>
+      <div class="project-selector" role="group" aria-label="Select a project" hidden>
+        <button type="button" aria-controls="showcase-store" aria-pressed="true"><strong>Sahuji Papad</strong><span>Live storefront</span></button>
+        <button type="button" aria-controls="showcase-recovery" aria-pressed="false"><strong>DevForge</strong><span>Backend recovery</span></button>
+        <button type="button" aria-controls="showcase-shell" aria-pressed="false"><strong>Java Shell</strong><span>Command-line tooling</span></button>
+        <button type="button" aria-controls="showcase-yaml" aria-pressed="false"><strong>YAML Engine</strong><span>Workflow orchestration</span></button>
+      </div>
+      <div class="projects">
+        <article class="project commerce" id="showcase-store">
+          <div class="project-copy">
+            <p class="eyebrow">Live storefront · Sole developer</p>
+            <h3>Sahuji Papad</h3>
+            <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
+            <p class="stack">React · Express · MongoDB · Razorpay</p>
+            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+          </div>
+          <div class="project-visual"><img src="sahuji-storefront.webp" alt="Sahuji Papad’s live storefront" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="project recovery" id="showcase-recovery">
+          <div class="project-copy">
+            <p class="eyebrow">Backend reliability · Team project</p>
+            <h3>DevForge Recovery Console</h3>
+            <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
+            <p class="stack">Python · Crash recovery · Key rotation</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>DevForge · recovery run excerpt</span><pre><code>$ python demo_cli.py --kill-at pre
+Harness Reached pre-commit checkpoint
+Harness Node A killed
+A       Revocation survived restart</code></pre><strong>Active key version after restart · 1</strong></div></div>
+        </article>
+        <article class="project rendering" id="showcase-shell">
+          <div class="project-copy">
+            <p class="eyebrow">Command-line tools · CodeCrafters</p>
+            <h3>Java Shell</h3>
+            <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
+            <p class="stack">Java · ProcessBuilder · Java NIO</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>Java Shell · captured terminal output</span><pre><code>$ echo hello | wc -c
+6
+$ echo hello &gt; output.txt
+$ cat output.txt
+hello</code></pre></div></div>
+        </article>
+        <article class="project ai" id="showcase-yaml">
+          <div class="project-copy">
+            <p class="eyebrow">Applied AI · Team prototype</p>
+            <h3>YAML Multi-Agent Engine</h3>
+            <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
+            <p class="stack">Python · YAML · ChromaDB · MCP</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
+          </div>
+          <div class="project-visual"><div class="project-terminal"><span>YAML workflow · offline run excerpt</span><pre><code>$ python -m examples.offline_review
+{
+  "success": true,
+  "completed_agents": ["reviewer", "editor", "publisher"],
+  "history_saved": true
+}</code></pre></div></div>
+        </article>
+      </div>
+      <div class="project-demos" aria-labelledby="demos-title">
+        <h3 id="demos-title">Try a demo</h3>
+        <div class="demo-links">
+          <a href="ember-bay.html"><strong>Explore Ember Bay</strong><span>Visit six landmarks in the playable island.</span></a>
+          <a href="#shell-demo"><strong>Try Java Shell examples</strong><span>Step through pipes, redirection, and background jobs.</span></a>
+        </div>
+      </div>
     </section>
 
     <section id="codeforces" class="section" aria-labelledby="cf-title">
@@ -95,252 +174,198 @@
       <p class="source" id="cf-source">Codeforces snapshot · 13 Dec 2026</p>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="project-title">
-      <div class="section-header">
-        <div><p class="eyebrow">Selected work</p><h2 id="project-title">Projects</h2></div>
-        <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
-      </div>
-      <div class="project-selector" role="group" aria-label="Select a project" hidden>
-        <button type="button" aria-controls="showcase-store" aria-pressed="true">Sahuji Papad</button>
-        <button type="button" aria-controls="showcase-recovery" aria-pressed="false">DevForge</button>
-        <button type="button" aria-controls="showcase-shell" aria-pressed="false">Java Shell</button>
-        <button type="button" aria-controls="showcase-yaml" aria-pressed="false">YAML Engine</button>
-      </div>
-      <div class="projects">
-        <article class="project commerce" id="showcase-store">
-          <div class="project-copy">
-            <p class="eyebrow">Live storefront · Sole developer</p>
-            <h3>Sahuji Papad</h3>
-            <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
-            <p class="stack">React · Express · MongoDB · Razorpay</p>
-            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
-          </div>
-          <div class="project-visual"><img src="sahuji-storefront.webp" alt="Sahuji Papad’s live storefront" loading="lazy" decoding="async"></div>
-        </article>
-        <article class="project recovery" id="showcase-recovery">
-          <div class="project-copy">
-            <p class="eyebrow">Backend reliability · Team project</p>
-            <h3>DevForge Recovery Console</h3>
-            <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
-            <p class="stack">Python · Crash recovery · Key rotation</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
-          </div>
-          <div class="project-visual"><div class="project-terminal"><span>Crash recovery · before commit</span><p>01  Stage key rotation<br>02  Interrupt the worker<br>03  Restart and verify</p><strong>Previous key version survives</strong></div></div>
-        </article>
-        <article class="project rendering" id="showcase-shell">
-          <div class="project-copy">
-            <p class="eyebrow">Command-line tools · CodeCrafters</p>
-            <h3>Java Shell</h3>
-            <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
-            <p class="stack">Java · ProcessBuilder · Java NIO</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
-          </div>
-          <div class="project-visual"><div class="project-terminal"><span>Java Shell · pipeline example</span><pre><code>$ echo hello | wc -c
-6</code></pre><strong>Output flows between processes</strong></div></div>
-        </article>
-        <article class="project ai" id="showcase-yaml">
-          <div class="project-copy">
-            <p class="eyebrow">Applied AI · Team prototype</p>
-            <h3>YAML Multi-Agent Engine</h3>
-            <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
-            <p class="stack">Python · YAML · ChromaDB · MCP</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
-          </div>
-          <div class="project-visual"><div class="project-terminal"><span>YAML workflow · offline example</span><p>Reviewer → Editor → Publisher</p><strong>Stages run in order</strong></div></div>
-        </article>
-      </div>
-      <div class="project-demos" aria-labelledby="demos-title">
-        <h3 id="demos-title">Try a demo</h3>
-        <div class="demo-links">
-          <a href="ember-bay.html"><strong>Explore Ember Bay</strong><span>Visit six landmarks in the playable island.</span></a>
-          <a href="#shell-demo"><strong>Try Java Shell examples</strong><span>Step through pipes, redirection, and background jobs.</span></a>
-        </div>
-      </div>
-    </section>
-
     <section id="timeline" class="section timeline" aria-labelledby="timeline-title">
-      <h2 id="timeline-title" class="timeline-title"><span aria-hidden="true">06 ·</span> Timeline</h2>
-      <div class="timeline-group">
-        <h3>2021–2025 · The Beginning</h3>
-        <ol class="timeline-list" role="list">
-          <li class="timeline-entry">
-            <time datetime="2021-11-30">Nov 30, 2021</time>
-            <div class="timeline-entry-copy">
-              <h4>Joined GitHub</h4>
-              <p>Started my journey into programming, exploring software development and building technical skills.</p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2025-08">Aug 2025</time>
-            <div class="timeline-entry-copy">
-              <h4>Joined Scaler School of Technology</h4>
-              <p>Began my undergraduate journey in Computer Science and Engineering, focusing on software development, problem-solving, and AI.</p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2025-09">Sep 2025</time>
-            <div class="timeline-entry-copy">
-              <h4>Joined IIT Madras BS</h4>
-              <p>Started the BS in Data Science and Applications, building a strong foundation in mathematics, statistics, programming, and machine learning.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="timeline-group">
-        <h3>2026 · Building &amp; Experimenting</h3>
-        <ol class="timeline-list" role="list">
-          <li class="timeline-entry">
-            <time datetime="2026-01-02">Jan 2, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Developer Portfolio</h4>
-              <p>Created my personal developer portfolio featuring Codeforces and GitHub statistics, project demonstrations, and the Ember Bay voxel world.</p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-01-17">Jan 17, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Multi-Agent AI Orchestrator Engine</h4>
-              <p>Developed a Python-based engine for defining, validating, and executing multi-agent workflows through YAML configurations.</p>
-              <details class="journal-demo">
-                <summary>See success and failure paths</summary>
-                <dl class="journal-outcomes">
-                  <div><dt>Success · exit 0</dt><dd>Reviewer → Editor → Publisher</dd></div>
-                  <div><dt>Editor timeout · exit 1</dt><dd>Reviewer output retained. Publisher skipped.</dd></div>
-                </dl>
-              </details>
-              <p class="journal-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine#offline-example">Run the offline example</a></p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-05-13">May 13, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Nudge</h4>
-              <p>Started building a productivity-focused application designed to help users manage tasks and improve focus.</p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-05-17">May 17, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Nudge: Ship to Scale</h4>
-              <p>Continued developing and refining the Nudge project, exploring its evolution into a more scalable application.</p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-06-16">Jun 16, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Shell-Java</h4>
-              <p>Built a Unix-like shell in Java featuring command parsing, pipelines, I/O redirection, and background job execution.</p>
-              <details id="shell-demo" class="journal-demo" data-replay>
-                <summary>Step through shell examples</summary>
-                <ol class="journal-steps">
-                  <li><code>echo hello | wc -c</code><br>Passes output to the next command.</li>
-                  <li><code>echo hello &gt; output.txt</code><br>Writes output to a file.</li>
-                  <li><code>sleep 2 &amp;</code><br>Runs a job in the background.</li>
-                </ol>
-              </details>
-              <p class="journal-links"><a href="https://github.com/viveksarathe/shell-java">View source</a></p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-08-22">Aug 22, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Nudge v2</h4>
-              <p>Started a new iteration of Nudge, continuing the application&#x27;s development and refinement.</p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-08-27">Aug 27, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Focusa</h4>
-              <p>Evolved Nudge into Focusa, a full-stack study planner featuring focus timers, task tracking, and real-time study rooms.</p>
-              <p class="journal-progression">Nudge → Nudge v2 → Focusa</p>
-              <p class="journal-links"><a href="https://github.com/viveksarathe/focusa-app">Explore Focusa on GitHub</a></p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div class="timeline-group">
-        <h3>Late 2026 · Engineering &amp; Growth</h3>
-        <ol class="timeline-list" role="list">
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-11">Nov 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Codeforces Pupil</h4>
-              <p>Achieved Pupil rank on Codeforces through consistent competitive programming practice and algorithmic problem-solving.</p>
-              <p class="journal-progression">Nov 21 <strong>1,188</strong> → Nov 22 <strong>1,201</strong> → Nov 27 <strong>1,230</strong></p>
-              <p class="journal-links"><a href="#rating-chart">Explore rating history</a><a href="https://codeforces.com/contests/with/Viveksarathe">View contest results</a></p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-11-05">Nov 5, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Sahuji Papad</h4>
-              <p>Built a full-stack e-commerce storefront for a family business, featuring Razorpay checkout, payment verification, and an admin dashboard.</p>
-              <figure class="journal-figure">
-                <a class="journal-preview" href="sahuji-storefront.webp" data-preview>
-                  <img src="sahuji-storefront.webp" alt="Sahuji Papad’s public storefront" loading="lazy" decoding="async">
-                  <span>Enlarge image <span aria-hidden="true">↗</span></span>
-                </a>
-                <figcaption>The live storefront and catalog.</figcaption>
-              </figure>
-              <p class="journal-links"><a href="https://sahujipapad.com/">Open storefront</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Payment regression tests</a></p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-11-16">Nov 16, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>DevConnect</h4>
-              <p>Started developing a Spring Boot-based developer networking application as part of the Scaler School of Technology curriculum.</p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-11-26">Nov 26, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>DevForge Key Identity Guard</h4>
-              <p>Developed a security-focused project involving device revocation, crash-safe key rotation, and audit evidence verification.</p>
-              <details class="journal-demo" data-replay>
-                <summary>Replay the recovery scenario</summary>
-                <p>Illustrated walkthrough of a crash before commit.</p>
-                <ol class="journal-steps">
-                  <li><strong>Stage rotation.</strong> Worker A stages a new key while version 1 remains committed.</li>
-                  <li><strong>Interrupt the worker.</strong> The test stops worker A before version 2 commits.</li>
-                  <li><strong>Restart and verify.</strong> Version 1 survives and the revoked device remains blocked.</li>
-                </ol>
-              </details>
-              <p class="journal-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Open recovery walkthrough</a></p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-12-03">Dec 3, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>GitHub Profile</h4>
-              <p>Created a dedicated GitHub profile repository showcasing my development journey and selected projects.</p>
-            </div>
-          </li>
-          <li class="timeline-entry">
-            <time datetime="2026-12-13">Dec 13, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Resume Repository</h4>
-              <p>Created a dedicated repository to maintain and manage my developer resume.</p>
-            </div>
-          </li>
-          <li class="timeline-entry timeline-feature">
-            <time datetime="2026-12-13">Dec 13, 2026</time>
-            <div class="timeline-entry-copy">
-              <h4>Portfolio Update</h4>
-              <p>Pushed the latest improvements and updates to my personal developer portfolio.</p>
-              <figure class="journal-figure">
-                <a class="journal-preview" href="ember-bay-preview.webp" data-preview>
-                  <img src="ember-bay-preview.webp" alt="Ember Bay’s voxel island with its six landmarks" loading="lazy" decoding="async">
-                  <span>Enlarge image <span aria-hidden="true">↗</span></span>
-                </a>
-                <figcaption>Ember Bay, captured from the playable world.</figcaption>
-              </figure>
-              <p class="journal-links"><a href="ember-bay.html">Explore Ember Bay</a></p>
-            </div>
-          </li>
-        </ol>
-      </div>
+      <h2 id="timeline-title">Timeline</h2>
+      <ul class="timeline-highlights">
+        <li><a href="#milestone-sahuji"><strong>Sahuji Papad</strong><span>Storefront and payment verification</span></a></li>
+        <li><a href="#milestone-devforge"><strong>DevForge</strong><span>Recovery after an interrupted key rotation</span></a></li>
+        <li><a href="#milestone-pupil"><strong>Codeforces Pupil</strong><span>Rating progression through 1,200</span></a></li>
+        <li><a href="#milestone-ember"><strong>Ember Bay</strong><span>Playable voxel island</span></a></li>
+      </ul>
+      <details class="timeline-archive" id="timeline-archive">
+        <summary>View full timeline · 17 milestones</summary>
+        <div class="timeline-group">
+          <h3>2021–2025 · The Beginning</h3>
+          <ol class="timeline-list" role="list">
+            <li class="timeline-entry">
+              <time datetime="2021-11-30">Nov 30, 2021</time>
+              <div class="timeline-entry-copy">
+                <h4>Joined GitHub</h4>
+                <p>Started my journey into programming, exploring software development and building technical skills.</p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2025-08">Aug 2025</time>
+              <div class="timeline-entry-copy">
+                <h4>Joined Scaler School of Technology</h4>
+                <p>Began my undergraduate journey in Computer Science and Engineering, focusing on software development, problem-solving, and AI.</p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2025-09">Sep 2025</time>
+              <div class="timeline-entry-copy">
+                <h4>Joined IIT Madras BS</h4>
+                <p>Started the BS in Data Science and Applications, building a strong foundation in mathematics, statistics, programming, and machine learning.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="timeline-group">
+          <h3>2026 · Building &amp; Experimenting</h3>
+          <ol class="timeline-list" role="list">
+            <li class="timeline-entry">
+              <time datetime="2026-01-02">Jan 2, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Developer Portfolio</h4>
+                <p>Created my personal developer portfolio featuring Codeforces and GitHub statistics, project demonstrations, and the Ember Bay voxel world.</p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-01-17">Jan 17, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Multi-Agent AI Orchestrator Engine</h4>
+                <p>Developed a Python-based engine for defining, validating, and executing multi-agent workflows through YAML configurations.</p>
+                <details class="journal-demo">
+                  <summary>See success and failure paths</summary>
+                  <dl class="journal-outcomes">
+                    <div><dt>Success · exit 0</dt><dd>Reviewer → Editor → Publisher</dd></div>
+                    <div><dt>Editor timeout · exit 1</dt><dd>Reviewer output retained. Publisher skipped.</dd></div>
+                  </dl>
+                </details>
+                <p class="journal-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine#offline-example">Run the offline example</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-05-13">May 13, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Nudge</h4>
+                <p>Started building a productivity-focused application designed to help users manage tasks and improve focus.</p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-05-17">May 17, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Nudge: Ship to Scale</h4>
+                <p>Continued developing and refining the Nudge project, exploring its evolution into a more scalable application.</p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-06-16">Jun 16, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Shell-Java</h4>
+                <p>Built a Unix-like shell in Java featuring command parsing, pipelines, I/O redirection, and background job execution.</p>
+                <details id="shell-demo" class="journal-demo" data-replay>
+                  <summary tabindex="-1">Step through shell examples</summary>
+                  <ol class="journal-steps">
+                    <li><code>echo hello | wc -c</code><br>Passes output to the next command.</li>
+                    <li><code>echo hello &gt; output.txt</code><br>Writes output to a file.</li>
+                    <li><code>sleep 2 &amp;</code><br>Runs a job in the background.</li>
+                  </ol>
+                </details>
+                <p class="journal-links"><a href="https://github.com/viveksarathe/shell-java">View source</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-08-22">Aug 22, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Nudge v2</h4>
+                <p>Started a new iteration of Nudge, continuing the application&#x27;s development and refinement.</p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-08-27">Aug 27, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Focusa</h4>
+                <p>Evolved Nudge into Focusa, a full-stack study planner featuring focus timers, task tracking, and real-time study rooms.</p>
+                <p class="journal-progression">Nudge → Nudge v2 → Focusa</p>
+                <p class="journal-links"><a href="https://github.com/viveksarathe/focusa-app">Explore Focusa on GitHub</a></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="timeline-group">
+          <h3>Late 2026 · Engineering &amp; Growth</h3>
+          <ol class="timeline-list" role="list">
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-11">Nov 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-pupil" tabindex="-1">Codeforces Pupil</h4>
+                <p>Achieved Pupil rank on Codeforces through consistent competitive programming practice and algorithmic problem-solving.</p>
+                <p class="journal-progression">Nov 21 <strong>1,188</strong> → Nov 22 <strong>1,201</strong> → Nov 27 <strong>1,230</strong></p>
+                <p class="journal-links"><a href="#rating-chart">Explore rating history</a><a href="https://codeforces.com/contests/with/Viveksarathe">View contest results</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-11-05">Nov 5, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-sahuji" tabindex="-1">Sahuji Papad</h4>
+                <p>Built a full-stack e-commerce storefront for a family business, featuring Razorpay checkout, payment verification, and an admin dashboard.</p>
+                <figure class="journal-figure">
+                  <a class="journal-preview" href="sahuji-storefront.webp" data-preview>
+                    <img src="sahuji-storefront.webp" alt="Sahuji Papad’s public storefront" loading="lazy" decoding="async">
+                    <span>Enlarge image <span aria-hidden="true">↗</span></span>
+                  </a>
+                  <figcaption>The live storefront and catalog.</figcaption>
+                </figure>
+                <p class="journal-links"><a href="https://sahujipapad.com/">Open storefront</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Payment regression tests</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-11-16">Nov 16, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>DevConnect</h4>
+                <p>Started developing a Spring Boot-based developer networking application as part of the Scaler School of Technology curriculum.</p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-11-26">Nov 26, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-devforge" tabindex="-1">DevForge Key Identity Guard</h4>
+                <p>Developed a security-focused project involving device revocation, crash-safe key rotation, and audit evidence verification.</p>
+                <details class="journal-demo" data-replay>
+                  <summary>Replay the recovery scenario</summary>
+                  <p>Illustrated walkthrough of a crash before commit.</p>
+                  <ol class="journal-steps">
+                    <li><strong>Stage rotation.</strong> Worker A stages a new key while version 1 remains committed.</li>
+                    <li><strong>Interrupt the worker.</strong> The test stops worker A before version 2 commits.</li>
+                    <li><strong>Restart and verify.</strong> Version 1 survives and the revoked device remains blocked.</li>
+                  </ol>
+                </details>
+                <p class="journal-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Open recovery walkthrough</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-12-03">Dec 3, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>GitHub Profile</h4>
+                <p>Created a dedicated GitHub profile repository showcasing my development journey and selected projects.</p>
+              </div>
+            </li>
+            <li class="timeline-entry">
+              <time datetime="2026-12-13">Dec 13, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4>Resume Repository</h4>
+                <p>Created a dedicated repository to maintain and manage my developer resume.</p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-12-13">Dec 13, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-ember" tabindex="-1">Portfolio Update</h4>
+                <p>Pushed the latest improvements and updates to my personal developer portfolio.</p>
+                <figure class="journal-figure">
+                  <a class="journal-preview" href="ember-bay-preview.webp" data-preview>
+                    <img src="ember-bay-preview.webp" alt="Ember Bay’s voxel island with its six landmarks" loading="lazy" decoding="async">
+                    <span>Enlarge image <span aria-hidden="true">↗</span></span>
+                  </a>
+                  <figcaption>Ember Bay, captured from the playable world.</figcaption>
+                </figure>
+                <p class="journal-links"><a href="ember-bay.html">Explore Ember Bay</a></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
     </section>
 
     <section class="section github" aria-labelledby="gh-title">
@@ -353,12 +378,12 @@
           <div><dt>Public repos</dt><dd id="gh-repos"></dd></div>
           <div><dt>Stars across these repos</dt><dd id="gh-stars"></dd></div>
         </dl>
-        <div class="box stats-plot">
-          <h3>Languages across repos</h3>
+        <p class="source" id="gh-source"></p>
+        <details class="github-languages">
+          <summary>Languages across repos</summary>
           <p>One primary language per public repo. Forks and archived repos are excluded.</p>
           <ul class="bar-chart" id="language-bars"></ul>
-        </div>
-        <p class="source" id="gh-source"></p>
+        </details>
       </div>
       <dl class="metrics github-metrics activity-snapshot">
         <div><dt>Contributions in the preceding year</dt><dd>422</dd></div>
