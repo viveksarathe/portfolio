@@ -1,9 +1,9 @@
 {
   "codeforces": {
-    "updatedAt": "2026-12-23T08:54:08.387Z",
+    "updatedAt": "2026-12-24T08:59:25.913Z",
     "current": 1128,
     "peak": 1230,
-    "problemsSolved": 495,
+    "problemsSolved": 497,
     "contests": [
       {
         "id": 2195,
@@ -248,8 +248,8 @@
     ]
   },
   "github": {
-    "updatedAt": "2026-12-23T08:54:08.387Z",
-    "repositories": 28,
+    "updatedAt": "2026-12-24T08:59:25.913Z",
+    "repositories": 29,
     "stars": 4,
     "languages": [
       {
@@ -265,11 +265,11 @@
         "count": 4
       },
       {
-        "name": "CSS",
-        "count": 2
+        "name": "Java",
+        "count": 3
       },
       {
-        "name": "Java",
+        "name": "CSS",
         "count": 2
       },
       {
