@@ -102,7 +102,6 @@ function barChart(id, values) {
 function renderCodeforces(stats) {
   const { contests, updatedAt } = stats;
   for (const [id, value] of Object.entries({
-    "hero-peak": stats.peak,
     "cf-peak": stats.peak,
     "cf-current": stats.current,
     "cf-contests": contests.length,
@@ -110,8 +109,6 @@ function renderCodeforces(stats) {
   if (Number.isSafeInteger(stats.problemsSolved) && stats.problemsSolved >= 0) {
     const solved = number.format(stats.problemsSolved);
     get("cf-solved").textContent = solved;
-    get("hero-solved").textContent = solved;
-    get("hero-solved-stat").hidden = false;
     get("cf-solved-source").hidden = true;
   }
 
@@ -268,24 +265,6 @@ document.querySelectorAll('a[href="#shell-demo"], .timeline-highlights a').forEa
 });
 revealTimelineLink();
 
-const projectSelector = document.querySelector(".project-selector");
-const projectButtons = Array.from(projectSelector.querySelectorAll("button"));
-const projectPanels = projectButtons.map((button) => get(button.getAttribute("aria-controls")));
-
-function showProject(selected) {
-  projectButtons.forEach((button, index) => {
-    const active = index === selected;
-    button.setAttribute("aria-pressed", String(active));
-    projectPanels[index].hidden = !active;
-  });
-}
-
-projectButtons.forEach((button, index) => {
-  button.addEventListener("click", () => showProject(index));
-});
-projectPanels[0].parentElement.classList.add("is-interactive");
-showProject(0);
-projectSelector.hidden = false;
 
 const worldCard = document.querySelector(".world-card");
 const mapMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");

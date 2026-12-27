@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CP Puzzles · Vivek Sarathe</title><meta name="description" content="Fair multiplayer algorithm challenges."><link rel="canonical" href="https://viveksarathe.tech/cp-puzzles.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Competitive programming · React and Spring Boot</p><h1>CP Puzzles</h1><p><strong>Fair multiplayer algorithm challenges.</strong> Both players need an identical puzzle set and deadline. Submissions and retries must not change a finished match inconsistently.</p></div><article class="project cp-puzzles" id="showcase-cp">
+          <div class="project-copy">
+            <p class="eyebrow">Competitive programming · Multiplayer game</p>
+            <h3>Overview</h3>
+            <p>I built a mobile-first game for practising algorithmic decisions without an IDE: 55 reviewed puzzles, topic-based practice and timed head-to-head challenges with shared puzzle packs.</p>
+            <p>Spring Boot grades versioned solutions on the server. PostgreSQL row locks serialize match submissions, deduplicate retries and prevent an accepted last-second attempt from racing the final result.</p>
+            <p class="stack">React · TypeScript · Java 21 · Spring Boot · PostgreSQL</p>
+            <div class="project-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading architecture</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Match consistency</strong><span>One shared challenge</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Match consistency flow">
+                  <div class="case-node"><strong>Shared pack</strong><small>Same puzzle versions</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Match lock</strong><small>Deadline + retry check</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Grader</strong><small>Persist verdict</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>reviewed puzzles</dt><dd>55</dd></div>
+                  <div><dt>timed matches</dt><dd>1v1</dd></div>
+                  <div><dt>verdict per attempt</dt><dd>One</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Server-side grading · PostgreSQL row locking</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a last-second submission</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Create a match.</strong> Both players receive the same ordered pack and deadline.</li>
+                <li><strong>Submit near the deadline.</strong> The API locks the match row, checks the attempt ID and deadline, grades the blocks, then saves the verdict.</li>
+                <li><strong>Retry and finish.</strong> The saved verdict is returned on retry. Final reads use the same lock, so a valid final attempt is not lost.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>The server retrieves the saved puzzle version and grades blocks. The transactional match submission locks its row, checks attempt ID and deadline, then saves the verdict. Final reads use the same lock.</p></article><article><h2>Evidence and limits</h2><p>The repository documents 55 reviewed puzzles and examples of server grading. The implementation can be inspected directly; dedicated multiplayer regression test results are not claimed.</p><p><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/ChallengeService.java">Challenge service</a> · <a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/PuzzleGrader.java">Puzzle grader</a></p></article></div><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>

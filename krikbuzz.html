@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live · Vivek Sarathe</title><meta name="description" content="Real-time cricket, without lost events."><link rel="canonical" href="https://viveksarathe.tech/krikbuzz.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Simulated T20 scoring · India AI Open · Solo build</p><h1>Krikbuzz Live</h1><p><strong>Real-time cricket, without lost events.</strong> The difficult part is not rendering scores; it is delivering the right state when an event arrives twice, Redis fails, or the browser reconnects.</p></div><article class="project krikbuzz" id="showcase-krikbuzz">
+          <div class="project-copy">
+            <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
+            <h3>Overview</h3>
+            <p>I built a live cricket match centre driven by a simulated T20 match. Each delivery, score update and outbox event commits atomically in PostgreSQL. Redis and WebSocket subscribers receive ordered updates, with cursor-based catch-up after reconnecting.</p>
+            <p>Fans can predict over totals, follow a leaderboard and ask AI questions grounded in committed ball-by-ball data. In a documented local load test, 50 clients received 1,500 deliveries without misses or duplicates (28 ms p95).</p>
+            <p class="stack">React · Node.js · Express · PostgreSQL · Redis · WebSocket · Sarvam AI</p>
+            <div class="project-links"><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test</a><a href="https://github.com/viveksarathe/krikbuzz-live">Source</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Event delivery</strong><span>Reconnect-safe scoring</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Event delivery flow">
+                  <div class="case-node"><strong>Ball event</strong><small>Simulator</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>local clients</dt><dd>50</dd></div>
+                  <div><dt>p95 latency</dt><dd>28 ms</dd></div>
+                  <div><dt>missed events</dt><dd>0</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Local load test · 24 Dec 2026 · 1,500 deliveries</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a missed delivery</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Commit ball 10.</strong> The simulator commits the delivery, score and outbox record in one PostgreSQL transaction.</li>
+                <li><strong>Disconnect the fan.</strong> Balls 11 and 12 still commit while the fan is offline. Their last applied sequence stays at 10.</li>
+                <li><strong>Resume the stream.</strong> The socket replays events after cursor 10 from PostgreSQL in order before sending live updates.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>A PostgreSQL transaction commits score, sequence and outbox together. Redis accelerates distribution rather than owning the source of truth; a reconnect cursor retrieves committed events in order.</p></article><article><h2>Evidence and limits</h2><p>On 24 Dec, a one-replica loopback test sent 30 balls to 50 clients: 1,500 event deliveries, zero misses and duplicates, 28 ms p95. A documented two-replica rehearsal also recovered affected sockets after one replica stopped. These are local measurements, not production traffic.</p><p><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load report</a> · <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/TEST_REPORT.md">Test report and limits</a></p></article></div><section class="replay-lab" aria-labelledby="replay-heading">
+<h2 id="replay-heading">Try a reconnect</h2><p>Illustrative local simulation, not a live server test. Generate balls while the fan is disconnected, then replay exactly the missed events.</p>
+<dl class="metrics"><div><dt>Server sequence</dt><dd id="lab-server">10</dd></div><div><dt>Fan cursor</dt><dd id="lab-client">10</dd></div><div><dt>Missing</dt><dd id="lab-missed">0</dd></div></dl>
+<div class="actions"><button class="button" id="lab-disconnect">Disconnect fan</button><button class="button solid" id="lab-ball">Generate ball</button><button class="button" id="lab-reconnect" disabled>Reconnect &amp; replay</button><button class="button" id="lab-reset">Reset</button></div><p id="lab-log" class="event-log" role="status">Connected. Both cursors are at 10.</p></section><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>

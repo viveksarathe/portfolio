@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vivek Sarathe’s competitive programming results, full-stack projects, and playable Ember Bay portfolio.">
-  <title>Vivek Sarathe · Developer Portfolio</title>
+  <meta name="description" content="Vivek Sarathe · backend and full-stack projects in real-time delivery, payment integrity and concurrency.">
+  <title>Vivek Sarathe · Backend &amp; Full-Stack Developer</title>
+  <link rel="canonical" href="https://viveksarathe.tech/">
+  <meta property="og:title" content="Vivek Sarathe · Backend &amp; Full-Stack Developer">
+  <meta property="og:description" content="Real-time cricket infrastructure, reliable payments and multiplayer systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://viveksarathe.tech/">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="stylesheet" href="portfolio.css">
@@ -14,171 +19,48 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="wordmark" href="./">VIVEK SARATHE</a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#codeforces">Codeforces</a>
-        <a href="#timeline">Timeline</a>
-        <a href="https://viveksarathe.cv/">Resume</a>
-        <a href="https://github.com/viveksarathe">GitHub</a>
-      </nav>
+      <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#about">About</a><a href="https://viveksarathe.cv/">Résumé</a><a href="https://github.com/viveksarathe">GitHub</a><a class="nav-contact" href="mailto:senv9098@gmail.com">Contact</a></nav>
     </div>
   </header>
   <main class="wrap">
-    <section class="hero" aria-labelledby="intro">
-      <div class="hero-copy">
-        <p class="eyebrow">Builder &amp; competitive programmer</p>
-        <h1 id="intro">Vivek<br> Sarathe</h1>
-        <p>I build full-stack web apps and backend systems. I also compete on Codeforces.</p>
-        <a class="hero-stats" href="#codeforces">
-          <span>Codeforces <span aria-hidden="true">↗</span></span>
-          <span><strong id="hero-peak">1,230</strong> peak rating</span>
-          <span id="hero-solved-stat" hidden><strong id="hero-solved"></strong> problems solved</span>
-        </a>
-        <div class="actions">
-          <a class="button solid" href="#projects">View projects</a>
-          <a class="button" href="https://viveksarathe.cv/">Résumé</a>
-        </div>
-      </div>
-      <a class="world-card" href="ember-bay.html">
-        <span class="world-card-header"><strong>Ember Bay</strong><small>Interactive 3D map</small></span>
-        <span class="world-card-preview">
-          <img src="ember-bay-preview.webp" alt="" width="960" height="600" fetchpriority="high">
-        </span>
-        <span class="world-card-action">Explore island <span aria-hidden="true">↗</span></span>
-      </a>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="project-title">
-      <div class="section-header">
-        <div><p class="eyebrow">Selected work</p><h2 id="project-title">Projects</h2></div>
-        <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
-      </div>
-      <div class="project-selector" role="group" aria-label="Select a project" hidden>
-        <button type="button" aria-controls="showcase-krikbuzz" aria-pressed="true"><strong>Krikbuzz</strong><span>Real-time sports &amp; AI</span></button>
-        <button type="button" aria-controls="showcase-cp" aria-pressed="false"><strong>CP Puzzles</strong><span>Multiplayer algorithm game</span></button>
-        <button type="button" aria-controls="showcase-store" aria-pressed="false"><strong>Sahuji Papad</strong><span>Commerce &amp; payments</span></button>
-        <button type="button" aria-controls="showcase-recovery" aria-pressed="false"><strong>DevForge</strong><span>Backend recovery</span></button>
-        <button type="button" aria-controls="showcase-shell" aria-pressed="false"><strong>Java Shell</strong><span>Command-line tooling</span></button>
-        <button type="button" aria-controls="showcase-yaml" aria-pressed="false"><strong>YAML Engine</strong><span>Workflow orchestration</span></button>
-      </div>
-      <div class="projects">
-        <article class="project krikbuzz" id="showcase-krikbuzz">
-          <div class="project-copy">
-            <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
-            <h3>Krikbuzz Live</h3>
-            <p>I built a live cricket match centre driven by a simulated T20 match. Each delivery, score update and outbox event commits atomically in PostgreSQL. Redis and WebSocket subscribers receive ordered updates, with cursor-based catch-up after reconnecting.</p>
-            <p>Fans can predict over totals, follow a leaderboard and ask AI questions grounded in committed ball-by-ball data. In a documented local load test, 50 clients received 1,500 deliveries without misses or duplicates (28 ms p95).</p>
-            <p class="stack">React · Node.js · Express · PostgreSQL · Redis · WebSocket · Sarvam AI</p>
-            <div class="project-links"><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test</a><a href="https://github.com/viveksarathe/krikbuzz-live">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Event delivery</strong><span>Reconnect-safe scoring</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Event delivery flow">
-                  <div class="case-node"><strong>Ball event</strong><small>Simulator</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>local clients</dt><dd>50</dd></div>
-                  <div><dt>p95 latency</dt><dd>28 ms</dd></div>
-                  <div><dt>missed events</dt><dd>0</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Local load test · 24 Dec 2026 · 1,500 deliveries</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a missed delivery</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Commit ball 10.</strong> The simulator commits the delivery, score and outbox record in one PostgreSQL transaction.</li>
-                <li><strong>Disconnect the fan.</strong> Balls 11 and 12 still commit while the fan is offline. Their last applied sequence stays at 10.</li>
-                <li><strong>Resume the stream.</strong> The socket replays events after cursor 10 from PostgreSQL in order before sending live updates.</li>
-              </ol>
-            </details>
-          </div>
-        </article>
-        <article class="project cp-puzzles" id="showcase-cp">
-          <div class="project-copy">
-            <p class="eyebrow">Competitive programming · Multiplayer game</p>
-            <h3>CP Puzzles</h3>
-            <p>I built a mobile-first game for practising algorithmic decisions without an IDE: 55 reviewed puzzles, topic-based practice and timed head-to-head challenges with shared puzzle packs.</p>
-            <p>Spring Boot grades versioned solutions on the server. PostgreSQL row locks serialize match submissions, deduplicate retries and prevent an accepted last-second attempt from racing the final result.</p>
-            <p class="stack">React · TypeScript · Java 21 · Spring Boot · PostgreSQL</p>
-            <div class="project-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading architecture</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Match consistency</strong><span>One shared challenge</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Match consistency flow">
-                  <div class="case-node"><strong>Shared pack</strong><small>Same puzzle versions</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Match lock</strong><small>Deadline + retry check</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Grader</strong><small>Persist verdict</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>reviewed puzzles</dt><dd>55</dd></div>
-                  <div><dt>timed matches</dt><dd>1v1</dd></div>
-                  <div><dt>verdict per attempt</dt><dd>One</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Server-side grading · PostgreSQL row locking</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a last-second submission</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Create a match.</strong> Both players receive the same ordered pack and deadline.</li>
-                <li><strong>Submit near the deadline.</strong> The API locks the match row, checks the attempt ID and deadline, grades the blocks, then saves the verdict.</li>
-                <li><strong>Retry and finish.</strong> The saved verdict is returned on retry. Final reads use the same lock, so a valid final attempt is not lost.</li>
-              </ol>
-            </details>
-          </div>
-        </article>
-        <article class="project commerce" id="showcase-store">
-          <div class="project-copy">
-            <p class="eyebrow">Live client project · Sole developer</p>
-            <h3>Sahuji Papad</h3>
-            <p>I built and deployed a commerce platform for a real business: catalog, cart, checkout, order tracking and a role-protected admin dashboard. Signed Razorpay webhooks confirm payments even after checkout closes. A MongoDB transaction updates the order, stock and purchased cart lines together; a replay leaves stock unchanged.</p>
-            <p class="stack">React · Express · MongoDB · Razorpay</p>
-            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Payment integrity</strong><span>Real commerce workflow</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Payment integrity flow">
-                  <div class="case-node"><strong>Razorpay</strong><small>Signed capture</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Express</strong><small>Verify stored order</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>MongoDB</strong><small>Atomic finalization</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>order confirmed</dt><dd>Paid</dd></div>
-                  <div><dt>stock in example</dt><dd>−1</dd></div>
-                  <div><dt>extra on retry</dt><dd>0</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Illustrated single-item checkout · payment regression tests</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a duplicate payment webhook</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Capture payment.</strong> Example: one item is purchased with eight units in stock. The buyer closes checkout before the callback.</li>
-                <li><strong>Finalize via webhook.</strong> The server verifies the signed event and matches stored order, amount and currency. A MongoDB transaction marks the order paid and reduces stock to seven.</li>
-                <li><strong>Replay the webhook.</strong> The order is already finalized. The duplicate event does not decrement stock again; seven remain.</li>
-              </ol>
-            </details>
-          </div>
-        </article>
-        <article class="project recovery" id="showcase-recovery">
+    <section class="hero conversion-hero" aria-labelledby="intro">
+  <div class="hero-copy">
+    <p class="eyebrow">Vivek Sarathe · Bengaluru, India</p>
+    <h1 id="intro">Backend &amp; full-stack developer.</h1>
+    <p>I build systems that keep working when connections drop, payments repeat, or requests race.</p>
+    <div class="actions"><a class="button solid" href="#projects">Selected work</a><a class="button" href="https://viveksarathe.cv/">Résumé</a><a class="contact-link" href="mailto:senv9098@gmail.com">Email me</a></div>
+  </div>
+  <article class="flagship" id="showcase-krikbuzz" aria-labelledby="flagship-title">
+    <div class="flagship-top"><span>Flagship · India AI Open</span><span>Solo build</span></div>
+    <div class="flagship-body">
+      <h2 id="flagship-title">Krikbuzz Live</h2>
+      <p>Real-time simulated T20 match centre. Durable ball-by-ball replay survives dropped connections.</p>
+      <div class="case-flow" aria-label="Ball delivery flow"><div class="case-node"><strong>Ball event</strong><small>Simulator</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div></div>
+      <dl class="case-evidence"><div><dt>local test clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>missed events</dt><dd>0</dd></div></dl>
+      <small>24 Dec 2026 · local load test · 1,500 event deliveries</small>
+    </div>
+    <div class="flagship-actions"><a class="button solid" href="krikbuzz.html">Engineering case study</a><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a></div>
+  </article>
+</section>
+<section id="projects" class="section selected-work" aria-labelledby="project-title">
+  <div class="section-header"><h2 id="project-title">Selected work</h2><a href="https://github.com/viveksarathe?tab=repositories">All repos</a></div>
+  <div class="selected-grid">
+    <article id="showcase-store" class="featured-card commerce">
+      <p class="eyebrow">Live client project · Sole developer</p><h3>Sahuji Papad</h3>
+      <p>Commerce platform for a real business. Signed payment webhooks recover abandoned checkout; duplicate events cannot decrement inventory twice.</p>
+      <div class="proof-line"><strong>Payment integrity</strong><span>Razorpay → verified order → MongoDB transaction</span></div>
+      <div class="project-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div>
+      <p class="stack">React · Express · MongoDB · Razorpay</p>
+    </article>
+    <article id="showcase-cp" class="featured-card cp-puzzles">
+      <p class="eyebrow">Multiplayer product · Competitive programming</p><h3>CP Puzzles</h3>
+      <p>A mobile-first algorithm game with 55 reviewed puzzles and timed friend challenges. Versioned server-side grading and match-row locks protect retries and deadlines.</p>
+      <div class="proof-line"><strong>Match consistency</strong><span>Shared pack → transactional grading → saved verdict</span></div>
+      <div class="project-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
+      <p class="stack">React · TypeScript · Java · Spring Boot · PostgreSQL</p>
+    </article>
+  </div>
+  <details class="more-work" id="more-work"><summary>More engineering projects · DevForge, Java Shell, YAML Engine</summary><div class="projects"><article class="project recovery" id="showcase-recovery">
           <div class="project-copy">
             <p class="eyebrow">Backend reliability · Team project</p>
             <h3>DevForge Recovery Console</h3>
@@ -215,8 +97,7 @@
               </ol>
             </details>
           </div>
-        </article>
-        <article class="project rendering" id="showcase-shell">
+        </article><article class="project rendering" id="showcase-shell">
           <div class="project-copy">
             <p class="eyebrow">Command-line tools · CodeCrafters</p>
             <h3>Java Shell</h3>
@@ -253,8 +134,7 @@
               </ol>
             </details>
           </div>
-        </article>
-        <article class="project ai" id="showcase-yaml">
+        </article><article class="project ai" id="showcase-yaml">
           <div class="project-copy">
             <p class="eyebrow">Applied AI · Team prototype</p>
             <h3>YAML Multi-Agent Engine</h3>
@@ -291,17 +171,20 @@
               </ol>
             </details>
           </div>
-        </article>
-      </div>
-      <div class="project-demos" aria-labelledby="demos-title">
-        <h3 id="demos-title">Try a demo</h3>
-        <div class="demo-links">
-          <a href="ember-bay.html"><strong>Explore Ember Bay</strong><span>Visit six landmarks in the playable island.</span></a>
-          <a href="#shell-demo"><strong>Try Java Shell examples</strong><span>Step through pipes, redirection, and background jobs.</span></a>
-        </div>
-      </div>
-    </section>
-
+        </article></div></details>
+</section>
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="section-header"><h2 id="about-title">About me</h2><a href="https://viveksarathe.cv/">Full résumé</a></div>
+  <div class="about-grid"><div><p>I study Data Science and Applications at IIT Madras (expected 2029). I enjoy implementing the details that keep software consistent when payments retry, processes fail or multiple users act at once.</p><p class="stack">JavaScript · TypeScript · Java · Python · C++ · SQL</p></div>
+  <div class="about-tools"><strong>Engineering toolbox</strong><p>Node.js · Spring Boot · React · PostgreSQL · MongoDB · Redis · WebSocket · Git</p><a href="#codeforces">Competitive programming</a> · <a href="#timeline">My journey</a></div></div>
+</section>
+<section class="section island-section" aria-labelledby="island-title"><div><p class="eyebrow">Interactive portfolio</p><h2 id="island-title">Explore Ember Bay</h2><p>A playable voxel island representing my projects and journey. Explore at your own pace.</p></div><a class="world-card" href="ember-bay.html">
+        <span class="world-card-header"><strong>Ember Bay</strong><small>Interactive 3D map</small></span>
+        <span class="world-card-preview">
+          <img src="ember-bay-preview.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+        </span>
+        <span class="world-card-action">Explore island <span aria-hidden="true">↗</span></span>
+      </a></section>
     <section id="codeforces" class="section" aria-labelledby="cf-title">
       <div class="section-header">
         <div><p class="eyebrow">Competitive programming</p><h2 id="cf-title">Codeforces</h2></div>
@@ -309,9 +192,9 @@
       </div>
       <dl class="metrics">
         <div><dt>Peak rating</dt><dd id="cf-peak">1,230</dd></div>
-        <div><dt>Latest contest rating</dt><dd id="cf-current">1,169</dd></div>
-        <div><dt>Problems solved</dt><dd id="cf-solved">628</dd><small id="cf-solved-source">Profile snapshot · 13 Dec</small></div>
-        <div><dt>Rated contests</dt><dd id="cf-contests">37</dd></div>
+        <div><dt>Latest contest rating</dt><dd id="cf-current">1,163</dd></div>
+        <div><dt>Problems solved</dt><dd id="cf-solved">507</dd><small id="cf-solved-source">Codeforces snapshot · 27 Dec</small></div>
+        <div><dt>Rated contests</dt><dd id="cf-contests">41</dd></div>
       </dl>
       <div class="trend box">
         <div class="trend-header">
@@ -330,19 +213,19 @@
             <table>
               <thead><tr><th scope="col">Contest</th><th scope="col">Date</th><th scope="col">Rating</th></tr></thead>
               <tbody id="rating-data">
-                <tr><td>Round 1125</td><td><time datetime="2026-10-07">Oct 7</time></td><td>1092</td></tr>
-                <tr><td>DeepInfra Round 1</td><td><time datetime="2026-10-10">Oct 10</time></td><td>1106</td></tr>
-                <tr><td>Round 1127</td><td><time datetime="2026-10-11">Oct 11</time></td><td>1103</td></tr>
-                <tr><td>Educational Round 195</td><td><time datetime="2026-10-14">Oct 14</time></td><td>1107</td></tr>
-                <tr><td>Round 1131</td><td><time datetime="2026-10-31">Oct 31</time></td><td>1073</td></tr>
-                <tr><td>Round 1132</td><td><time datetime="2026-11-06">Nov 6</time></td><td>1003</td></tr>
-                <tr><td>Round 1134</td><td><time datetime="2026-11-12">Nov 12</time></td><td>1077</td></tr>
-                <tr><td>Round 1135</td><td><time datetime="2026-11-15">Nov 15</time></td><td>1148</td></tr>
-                <tr><td>Round 1136</td><td><time datetime="2026-11-21">Nov 21</time></td><td>1188</td></tr>
-                <tr><td>Round 1137</td><td><time datetime="2026-11-22">Nov 22</time></td><td>1201</td></tr>
-                <tr><td>Round 1138</td><td><time datetime="2026-11-27">Nov 27</time></td><td>1230</td></tr>
-                <tr><td>Round 1140</td><td><time datetime="2026-12-11">Dec 11</time></td><td>1169</td></tr>
-              </tbody>
+<tr><td>Round 1131</td><td><time datetime="2026-10-31">Oct 31</time></td><td>1073</td></tr>
+<tr><td>Round 1132</td><td><time datetime="2026-11-06">Nov 6</time></td><td>1003</td></tr>
+<tr><td>Round 1134</td><td><time datetime="2026-11-12">Nov 12</time></td><td>1077</td></tr>
+<tr><td>Round 1135</td><td><time datetime="2026-11-15">Nov 15</time></td><td>1148</td></tr>
+<tr><td>Round 1136</td><td><time datetime="2026-11-21">Nov 21</time></td><td>1188</td></tr>
+<tr><td>Round 1137</td><td><time datetime="2026-11-22">Nov 22</time></td><td>1201</td></tr>
+<tr><td>Round 1138</td><td><time datetime="2026-11-27">Nov 27</time></td><td>1230</td></tr>
+<tr><td>Round 1140</td><td><time datetime="2026-12-11">Dec 11</time></td><td>1169</td></tr>
+<tr><td>Educational Round 197</td><td><time datetime="2026-12-14">Dec 14</time></td><td>1119</td></tr>
+<tr><td>Round 1141</td><td><time datetime="2026-12-15">Dec 15</time></td><td>1116</td></tr>
+<tr><td>Round 1142</td><td><time datetime="2026-12-22">Dec 22</time></td><td>1128</td></tr>
+<tr><td>Round 1143</td><td><time datetime="2026-12-24">Dec 24</time></td><td>1163</td></tr>
+</tbody>
             </table>
           </div>
         </details>
@@ -352,7 +235,7 @@
         <p>Last six months, including this month</p>
         <ul class="bar-chart months" id="contest-bars"></ul>
       </div>
-      <p class="source" id="cf-source">Codeforces snapshot · 13 Dec 2026</p>
+      <p class="source" id="cf-source">Codeforces snapshot · 27 Dec 2026</p>
     </section>
 
     <section id="timeline" class="section timeline" aria-labelledby="timeline-title">

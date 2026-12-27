@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sahuji Papad · Vivek Sarathe</title><meta name="description" content="Reliable payments for a real business."><link rel="canonical" href="https://viveksarathe.tech/sahuji-papad.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Live client project · Sole developer</p><h1>Sahuji Papad</h1><p><strong>Reliable payments for a real business.</strong> The challenge: a payment may be captured even if the customer's browser closes. A repeated notification must not deduct stock again.</p></div><article class="project commerce" id="showcase-store">
+          <div class="project-copy">
+            <p class="eyebrow">Live client project · Sole developer</p>
+            <h3>Overview</h3>
+            <p>I built and deployed a commerce platform for a real business: catalog, cart, checkout, order tracking and a role-protected admin dashboard. Signed Razorpay webhooks confirm payments even after checkout closes. A MongoDB transaction updates the order, stock and purchased cart lines together; a replay leaves stock unchanged.</p>
+            <p class="stack">React · Express · MongoDB · Razorpay</p>
+            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Payment integrity</strong><span>Real commerce workflow</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Payment integrity flow">
+                  <div class="case-node"><strong>Razorpay</strong><small>Signed capture</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Express</strong><small>Verify stored order</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>MongoDB</strong><small>Atomic finalization</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>order confirmed</dt><dd>Paid</dd></div>
+                  <div><dt>stock in example</dt><dd>−1</dd></div>
+                  <div><dt>extra on retry</dt><dd>0</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Illustrated single-item checkout · payment regression tests</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a duplicate payment webhook</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Capture payment.</strong> Example: one item is purchased with eight units in stock. The buyer closes checkout before the callback.</li>
+                <li><strong>Finalize via webhook.</strong> The server verifies the signed event and matches stored order, amount and currency. A MongoDB transaction marks the order paid and reduces stock to seven.</li>
+                <li><strong>Replay the webhook.</strong> The order is already finalized. The duplicate event does not decrement stock again; seven remain.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>Verify amount, currency and stored Razorpay order; both callback and signed webhook use the same finalization path. The database transaction updates order, stock and cart together.</p></article><article><h2>Evidence and limits</h2><p>Regression tests use a temporary local MongoDB replica set and mocked payment responses. They cover missing callback, duplicate capture and incorrect amount/currency. The portfolio never exposes live customer information.</p><p><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment verification PR</a> · <a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a></p></article></div><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>

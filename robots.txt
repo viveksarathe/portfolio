@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://viveksarathe.tech/sitemap.xml
