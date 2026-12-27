@@ -23,27 +23,41 @@
     </div>
   </header>
   <main class="wrap">
-    <section class="hero conversion-hero" aria-labelledby="intro">
-  <div class="hero-copy">
-    <p class="eyebrow">Vivek Sarathe · Bengaluru, India</p>
-    <h1 id="intro">Backend &amp; full-stack developer.</h1>
-    <p>I build systems that keep working when connections drop, payments repeat, or requests race.</p>
-    <div class="actions"><a class="button solid" href="#projects">Selected work</a><a class="button" href="https://viveksarathe.cv/">Résumé</a><a class="contact-link" href="mailto:senv9098@gmail.com">Email me</a></div>
+    <section class="intro" aria-labelledby="intro">
+  <div class="intro-copy">
+    <p class="eyebrow">Bengaluru, India</p>
+    <h1 id="intro">Vivek Sarathe<span class="intro-period">.</span></h1>
+    <p class="intro-role">Backend &amp; full-stack developer</p>
+    <p class="intro-description">I build real-time systems, reliable payments and concurrent applications.</p>
   </div>
-  <article class="flagship" id="showcase-krikbuzz" aria-labelledby="flagship-title">
-    <div class="flagship-top"><span>Flagship · India AI Open</span><span>Solo build</span></div>
-    <div class="flagship-body">
-      <h2 id="flagship-title">Krikbuzz Live</h2>
-      <p>Real-time simulated T20 match centre. Durable ball-by-ball replay survives dropped connections.</p>
-      <div class="case-flow" aria-label="Ball delivery flow"><div class="case-node"><strong>Ball event</strong><small>Simulator</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div><span class="case-arrow" aria-hidden="true">→</span><div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div></div>
-      <dl class="case-evidence"><div><dt>local test clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>missed events</dt><dd>0</dd></div></dl>
-      <small>24 Dec 2026 · local load test · 1,500 event deliveries</small>
-    </div>
-    <div class="flagship-actions"><a class="button solid" href="krikbuzz.html">Engineering case study</a><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a></div>
-  </article>
+  <div class="intro-actions">
+    <a class="button solid" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+    <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <section id="projects" class="section selected-work" aria-labelledby="project-title">
   <div class="section-header"><h2 id="project-title">Selected work</h2><a href="https://github.com/viveksarathe?tab=repositories">All repos</a></div>
+  <article class="flagship-feature" id="showcase-krikbuzz" aria-labelledby="flagship-title">
+  <div class="flagship-copy">
+    <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
+    <h3 id="flagship-title">Krikbuzz Live</h3>
+    <p>Real-time simulated T20 cricket, with event delivery and replay that recover from dropped connections.</p>
+    <div class="flagship-links">
+      <a class="button solid" href="krikbuzz.html">View case study <span aria-hidden="true">↗</span></a>
+      <a href="https://krikbuzz.com/">Live app</a>
+      <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a>
+    </div>
+  </div>
+  <div class="flagship-results">
+    <p class="results-label">Local load test</p>
+    <dl class="results-metrics">
+      <div><dt>Clients</dt><dd>50</dd></div>
+      <div><dt>p95 latency</dt><dd>28 ms</dd></div>
+      <div><dt>Missed events</dt><dd>0</dd></div>
+    </dl>
+    <p class="results-note">1,500 event deliveries · 24 Dec 2026</p>
+  </div>
+</article>
   <div class="selected-grid">
     <article id="showcase-store" class="featured-card commerce">
       <p class="eyebrow">Live client project · Sole developer</p><h3>Sahuji Papad</h3>
