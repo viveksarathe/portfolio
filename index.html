@@ -54,7 +54,7 @@
       <div class="project-selector" role="group" aria-label="Select a project" hidden>
         <button type="button" aria-controls="showcase-krikbuzz" aria-pressed="true"><strong>Krikbuzz</strong><span>Real-time sports &amp; AI</span></button>
         <button type="button" aria-controls="showcase-cp" aria-pressed="false"><strong>CP Puzzles</strong><span>Multiplayer algorithm game</span></button>
-        <button type="button" aria-controls="showcase-store" aria-pressed="false"><strong>Sahuji Papad</strong><span>Live storefront</span></button>
+        <button type="button" aria-controls="showcase-store" aria-pressed="false"><strong>Sahuji Papad</strong><span>Commerce &amp; payments</span></button>
         <button type="button" aria-controls="showcase-recovery" aria-pressed="false"><strong>DevForge</strong><span>Backend recovery</span></button>
         <button type="button" aria-controls="showcase-shell" aria-pressed="false"><strong>Java Shell</strong><span>Command-line tooling</span></button>
         <button type="button" aria-controls="showcase-yaml" aria-pressed="false"><strong>YAML Engine</strong><span>Workflow orchestration</span></button>
@@ -69,11 +69,34 @@
             <p class="stack">React · Node.js · Express · PostgreSQL · Redis · WebSocket · Sarvam AI</p>
             <div class="project-links"><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test</a><a href="https://github.com/viveksarathe/krikbuzz-live">Source</a></div>
           </div>
-          <div class="project-visual krikbuzz-cover" aria-label="Krikbuzz engineering overview: simulated deliveries committed to PostgreSQL, published through Redis and replayed over WebSocket">
-            <div class="krik-cover-brand"><img src="krikbuzz-mark.png" width="512" height="512" alt="" decoding="async"><div><strong>Krikbuzz Live</strong><span>REAL-TIME MATCH CENTRE</span></div></div>
-            <div class="krik-cover-flow"><span>Ball event</span><b aria-hidden="true">→</b><span>PostgreSQL</span><b aria-hidden="true">→</b><span>WebSocket</span></div>
-            <div class="krik-cover-metrics"><div><strong>50</strong><span>clients</span></div><div><strong>28 ms</strong><span>p95 latency</span></div><div><strong>0</strong><span>missed deliveries</span></div></div>
-            <small>Local load test · 24 Dec 2026</small>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Event delivery</strong><span>Reconnect-safe scoring</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Event delivery flow">
+                  <div class="case-node"><strong>Ball event</strong><small>Simulator</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>local clients</dt><dd>50</dd></div>
+                  <div><dt>p95 latency</dt><dd>28 ms</dd></div>
+                  <div><dt>missed events</dt><dd>0</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Local load test · 24 Dec 2026 · 1,500 deliveries</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a missed delivery</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Commit ball 10.</strong> The simulator commits the delivery, score and outbox record in one PostgreSQL transaction.</li>
+                <li><strong>Disconnect the fan.</strong> Balls 11 and 12 still commit while the fan is offline. Their last applied sequence stays at 10.</li>
+                <li><strong>Resume the stream.</strong> The socket replays events after cursor 10 from PostgreSQL in order before sending live updates.</li>
+              </ol>
+            </details>
           </div>
         </article>
         <article class="project cp-puzzles" id="showcase-cp">
@@ -85,17 +108,73 @@
             <p class="stack">React · TypeScript · Java 21 · Spring Boot · PostgreSQL</p>
             <div class="project-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading architecture</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
           </div>
-          <div class="project-visual cp-cover"><img src="cp-puzzles-preview.png" alt="CP Puzzles homepage showing the algorithm decision game and Quick Play" loading="lazy" decoding="async" width="1160" height="427"><div class="cp-cover-footer"><strong>55 puzzles</strong><span>Timed 1v1 challenges</span></div></div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Match consistency</strong><span>One shared challenge</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Match consistency flow">
+                  <div class="case-node"><strong>Shared pack</strong><small>Same puzzle versions</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Match lock</strong><small>Deadline + retry check</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Grader</strong><small>Persist verdict</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>reviewed puzzles</dt><dd>55</dd></div>
+                  <div><dt>timed matches</dt><dd>1v1</dd></div>
+                  <div><dt>verdict per attempt</dt><dd>One</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Server-side grading · PostgreSQL row locking</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a last-second submission</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Create a match.</strong> Both players receive the same ordered pack and deadline.</li>
+                <li><strong>Submit near the deadline.</strong> The API locks the match row, checks the attempt ID and deadline, grades the blocks, then saves the verdict.</li>
+                <li><strong>Retry and finish.</strong> The saved verdict is returned on retry. Final reads use the same lock, so a valid final attempt is not lost.</li>
+              </ol>
+            </details>
+          </div>
         </article>
         <article class="project commerce" id="showcase-store">
           <div class="project-copy">
-            <p class="eyebrow">Live storefront · Sole developer</p>
+            <p class="eyebrow">Live client project · Sole developer</p>
             <h3>Sahuji Papad</h3>
-            <p>I built the catalog, checkout, and admin dashboard. Signed Razorpay webhooks confirm payments after the browser closes. A repeated webhook leaves stock unchanged.</p>
+            <p>I built and deployed a commerce platform for a real business: catalog, cart, checkout, order tracking and a role-protected admin dashboard. Signed Razorpay webhooks confirm payments even after checkout closes. A MongoDB transaction updates the order, stock and purchased cart lines together; a replay leaves stock unchanged.</p>
             <p class="stack">React · Express · MongoDB · Razorpay</p>
-            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment PR</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
+            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
           </div>
-          <div class="project-visual"><img src="sahuji-storefront.webp" alt="Sahuji Papad’s live storefront" loading="lazy" decoding="async"></div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Payment integrity</strong><span>Real commerce workflow</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Payment integrity flow">
+                  <div class="case-node"><strong>Razorpay</strong><small>Signed capture</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Express</strong><small>Verify stored order</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>MongoDB</strong><small>Atomic finalization</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>order confirmed</dt><dd>Paid</dd></div>
+                  <div><dt>stock in example</dt><dd>−1</dd></div>
+                  <div><dt>extra on retry</dt><dd>0</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Illustrated single-item checkout · payment regression tests</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a duplicate payment webhook</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Capture payment.</strong> Example: one item is purchased with eight units in stock. The buyer closes checkout before the callback.</li>
+                <li><strong>Finalize via webhook.</strong> The server verifies the signed event and matches stored order, amount and currency. A MongoDB transaction marks the order paid and reduces stock to seven.</li>
+                <li><strong>Replay the webhook.</strong> The order is already finalized. The duplicate event does not decrement stock again; seven remain.</li>
+              </ol>
+            </details>
+          </div>
         </article>
         <article class="project recovery" id="showcase-recovery">
           <div class="project-copy">
@@ -105,10 +184,35 @@
             <p class="stack">Python · Crash recovery · Key rotation</p>
             <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
           </div>
-          <div class="project-visual"><div class="project-terminal"><span>DevForge · recovery run excerpt</span><pre><code>$ python demo_cli.py --kill-at pre
-Harness Reached pre-commit checkpoint
-Harness Node A killed
-A       Revocation survived restart</code></pre><strong>Active key version after restart · 1</strong></div></div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Crash-safe rotation</strong><span>Durable key state</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Crash-safe rotation flow">
+                  <div class="case-node"><strong>Key v1</strong><small>Active key</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Stage v2</strong><small>Worker interrupted</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Restart</strong><small>Read committed state</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>pre-commit crash</dt><dd>v1</dd></div>
+                  <div><dt>post-commit crash</dt><dd>v2</dd></div>
+                  <div><dt>revoked device</dt><dd>403</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Documented recovery fixtures · before and after commit</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay recovery before commit</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Stage a rotation.</strong> Worker A prepares v2 while v1 is still committed. A revoked device is already denied.</li>
+                <li><strong>Interrupt the worker.</strong> The recovery fixture stops worker A before v2 commits.</li>
+                <li><strong>Restart and verify.</strong> v1 survives, the revoked device remains denied and a teammate retains access. A crash after commit instead preserves v2.</li>
+              </ol>
+            </details>
+          </div>
         </article>
         <article class="project rendering" id="showcase-shell">
           <div class="project-copy">
@@ -118,11 +222,35 @@ A       Revocation survived restart</code></pre><strong>Active key version after
             <p class="stack">Java · ProcessBuilder · Java NIO</p>
             <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
           </div>
-          <div class="project-visual"><div class="project-terminal"><span>Java Shell · captured terminal output</span><pre><code>$ echo hello | wc -c
-6
-$ echo hello &gt; output.txt
-$ cat output.txt
-hello</code></pre></div></div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Process pipeline</strong><span>Unix-style execution</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Process pipeline flow">
+                  <div class="case-node"><strong>echo hello</strong><small>Process A</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>pipe</strong><small>stdout → stdin</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>wc -c</strong><small>Process B</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>bytes returned</dt><dd>6</dd></div>
+                  <div><dt>redirect output</dt><dd>&gt;</dd></div>
+                  <div><dt>background job</dt><dd>&amp;</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Example command · echo hello | wc -c</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Trace a shell pipeline</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Parse the input.</strong> The parser separates commands and recognizes the pipe operator.</li>
+                <li><strong>Connect processes.</strong> The pipeline wires the output of echo hello to the input of wc -c.</li>
+                <li><strong>Return the output.</strong> wc -c counts six bytes, including the newline. The shell returns control once the foreground pipeline completes.</li>
+              </ol>
+            </details>
+          </div>
         </article>
         <article class="project ai" id="showcase-yaml">
           <div class="project-copy">
@@ -132,12 +260,35 @@ hello</code></pre></div></div>
             <p class="stack">Python · YAML · ChromaDB · MCP</p>
             <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
           </div>
-          <div class="project-visual"><div class="project-terminal"><span>YAML workflow · offline run excerpt</span><pre><code>$ python -m examples.offline_review
-{
-  "success": true,
-  "completed_agents": ["reviewer", "editor", "publisher"],
-  "history_saved": true
-}</code></pre></div></div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Workflow execution</strong><span>Failure-aware orchestration</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Workflow execution flow">
+                  <div class="case-node"><strong>Reviewer</strong><small>Produces output</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Editor</strong><small>Uses context</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Publisher</strong><small>Final result</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>success exit</dt><dd>0</dd></div>
+                  <div><dt>failure exit</dt><dd>1</dd></div>
+                  <div><dt>history retained</dt><dd>Saved</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Deterministic offline example · no API calls required</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a workflow failure</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Read the workflow.</strong> The engine loads the three-step YAML definition and executes its reviewer.</li>
+                <li><strong>Editor times out.</strong> The sequential executor marks the second step as failed and does not run the publisher.</li>
+                <li><strong>Save evidence.</strong> The reviewer output and failed step remain in the saved history. The CLI exits with code 1.</li>
+              </ol>
+            </details>
+          </div>
         </article>
       </div>
       <div class="project-demos" aria-labelledby="demos-title">
@@ -330,13 +481,7 @@ hello</code></pre></div></div>
               <div class="timeline-entry-copy">
                 <h4 id="milestone-sahuji" tabindex="-1">Sahuji Papad</h4>
                 <p>Built a full-stack e-commerce storefront for a family business, featuring Razorpay checkout, payment verification, and an admin dashboard.</p>
-                <figure class="journal-figure">
-                  <a class="journal-preview" href="sahuji-storefront.webp" data-preview>
-                    <img src="sahuji-storefront.webp" alt="Sahuji Papad’s public storefront" loading="lazy" decoding="async">
-                    <span>Enlarge image <span aria-hidden="true">↗</span></span>
-                  </a>
-                  <figcaption>The live storefront and catalog.</figcaption>
-                </figure>
+                <p class="journal-progression">Signed capture → verified order → atomic stock update. A retried confirmation changes inventory zero additional times.</p>
                 <p class="journal-links"><a href="https://sahujipapad.com/">Open storefront</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Payment regression tests</a></p>
               </div>
             </li>
