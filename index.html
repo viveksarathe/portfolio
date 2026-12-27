@@ -37,19 +37,25 @@
     <a class="studio-cp" href="#codeforces"><span>Competitive programmer</span><span aria-hidden="true">·</span><strong>1,230 peak rating</strong><span aria-hidden="true">↗</span></a>
   </div>
   <div class="studio-visual">
-    <article class="replay-preview" id="replay-preview" aria-labelledby="replay-preview-title">
-      <header class="replay-top"><div class="replay-brand"><span class="replay-mark" aria-hidden="true">K</span><span><strong>Krikbuzz Live</strong><small>My flagship project</small></span></div><span class="replay-flag"><i aria-hidden="true"></i> Interactive demo</span></header>
-      <div class="replay-content">
-        <div class="replay-heading"><div><h2 id="replay-preview-title">Recover the stream.</h2><p>Replay committed events when a fan reconnects.</p></div><span class="replay-indicator" id="preview-indicator">Offline</span></div>
-        <div class="replay-track" aria-label="Event sequence">
-          <div class="replay-row"><span class="row-label">Server</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div></div>
-          <div class="replay-row"><span class="row-label">Fan</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
+    <article class="replay-preview replay-sketch" id="replay-preview" aria-labelledby="replay-preview-title">
+      <header class="sketch-caption">
+        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Event recovery experiment</span></p>
+        <a href="krikbuzz.html">Case study <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="replay-board">
+        <div class="replay-paper">
+          <div class="paper-header"><span class="paper-title">Event log</span><span class="replay-indicator" id="preview-indicator">Offline</span></div>
+          <div class="replay-track" aria-label="Event sequence">
+            <div class="replay-row"><span class="row-label">Server</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div></div>
+            <div class="replay-row"><span class="row-label">Fan</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
+          </div>
+          <div class="paper-foot"><span id="preview-status" role="status">2 events to replay</span><span class="paper-arrow" aria-hidden="true">↻</span></div>
         </div>
-        <div class="replay-readout"><span id="preview-status" role="status"><strong>2</strong> events to replay</span><button type="button" class="replay-button" id="preview-action">Replay events <span aria-hidden="true">→</span></button></div>
+        <button type="button" class="replay-button sketch-action" id="preview-action">Replay events <span aria-hidden="true">→</span></button>
+        <span class="art-label">Reconnect-safe delivery · Local simulation</span>
       </div>
-      <div class="replay-bottom"><span>Illustrative local simulation</span><a href="krikbuzz.html">How it works <span aria-hidden="true">↗</span></a></div>
+      <p class="visual-caption"><span>India AI Open · Solo build</span><a href="https://krikbuzz.com/">Live project <span aria-hidden="true">↗</span></a></p>
     </article>
-    <p class="visual-caption"><span>Built for India AI Open · Solo project</span><a href="https://krikbuzz.com/">Open Krikbuzz <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 <section id="projects" class="section studio-work" aria-labelledby="project-title">
