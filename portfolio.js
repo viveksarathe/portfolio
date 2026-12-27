@@ -301,3 +301,37 @@ worldCard.addEventListener("pointerleave", () => {
   worldCard.style.removeProperty("--map-x");
   worldCard.style.removeProperty("--map-y");
 });
+
+
+// Enhance content already in the document; never hide it while waiting for JS.
+if ("IntersectionObserver" in window) {
+  const reveals = document.querySelectorAll([
+    ".section-header",
+    ".project-demos",
+    "#codeforces .metrics",
+    "#codeforces .trend",
+    "#codeforces .stats-plot",
+    ".timeline > h2",
+    ".timeline-highlights",
+    ".timeline-entry-copy",
+    ".github .metrics",
+    ".footer-inner",
+  ].join(", "));
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("scroll-revealed");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+  reveals.forEach((element) => revealObserver.observe(element));
+
+  // A single data-flow sequence plays when a diagram enters view or its tab is selected.
+  // There are no infinite animations or timers running off screen.
+  const flowObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("flow-in-view", entry.isIntersecting && entry.intersectionRatio >= 0.35);
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".case-flow").forEach((element) => flowObserver.observe(element));
+}

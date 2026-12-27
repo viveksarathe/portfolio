@@ -517,3 +517,45 @@ td, th { border-bottom: 1px solid #dcd2bb; padding: .45rem .35rem; }
   .case-flow { gap: .15rem; }
   .case-node strong { font-size: .68rem; }
 }
+
+
+/* Motion reinforces the existing retro UI without changing the layout or hiding content. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-revealed {
+    animation: scroll-reveal .42s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes scroll-reveal {
+    from { opacity: .85; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .case-flow.flow-in-view .case-node {
+    animation: case-node-signal .85s ease-out;
+  }
+  .case-flow.flow-in-view .case-node:nth-child(3) { animation-delay: .58s; }
+  .case-flow.flow-in-view .case-node:nth-child(5) { animation-delay: 1.16s; }
+  .case-flow.flow-in-view .case-arrow {
+    animation: case-arrow-signal .55s ease-out .28s;
+  }
+  .case-flow.flow-in-view .case-arrow:nth-child(4) { animation-delay: .86s; }
+
+  @keyframes case-node-signal {
+    0%, 100% { border-color: #9aa6ad; background-color: #223149; }
+    40% { border-color: var(--amber); background-color: #3b4656; }
+  }
+  @keyframes case-arrow-signal {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    40% { color: var(--white); transform: translateX(2px); }
+  }
+
+  details[data-replay][open] .journal-steps > li:not([hidden]) {
+    animation: walkthrough-enter .24s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes walkthrough-enter {
+    from { opacity: .45; transform: translateX(5px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .case-demo .journal-controls .button {
+    transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+}
