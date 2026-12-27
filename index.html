@@ -39,7 +39,7 @@
   <div class="studio-visual">
     <article class="replay-preview replay-sketch" id="replay-preview" aria-labelledby="replay-preview-title">
       <header class="sketch-caption">
-        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Event recovery experiment</span></p>
+        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Durable event delivery</span></p>
         <a href="krikbuzz.html">Case study <span aria-hidden="true">↗</span></a>
       </header>
       <div class="replay-board">
@@ -62,36 +62,43 @@
   <div class="studio-section-heading"><h2 id="project-title">Selected work<span>.</span></h2><a href="https://github.com/viveksarathe?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
   <article id="showcase-krikbuzz" class="work-flagship">
     <div class="work-flagship-copy">
-      <p class="eyebrow">Real-time systems · Solo build</p>
+      <p class="eyebrow">Distributed event delivery · Solo build</p>
       <h3><a href="krikbuzz.html">Krikbuzz Live <span aria-hidden="true">↗</span></a></h3>
-      <p>Simulated T20 match centre with committed ball-by-ball events, reconnect-safe updates and AI answers grounded in match data.</p>
+      <p>Atomic score and outbox commits in PostgreSQL, Redis/WebSocket fan-out, and cursor-based recovery when clients disconnect. Redis is not the source of truth.</p>
       <div class="work-links"><a href="krikbuzz.html">Case study</a><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a></div>
     </div>
-    <div class="work-benchmark"><span class="benchmark-label">Documented local load test</span><dl><div><dt>Clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl><small>1,500 event deliveries · Dec 24, 2026</small></div>
+    <div class="flagship-architecture"><div class="system-architecture"><span class="benchmark-label">Event delivery architecture</span><div class="system-flow" role="img" aria-label="Node.js simulator writes score and outbox atomically to PostgreSQL; Redis and WebSocket distribute live events."><div class="system-node"><strong>Node.js</strong><small>Ball simulator</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>PostgreSQL</strong><small>Atomic score + outbox</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>Redis / WS</strong><small>Live fan-out</small></div></div><p class="system-note">Reconnect → replay from PostgreSQL using last cursor</p></div><div class="work-benchmark"><span class="benchmark-label">Documented local load test</span><dl><div><dt>Clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl><small>1,500 event deliveries · Dec 24, 2026</small></div></div>
   </article>
   <div class="studio-projects">
     <article id="showcase-store" class="studio-project store-project">
-      <a class="project-art payment-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
-        <div class="payment-receipt"><span class="art-overline">PAYMENT RECEIVED</span><strong>Verified <span aria-hidden="true">✓</span></strong><div class="receipt-rule"></div><div class="receipt-row"><span>Order</span><b>Confirmed</b></div><div class="receipt-row"><span>Inventory</span><b>Updated once</b></div></div>
-        <div class="payment-stamp"><b>Retry?</b><span>Already processed</span><strong>✓</strong></div>
-        <span class="art-label">Payment integrity · Illustration</span>
+      <a class="project-art payment-art architecture-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
+        <div class="diagram-paper">
+          <div class="diagram-title"><span>Payment finalization</span><span>Idempotent</span></div>
+          <div class="system-flow" role="img" aria-label="Razorpay sends signed webhook to Express; verified payment finalizes order, stock and cart in MongoDB transaction."><div class="system-node"><strong>Razorpay</strong><small>Signed webhook</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>Express</strong><small>Verify payment</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>MongoDB</strong><small>Order + stock + cart</small></div></div>
+          <p class="system-note">↻ Duplicate event → no second stock deduction</p>
+        </div>
+        <span class="art-label">Payment integrity · Architecture</span>
       </a>
-      <div class="studio-project-copy"><p class="eyebrow">Live client project</p><h3><a href="sahuji-papad.html">Sahuji Papad <span aria-hidden="true">↗</span></a></h3><p>Commerce platform, checkout and admin dashboard. Signed webhooks and atomic updates protect payments and stock.</p><div class="work-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div><p class="work-stack">React · Node.js · MongoDB · Razorpay</p></div>
+      <div class="studio-project-copy"><p class="eyebrow">Live client project</p><h3><a href="sahuji-papad.html">Sahuji Papad <span aria-hidden="true">↗</span></a></h3><p>Checkout callbacks and signed webhooks share one finalization path. A MongoDB transaction updates order, stock and cart together—even when payment notifications retry.</p><div class="work-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div><p class="work-stack">React · Node.js · MongoDB · Razorpay</p></div>
     </article>
     <article id="showcase-cp" class="studio-project puzzle-project">
-      <a class="project-art puzzle-art" href="cp-puzzles.html" aria-label="Read the CP Puzzles multiplayer engineering case study">
-        <div class="puzzle-panel"><div class="puzzle-top"><span>FRIEND CHALLENGE</span><span class="puzzle-badge">55 puzzles</span></div><div class="puzzle-grid"><div><span>PLAYER A</span><strong>Submit</strong></div><div class="puzzle-versus">VS</div><div><span>PLAYER B</span><strong>Submit</strong></div></div><div class="puzzle-shared"><span aria-hidden="true">✓</span> Same puzzle pack. Same grading rules.</div></div>
-        <span class="art-label">Multiplayer consistency · Illustration</span>
+      <a class="project-art puzzle-art architecture-art" href="cp-puzzles.html" aria-label="Read the CP Puzzles multiplayer engineering case study">
+        <div class="diagram-paper">
+          <div class="diagram-title"><span>Match submission</span><span>55 reviewed puzzles</span></div>
+          <div class="system-flow" role="img" aria-label="Both players submit attempts; PostgreSQL match row is locked, deadline and retry are checked, then server grading saves verdict."><div class="system-node"><strong>Player A / B</strong><small>Submit attempt</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>Match row lock</strong><small>Deadline + retry check</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>Server grader</strong><small>Save verdict</small></div></div>
+          <p class="system-note">↻ Same attempt ID → return saved verdict</p>
+        </div>
+        <span class="art-label">Concurrency control · Architecture</span>
       </a>
-      <div class="studio-project-copy"><p class="eyebrow">Competitive programming product</p><h3><a href="cp-puzzles.html">CP Puzzles <span aria-hidden="true">↗</span></a></h3><p>55 reviewed algorithm puzzles and timed friend challenges, with versioned server-side grading and safe retries.</p><div class="work-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div><p class="work-stack">React · TypeScript · Spring Boot · PostgreSQL</p></div>
+      <div class="studio-project-copy"><p class="eyebrow">Concurrent multiplayer grading</p><h3><a href="cp-puzzles.html">CP Puzzles <span aria-hidden="true">↗</span></a></h3><p>PostgreSQL row locks serialize submissions and final reads. Versioned server-side grading, deadline checks and attempt IDs protect the match result from retries and finish races.</p><div class="work-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div><p class="work-stack">React · TypeScript · Spring Boot · PostgreSQL</p></div>
     </article>
   </div>
   <section class="studio-more" id="more-work" aria-labelledby="more-title">
     <h3 id="more-title">More projects</h3>
     <div class="studio-project-list">
-      <article id="showcase-recovery"><div><h4><a href="devforge.html">DevForge Recovery Console</a></h4><p>Crash-safe key rotation · Python</p></div><a class="row-walkthrough" href="devforge.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
-      <article id="showcase-shell"><div><h4><a href="java-shell.html">Java Shell</a></h4><p>Unix pipes and process execution · Java</p></div><a class="row-walkthrough" href="java-shell.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
-      <article id="showcase-yaml"><div><h4><a href="yaml-engine.html">YAML Multi-Agent Engine</a></h4><p>Agent orchestration · Python, ChromaDB</p></div><a class="row-walkthrough" href="yaml-engine.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-recovery"><div><h4><a href="devforge.html">DevForge Recovery Console</a></h4><p>Team project · Recovery before and after key commit; revoked devices stay blocked</p></div><a class="row-walkthrough" href="devforge.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-shell"><div><h4><a href="java-shell.html">Java Shell</a></h4><p>Java · Quote parsing, process pipelines, redirection and background jobs</p></div><a class="row-walkthrough" href="java-shell.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-yaml"><div><h4><a href="yaml-engine.html">YAML Multi-Agent Engine</a></h4><p>Team prototype · YAML execution, context persistence and halting on step failure</p></div><a class="row-walkthrough" href="yaml-engine.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
     </div>
   </section>
 </section>
