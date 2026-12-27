@@ -52,12 +52,41 @@
         <a href="https://github.com/viveksarathe?tab=repositories">All repos</a>
       </div>
       <div class="project-selector" role="group" aria-label="Select a project" hidden>
-        <button type="button" aria-controls="showcase-store" aria-pressed="true"><strong>Sahuji Papad</strong><span>Live storefront</span></button>
+        <button type="button" aria-controls="showcase-krikbuzz" aria-pressed="true"><strong>Krikbuzz</strong><span>Real-time sports &amp; AI</span></button>
+        <button type="button" aria-controls="showcase-cp" aria-pressed="false"><strong>CP Puzzles</strong><span>Multiplayer algorithm game</span></button>
+        <button type="button" aria-controls="showcase-store" aria-pressed="false"><strong>Sahuji Papad</strong><span>Live storefront</span></button>
         <button type="button" aria-controls="showcase-recovery" aria-pressed="false"><strong>DevForge</strong><span>Backend recovery</span></button>
         <button type="button" aria-controls="showcase-shell" aria-pressed="false"><strong>Java Shell</strong><span>Command-line tooling</span></button>
         <button type="button" aria-controls="showcase-yaml" aria-pressed="false"><strong>YAML Engine</strong><span>Workflow orchestration</span></button>
       </div>
       <div class="projects">
+        <article class="project krikbuzz" id="showcase-krikbuzz">
+          <div class="project-copy">
+            <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
+            <h3>Krikbuzz Live</h3>
+            <p>I built a live cricket match centre driven by a simulated T20 match. Each delivery, score update and outbox event commits atomically in PostgreSQL. Redis and WebSocket subscribers receive ordered updates, with cursor-based catch-up after reconnecting.</p>
+            <p>Fans can predict over totals, follow a leaderboard and ask AI questions grounded in committed ball-by-ball data. In a documented local load test, 50 clients received 1,500 deliveries without misses or duplicates (28 ms p95).</p>
+            <p class="stack">React · Node.js · Express · PostgreSQL · Redis · WebSocket · Sarvam AI</p>
+            <div class="project-links"><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test</a><a href="https://github.com/viveksarathe/krikbuzz-live">Source</a></div>
+          </div>
+          <div class="project-visual krikbuzz-cover" aria-label="Krikbuzz engineering overview: simulated deliveries committed to PostgreSQL, published through Redis and replayed over WebSocket">
+            <div class="krik-cover-brand"><img src="krikbuzz-mark.png" width="512" height="512" alt="" decoding="async"><div><strong>Krikbuzz Live</strong><span>REAL-TIME MATCH CENTRE</span></div></div>
+            <div class="krik-cover-flow"><span>Ball event</span><b aria-hidden="true">→</b><span>PostgreSQL</span><b aria-hidden="true">→</b><span>WebSocket</span></div>
+            <div class="krik-cover-metrics"><div><strong>50</strong><span>clients</span></div><div><strong>28 ms</strong><span>p95 latency</span></div><div><strong>0</strong><span>missed deliveries</span></div></div>
+            <small>Local load test · 24 Dec 2026</small>
+          </div>
+        </article>
+        <article class="project cp-puzzles" id="showcase-cp">
+          <div class="project-copy">
+            <p class="eyebrow">Competitive programming · Multiplayer game</p>
+            <h3>CP Puzzles</h3>
+            <p>I built a mobile-first game for practising algorithmic decisions without an IDE: 55 reviewed puzzles, topic-based practice and timed head-to-head challenges with shared puzzle packs.</p>
+            <p>Spring Boot grades versioned solutions on the server. PostgreSQL row locks serialize match submissions, deduplicate retries and prevent an accepted last-second attempt from racing the final result.</p>
+            <p class="stack">React · TypeScript · Java 21 · Spring Boot · PostgreSQL</p>
+            <div class="project-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading architecture</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
+          </div>
+          <div class="project-visual cp-cover"><img src="cp-puzzles-preview.png" alt="CP Puzzles homepage showing the algorithm decision game and Quick Play" loading="lazy" decoding="async" width="1160" height="427"><div class="cp-cover-footer"><strong>55 puzzles</strong><span>Timed 1v1 challenges</span></div></div>
+        </article>
         <article class="project commerce" id="showcase-store">
           <div class="project-copy">
             <p class="eyebrow">Live storefront · Sole developer</p>
@@ -176,13 +205,15 @@ hello</code></pre></div></div>
     <section id="timeline" class="section timeline" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Timeline</h2>
       <ul class="timeline-highlights">
+        <li><a href="#milestone-krikbuzz"><strong>Krikbuzz Live</strong><span>Durable real-time scoring and AI</span></a></li>
+        <li><a href="#milestone-cp"><strong>CP Puzzles</strong><span>Transaction-safe multiplayer puzzles</span></a></li>
         <li><a href="#milestone-sahuji"><strong>Sahuji Papad</strong><span>Storefront and payment verification</span></a></li>
         <li><a href="#milestone-devforge"><strong>DevForge</strong><span>Recovery after an interrupted key rotation</span></a></li>
         <li><a href="#milestone-pupil"><strong>Codeforces Pupil</strong><span>Rating progression through 1,200</span></a></li>
         <li><a href="#milestone-ember"><strong>Ember Bay</strong><span>Playable voxel island</span></a></li>
       </ul>
       <details class="timeline-archive" id="timeline-archive">
-        <summary>View full timeline · 17 milestones</summary>
+        <summary>View full timeline · 19 milestones</summary>
         <div class="timeline-group">
           <h3>2021–2025 · The Beginning</h3>
           <ol class="timeline-list" role="list">
@@ -360,6 +391,22 @@ hello</code></pre></div></div>
                   <figcaption>Ember Bay, captured from the playable world.</figcaption>
                 </figure>
                 <p class="journal-links"><a href="ember-bay.html">Explore Ember Bay</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-cp" tabindex="-1">CP Puzzles</h4>
+                <p>Started a mobile-first competitive programming game with versioned server-side grading, shared puzzle packs, and transaction-safe friend challenges.</p>
+                <p class="journal-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">View source</a></p>
+              </div>
+            </li>
+            <li class="timeline-entry timeline-feature">
+              <time datetime="2026-12-23">Dec 23, 2026</time>
+              <div class="timeline-entry-copy">
+                <h4 id="milestone-krikbuzz" tabindex="-1">Krikbuzz Live</h4>
+                <p>Started the India AI Open solo build: a simulated cricket match centre with durable event replay, live predictions, and AI answers grounded in committed score data.</p>
+                <p class="journal-links"><a href="https://krikbuzz.com/">Open Krikbuzz</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a></p>
               </div>
             </li>
           </ol>

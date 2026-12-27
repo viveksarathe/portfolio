@@ -1,4 +1,20 @@
 export const projects = {
+  krikbuzz: {
+    meta: "FLAGSHIP / INDIA AI OPEN / SOLO BUILD",
+    title: "Krikbuzz Live",
+    summary: "A simulated T20 match centre with real-time scores, predictions, leaderboards and AI answers grounded in committed ball data.",
+    detail: "Each ball and its outbox event commit together. Redis broadcasts updates, and a sequence cursor fills gaps from PostgreSQL after reconnects. A documented local test delivered 1,500 events to 50 clients without misses or duplicates (28 ms p95).",
+    stack: ["React", "Node.js", "PostgreSQL", "Redis", "WebSocket", "Sarvam AI"],
+    links: [["Live app", "https://krikbuzz.com/"], ["Technical walkthrough", "https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md"], ["Source", "https://github.com/viveksarathe/krikbuzz-live"]],
+  },
+  cp: {
+    meta: "COMPETITIVE PROGRAMMING / MULTIPLAYER",
+    title: "CP Puzzles",
+    summary: "A mobile-first game with 55 reviewed algorithmic puzzles, topic practice and timed head-to-head challenges.",
+    detail: "Both players receive the same versioned puzzle pack. Spring Boot grades answers and PostgreSQL match-row locks protect retries, deadlines and final results.",
+    stack: ["React", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
+    links: [["Play CP Puzzles", "https://cp-puzzles.vercel.app/"], ["Source", "https://github.com/viveksarathe/CP-Puzzle.com"]],
+  },
   sahuji: {
     meta: "E-COMMERCE / SOLE DEVELOPER",
     title: "Sahuji Papad",

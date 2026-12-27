@@ -419,3 +419,31 @@ td, th { border-bottom: 1px solid #dcd2bb; padding: .45rem .35rem; }
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Flagship project covers, grounded in the real products and test evidence. */
+.krikbuzz { --project-accent: #296b62; }
+.cp-puzzles { --project-accent: #65833d; }
+.project-visual.krikbuzz-cover {
+  box-sizing: border-box;
+  align-content: space-between;
+  gap: .5rem;
+  padding: clamp(.55rem, 1.5vw, 1rem);
+  background: #0e2928;
+  color: #eef5e6;
+  font: 700 clamp(.65rem, 1.2vw, .85rem)/1.25 var(--display);
+}
+.krik-cover-brand { display: flex; align-items: center; gap: .55rem; }
+.krik-cover-brand img { width: 2.5rem; height: 2.5rem; aspect-ratio: 1; object-fit: contain; border: 1px solid #498273; }
+.krik-cover-brand strong { display: block; font-size: clamp(.85rem, 1.65vw, 1.25rem); color: #bbec84; }
+.krik-cover-brand span, .krikbuzz-cover > small { color: #b5cbc2; font-size: .7em; }
+.krik-cover-flow { display: flex; gap: .25rem; align-items: center; justify-content: space-between; }
+.krik-cover-flow span { flex: 1; text-align: center; background: #173e39; border: 1px solid #498273; padding: .4em .2em; white-space: nowrap; font-size: .84em; }
+.krik-cover-flow b { color: #bbec84; }
+.krik-cover-metrics { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: .35rem; }
+.krik-cover-metrics div { border-top: 1px solid #498273; padding-top: .4rem; }
+.krik-cover-metrics strong { display: block; color: #bbec84; font-size: clamp(1rem, 2vw, 1.55rem); white-space: nowrap; }
+.krik-cover-metrics span { display: block; font-size: .82em; }
+.project-visual.cp-cover { align-content: space-between; background: #252520; }
+.cp-cover img { width: 100%; height: auto; aspect-ratio: 1160 / 427; object-fit: contain; }
+.cp-cover-footer { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; padding: .6rem .75rem; background: #30372a; color: #d9ecc5; font: 700 .78rem/1.4 var(--display); }
+.cp-cover-footer strong { color: #b6db90; }

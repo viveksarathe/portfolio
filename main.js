@@ -15,7 +15,7 @@ const places = [
 ];
 let visited = new Set();
 try {
-  visited = new Set(JSON.parse(localStorage.getItem("ember-visits") || "[]"));
+  visited = new Set(JSON.parse(localStorage.getItem("ember-visits") || "[]").filter((id) => places.some(([pinId]) => pinId === id)));
 } catch {}
 function progress() {
   get("progress").textContent = visited.size + " / 6 places visited";
@@ -50,12 +50,14 @@ function list(recruiter) {
   );
 }
 function openPlace(id) {
-  visited.add(id);
-  progress();
-  try {
-    localStorage.setItem("ember-visits", JSON.stringify([...visited]));
-  } catch {}
-  get(id).classList.add("visited");
+  if (places.some(([pinId]) => pinId === id)) {
+    visited.add(id);
+    progress();
+    try {
+      localStorage.setItem("ember-visits", JSON.stringify([...visited]));
+    } catch {}
+    get(id).classList.add("visited");
+  }
   if (id === "home")
     return show(
       "<small>HOME BASE · BENGALURU</small><h2>Hi, I’m Vivek.</h2><p>I build full-stack apps and enjoy the backend details, like making sure a retry never deducts inventory twice. Outside projects I practise competitive programming.</p>" +

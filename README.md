@@ -4,6 +4,9 @@
 
 ## Selected work
 
+- [Krikbuzz Live](https://github.com/viveksarathe/krikbuzz-live) is a simulated real-time cricket match centre with durable sequence replay, Redis/WebSocket fan-out, predictions and grounded AI answers. [Live app](https://krikbuzz.com/).
+- [CP Puzzles](https://github.com/viveksarathe/CP-Puzzle.com) is a mobile-first algorithm puzzle game with versioned server-side grading and transaction-safe friend challenges. [Play](https://cp-puzzles.vercel.app/).
+
 - [Sahuji Papad](https://github.com/viveksarathe/sahujipapad) is an e-commerce storefront with Razorpay checkout and an admin dashboard.
 - [DevForge Recovery Console](https://github.com/viveksarathe/devforge-key-identity-guard) demonstrates device revocation and recovery from an interrupted key rotation.
 - [Java Shell](https://github.com/viveksarathe/shell-java) is a Unix-style Java shell with pipes, redirection, and background jobs.
