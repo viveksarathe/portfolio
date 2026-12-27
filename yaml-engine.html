@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YAML Multi-Agent Engine · Vivek Sarathe</title><meta name="description" content="Agent workflows with tool routing and persistent context."><link rel="canonical" href="https://viveksarathe.tech/yaml-engine.html"><link rel="icon" href="favicon.png" type="image/png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head>
+<body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Applied AI · Team prototype</p><h1>YAML Multi-Agent Engine</h1><p>Failure-aware workflow orchestration.</p></div><article class="project ai" id="showcase-yaml">
+          <div class="project-copy">
+            <p class="eyebrow">Applied AI · Team prototype</p>
+            <h3>Overview</h3>
+            <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
+            <p class="stack">Python · YAML · ChromaDB · MCP</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Workflow execution</strong><span>Failure-aware orchestration</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Workflow execution flow">
+                  <div class="case-node"><strong>Reviewer</strong><small>Produces output</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Editor</strong><small>Uses context</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Publisher</strong><small>Final result</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>success exit</dt><dd>0</dd></div>
+                  <div><dt>failure exit</dt><dd>1</dd></div>
+                  <div><dt>history retained</dt><dd>Saved</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Deterministic offline example · no API calls required</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay a workflow failure</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Read the workflow.</strong> The engine loads the three-step YAML definition and executes its reviewer.</li>
+                <li><strong>Editor times out.</strong> The sequential executor marks the second step as failed and does not run the publisher.</li>
+                <li><strong>Save evidence.</strong> The reviewer output and failed step remain in the saved history. The CLI exits with code 1.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="actions" style="margin-top:1.5rem"><a class="button" href="./#more-work">Back to projects</a><a class="button solid" href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">View source</a></div></main></body></html>

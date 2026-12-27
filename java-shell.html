@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java Shell · Vivek Sarathe</title><meta name="description" content="Unix-style shell with pipes, redirection and background jobs."><link rel="canonical" href="https://viveksarathe.tech/java-shell.html"><link rel="icon" href="favicon.png" type="image/png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head>
+<body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Command-line tools · CodeCrafters</p><h1>Java Shell</h1><p>Process execution and pipelines.</p></div><article class="project rendering" id="showcase-shell">
+          <div class="project-copy">
+            <p class="eyebrow">Command-line tools · CodeCrafters</p>
+            <h3>Overview</h3>
+            <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
+            <p class="stack">Java · ProcessBuilder · Java NIO</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Process pipeline</strong><span>Unix-style execution</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Process pipeline flow">
+                  <div class="case-node"><strong>echo hello</strong><small>Process A</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>pipe</strong><small>stdout → stdin</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>wc -c</strong><small>Process B</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>bytes returned</dt><dd>6</dd></div>
+                  <div><dt>redirect output</dt><dd>&gt;</dd></div>
+                  <div><dt>background job</dt><dd>&amp;</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Example command · echo hello | wc -c</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Trace a shell pipeline</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Parse the input.</strong> The parser separates commands and recognizes the pipe operator.</li>
+                <li><strong>Connect processes.</strong> The pipeline wires the output of echo hello to the input of wc -c.</li>
+                <li><strong>Return the output.</strong> wc -c counts six bytes, including the newline. The shell returns control once the foreground pipeline completes.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="actions" style="margin-top:1.5rem"><a class="button" href="./#more-work">Back to projects</a><a class="button solid" href="https://github.com/viveksarathe/shell-java">View source</a></div></main></body></html>

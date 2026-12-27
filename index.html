@@ -60,118 +60,32 @@
       <p class="stack">React · TypeScript · Java · Spring Boot · PostgreSQL</p>
     </article>
   </div>
-  <details class="more-work" id="more-work"><summary>More engineering projects · DevForge, Java Shell, YAML Engine</summary><div class="projects"><article class="project recovery" id="showcase-recovery">
-          <div class="project-copy">
-            <p class="eyebrow">Backend reliability · Team project</p>
-            <h3>DevForge Recovery Console</h3>
-            <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
-            <p class="stack">Python · Crash recovery · Key rotation</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Crash-safe rotation</strong><span>Durable key state</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Crash-safe rotation flow">
-                  <div class="case-node"><strong>Key v1</strong><small>Active key</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Stage v2</strong><small>Worker interrupted</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Restart</strong><small>Read committed state</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>pre-commit crash</dt><dd>v1</dd></div>
-                  <div><dt>post-commit crash</dt><dd>v2</dd></div>
-                  <div><dt>revoked device</dt><dd>403</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Documented recovery fixtures · before and after commit</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay recovery before commit</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Stage a rotation.</strong> Worker A prepares v2 while v1 is still committed. A revoked device is already denied.</li>
-                <li><strong>Interrupt the worker.</strong> The recovery fixture stops worker A before v2 commits.</li>
-                <li><strong>Restart and verify.</strong> v1 survives, the revoked device remains denied and a teammate retains access. A crash after commit instead preserves v2.</li>
-              </ol>
-            </details>
-          </div>
-        </article><article class="project rendering" id="showcase-shell">
-          <div class="project-copy">
-            <p class="eyebrow">Command-line tools · CodeCrafters</p>
-            <h3>Java Shell</h3>
-            <p>I built a Unix-style shell that handles quoted commands, pipes, output and error redirection, and background jobs.</p>
-            <p class="stack">Java · ProcessBuilder · Java NIO</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/shell-java">Source</a><a href="https://github.com/viveksarathe/shell-java#-example-usage">Usage examples</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Process pipeline</strong><span>Unix-style execution</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Process pipeline flow">
-                  <div class="case-node"><strong>echo hello</strong><small>Process A</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>pipe</strong><small>stdout → stdin</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>wc -c</strong><small>Process B</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>bytes returned</dt><dd>6</dd></div>
-                  <div><dt>redirect output</dt><dd>&gt;</dd></div>
-                  <div><dt>background job</dt><dd>&amp;</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Example command · echo hello | wc -c</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Trace a shell pipeline</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Parse the input.</strong> The parser separates commands and recognizes the pipe operator.</li>
-                <li><strong>Connect processes.</strong> The pipeline wires the output of echo hello to the input of wc -c.</li>
-                <li><strong>Return the output.</strong> wc -c counts six bytes, including the newline. The shell returns control once the foreground pipeline completes.</li>
-              </ol>
-            </details>
-          </div>
-        </article><article class="project ai" id="showcase-yaml">
-          <div class="project-copy">
-            <p class="eyebrow">Applied AI · Team prototype</p>
-            <h3>YAML Multi-Agent Engine</h3>
-            <p>I contributed to an engine that runs agent workflows defined in YAML. It passes outputs between steps, routes tool calls, and keeps workflow context in ChromaDB.</p>
-            <p class="stack">Python · YAML · ChromaDB · MCP</p>
-            <div class="project-links"><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source and setup</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Workflow execution</strong><span>Failure-aware orchestration</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Workflow execution flow">
-                  <div class="case-node"><strong>Reviewer</strong><small>Produces output</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Editor</strong><small>Uses context</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Publisher</strong><small>Final result</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>success exit</dt><dd>0</dd></div>
-                  <div><dt>failure exit</dt><dd>1</dd></div>
-                  <div><dt>history retained</dt><dd>Saved</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Deterministic offline example · no API calls required</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a workflow failure</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Read the workflow.</strong> The engine loads the three-step YAML definition and executes its reviewer.</li>
-                <li><strong>Editor times out.</strong> The sequential executor marks the second step as failed and does not run the publisher.</li>
-                <li><strong>Save evidence.</strong> The reviewer output and failed step remain in the saved history. The CLI exits with code 1.</li>
-              </ol>
-            </details>
-          </div>
-        </article></div></details>
+  <section class="more-work" id="more-work" aria-labelledby="more-title">
+  <h3 id="more-title">More engineering projects</h3>
+  <div class="more-project-grid">
+    <article class="more-project-card recovery" id="showcase-recovery">
+      <p class="eyebrow">Backend reliability · Team project</p>
+      <h4>DevForge Recovery Console</h4>
+      <p>Crash-safe key rotation with recovery fixtures.</p>
+      <p class="mini-proof">Key state survives worker restarts.</p>
+      <div class="more-project-actions"><a class="button" href="devforge.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+    </article>
+<article class="more-project-card rendering" id="showcase-shell">
+      <p class="eyebrow">Command-line tools · CodeCrafters</p>
+      <h4>Java Shell</h4>
+      <p>Unix-style shell with pipes, redirection and background jobs.</p>
+      <p class="mini-proof">Connects processes through stdin and stdout.</p>
+      <div class="more-project-actions"><a class="button" href="java-shell.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/shell-java">Source</a></div>
+    </article>
+<article class="more-project-card ai" id="showcase-yaml">
+      <p class="eyebrow">Applied AI · Team prototype</p>
+      <h4>YAML Multi-Agent Engine</h4>
+      <p>Agent workflows with tool routing and persistent context.</p>
+      <p class="mini-proof">Preserves execution history on failure.</p>
+      <div class="more-project-actions"><a class="button" href="yaml-engine.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source</a></div>
+    </article>
+  </div>
+</section>
 </section>
 <section id="about" class="section about" aria-labelledby="about-title">
   <div class="about-grid">
@@ -198,14 +112,7 @@
     </div>
   </div>
 </section>
-<section class="section island-section" aria-labelledby="island-title"><div><p class="eyebrow">Interactive portfolio</p><h2 id="island-title">Explore Ember Bay</h2><p>A playable voxel island representing my projects and journey. Explore at your own pace.</p></div><a class="world-card" href="ember-bay.html">
-        <span class="world-card-header"><strong>Ember Bay</strong><small>Interactive 3D map</small></span>
-        <span class="world-card-preview">
-          <img src="ember-bay-preview.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
-        </span>
-        <span class="world-card-action">Explore island <span aria-hidden="true">↗</span></span>
-      </a></section>
-    <section id="codeforces" class="section" aria-labelledby="cf-title">
+<section id="codeforces" class="section" aria-labelledby="cf-title">
       <div class="section-header">
         <div><p class="eyebrow">Competitive programming</p><h2 id="cf-title">Codeforces</h2></div>
         <a href="https://codeforces.com/profile/Viveksarathe">Viveksarathe</a>

@@ -584,8 +584,7 @@ td, th { border-bottom: 1px solid #dcd2bb; padding: .45rem .35rem; }
 .featured-card .proof-line { padding: .65rem; border: 1px solid var(--ink); background: var(--ink); color: var(--white); display: grid; gap: .2rem; font: .78rem/1.4 var(--display); margin-top: auto; }
 .proof-line strong { color: var(--amber); }
 .featured-card .stack, .about .stack { font: 650 .76rem/1.5 var(--display); color: var(--muted); }
-.more-work { border-block: var(--quiet-line); margin-top: 1.4rem; padding: .7rem 0; }
-.more-work[open] .projects { margin-top: .8rem; }
+
 .island-section { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 1.5rem; align-items: center; }
 .island-section .world-card { max-width: 345px; justify-self: end; }
 .island-section p { max-width: 44ch; }
@@ -644,3 +643,19 @@ td, th { border-bottom: 1px solid #dcd2bb; padding: .45rem .35rem; }
 @media (max-width: 360px) {
   .skill-list > div { grid-template-columns: minmax(0,1fr); gap: .2rem; }
 }
+
+
+/* Secondary work is visible by default; technical depth is a deliberate click. */
+.more-work { margin-top: 1.65rem; padding-top: 1.2rem; border-top: var(--quiet-line); }
+.more-work > h3 { font-size: clamp(1.15rem,2.1vw,1.55rem); margin: 0 0 .85rem; }
+.more-project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.more-project-card { display: flex; flex-direction: column; gap: .55rem; min-width: 0; padding: .85rem; border: var(--quiet-line); border-top: 3px solid var(--project-accent,var(--copper)); background: var(--white); }
+.more-project-card > p { margin: 0; font-size: .86rem; line-height: 1.45; }
+.more-project-card > .eyebrow { font-size: .65rem; }
+.more-project-card h4 { font: 800 1.08rem/1.3 var(--display); letter-spacing: -.035em; margin: 0; }
+.more-project-card .mini-proof { font-size: .76rem; font-family: var(--display); color: var(--muted); border-top: var(--quiet-line); padding-top: .55rem; margin-top: auto; }
+.more-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; margin-top: .25rem; }
+.more-project-actions .button { min-height: 44px; padding: .5rem .6rem; background: var(--paper-lines),var(--amber); font-size: .72rem; gap: .35rem; }
+.more-project-actions > a:not(.button) { font-size: .78rem; font-weight: 700; }
+@media (max-width: 900px) { .more-project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 610px) { .more-project-grid { grid-template-columns: minmax(0,1fr); } }

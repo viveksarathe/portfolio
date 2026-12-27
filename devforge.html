@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevForge Recovery Console · Vivek Sarathe</title><meta name="description" content="Crash-safe key rotation with recovery fixtures."><link rel="canonical" href="https://viveksarathe.tech/devforge.html"><link rel="icon" href="favicon.png" type="image/png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head>
+<body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Backend reliability · Team project</p><h1>DevForge Recovery Console</h1><p>Crash-safe key rotation.</p></div><article class="project recovery" id="showcase-recovery">
+          <div class="project-copy">
+            <p class="eyebrow">Backend reliability · Team project</p>
+            <h3>Overview</h3>
+            <p>I co-built a demo that crashes a worker during key rotation and checks which key survives a restart and whether revoked devices remain blocked.</p>
+            <p class="stack">Python · Crash recovery · Key rotation</p>
+            <div class="project-links"><a href="https://github.com/viveksarathe/devforge-key-identity-guard#two-minute-recovery-demo">Recovery demo</a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
+          </div>
+          <div class="project-case">
+            <figure class="case-cover">
+              <figcaption class="case-cover-heading"><strong>Crash-safe rotation</strong><span>Durable key state</span></figcaption>
+              <div class="case-cover-body">
+                <div class="case-flow" aria-label="Crash-safe rotation flow">
+                  <div class="case-node"><strong>Key v1</strong><small>Active key</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Stage v2</strong><small>Worker interrupted</small></div>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <div class="case-node"><strong>Restart</strong><small>Read committed state</small></div>
+                </div>
+                <dl class="case-evidence">
+                  <div><dt>pre-commit crash</dt><dd>v1</dd></div>
+                  <div><dt>post-commit crash</dt><dd>v2</dd></div>
+                  <div><dt>revoked device</dt><dd>403</dd></div>
+                </dl>
+              </div>
+              <p class="case-cover-note">Documented recovery fixtures · before and after commit</p>
+            </figure>
+            <details class="journal-demo case-demo" data-replay>
+              <summary>Replay recovery before commit</summary>
+              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
+              <ol class="journal-steps">
+                <li><strong>Stage a rotation.</strong> Worker A prepares v2 while v1 is still committed. A revoked device is already denied.</li>
+                <li><strong>Interrupt the worker.</strong> The recovery fixture stops worker A before v2 commits.</li>
+                <li><strong>Restart and verify.</strong> v1 survives, the revoked device remains denied and a teammate retains access. A crash after commit instead preserves v2.</li>
+              </ol>
+            </details>
+          </div>
+        </article><div class="actions" style="margin-top:1.5rem"><a class="button" href="./#more-work">Back to projects</a><a class="button solid" href="https://github.com/viveksarathe/devforge-key-identity-guard">View source</a></div></main></body></html>
