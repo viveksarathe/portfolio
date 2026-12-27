@@ -268,7 +268,7 @@ revealTimelineLink();
 
 const worldCard = document.querySelector(".world-card");
 const mapMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-worldCard.addEventListener("pointermove", (event) => {
+worldCard?.addEventListener("pointermove", (event) => {
   if (!mapMotion.matches || event.pointerType !== "mouse") return;
   const bounds = worldCard.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - .5;
@@ -276,7 +276,7 @@ worldCard.addEventListener("pointermove", (event) => {
   worldCard.style.setProperty("--map-x", `${x * -12}px`);
   worldCard.style.setProperty("--map-y", `${y * -10}px`);
 });
-worldCard.addEventListener("pointerleave", () => {
+worldCard?.addEventListener("pointerleave", () => {
   worldCard.style.removeProperty("--map-x");
   worldCard.style.removeProperty("--map-y");
 });
@@ -313,4 +313,36 @@ if ("IntersectionObserver" in window) {
     }
   }, { threshold: 0.35 });
   document.querySelectorAll(".case-flow").forEach((element) => flowObserver.observe(element));
+}
+
+
+// An intentionally local demonstration of sequence-based catch-up, not production telemetry.
+const preview = get("replay-preview");
+if (preview) {
+  const button = get("preview-action");
+  const status = get("preview-status");
+  const indicator = get("preview-indicator");
+  const server = [21, 22, 23, 24, 25];
+  let cursor = 23;
+  function render() {
+    const missing = server.filter(sequence => sequence > cursor);
+    for (const sequence of [24,25]) {
+      const cell = get("event"+sequence);
+      const arrived = sequence <= cursor;
+      cell.textContent = arrived ? sequence : "–";
+      cell.classList.toggle("event-missing", !arrived);
+      cell.classList.toggle("event-restored", arrived);
+    }
+    const recovered = missing.length === 0;
+    preview.classList.toggle("recovered", recovered);
+    indicator.textContent = recovered ? "Reconnected" : "Offline";
+    status.textContent = recovered ? "0 missed events · caught up" : missing.length + " events to replay";
+    button.firstChild.textContent = recovered ? "Simulate disconnect " : "Replay events ";
+  }
+  button.addEventListener("click", () => {
+    if (cursor === server.at(-1)) cursor = 23;
+    else for (const sequence of server.filter(sequence => sequence > cursor)) cursor = sequence;
+    render();
+  });
+  render();
 }

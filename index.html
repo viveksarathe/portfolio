@@ -13,9 +13,10 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="studio.css">
   <script type="module" src="portfolio.js"></script>
 </head>
-<body>
+<body class="studio-home">
   <header class="top">
     <div class="wrap top-inner">
       <a class="wordmark" href="./">VIVEK SARATHE</a>
@@ -23,83 +24,70 @@
     </div>
   </header>
   <main class="wrap">
-    <section class="intro" aria-labelledby="intro">
-  <div class="intro-copy">
-    <p class="eyebrow">Bengaluru, India</p>
-    <h1 id="intro">Vivek Sarathe<span class="intro-period">.</span></h1>
-    <p class="intro-role">Backend &amp; full-stack developer</p>
-    <p class="intro-description">I build real-time systems, reliable payments and concurrent applications.</p>
-  </div>
-  <div class="intro-actions">
-    <a class="button solid" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-    <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-<section id="projects" class="section selected-work" aria-labelledby="project-title">
-  <div class="section-header"><h2 id="project-title">Selected work</h2><a href="https://github.com/viveksarathe?tab=repositories">All repos</a></div>
-  <article class="flagship-feature" id="showcase-krikbuzz" aria-labelledby="flagship-title">
-  <div class="flagship-copy">
-    <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
-    <h3 id="flagship-title">Krikbuzz Live</h3>
-    <p>Real-time simulated T20 cricket, with event delivery and replay that recover from dropped connections.</p>
-    <div class="flagship-links">
-      <a class="button solid" href="krikbuzz.html">View case study <span aria-hidden="true">↗</span></a>
-      <a href="https://krikbuzz.com/">Live app</a>
-      <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a>
+    <section class="studio-hero" aria-labelledby="intro">
+  <div class="studio-intro">
+    <p class="eyebrow studio-kicker"><span class="location-mark" aria-hidden="true"></span> Bengaluru, India</p>
+    <h1 id="intro">Vivek<br>Sarathe<span>.</span></h1>
+    <p class="studio-role">Backend &amp; full-stack developer</p>
+    <p class="studio-description">I build real-time products and backend systems that keep working when things go wrong.</p>
+    <div class="actions studio-actions">
+      <a class="button solid" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
     </div>
+    <a class="studio-cp" href="#codeforces"><span>Competitive programmer</span><span aria-hidden="true">·</span><strong>1,230 peak rating</strong><span aria-hidden="true">↗</span></a>
   </div>
-  <div class="flagship-results">
-    <p class="results-label">Local load test</p>
-    <dl class="results-metrics">
-      <div><dt>Clients</dt><dd>50</dd></div>
-      <div><dt>p95 latency</dt><dd>28 ms</dd></div>
-      <div><dt>Missed events</dt><dd>0</dd></div>
-    </dl>
-    <p class="results-note">1,500 event deliveries · 24 Dec 2026</p>
-  </div>
-</article>
-  <div class="selected-grid">
-    <article id="showcase-store" class="featured-card commerce">
-      <p class="eyebrow">Live client project · Sole developer</p><h3>Sahuji Papad</h3>
-      <p>Commerce platform for a real business. Signed payment webhooks recover abandoned checkout; duplicate events cannot decrement inventory twice.</p>
-      <div class="proof-line"><strong>Payment integrity</strong><span>Razorpay → verified order → MongoDB transaction</span></div>
-      <div class="project-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div>
-      <p class="stack">React · Express · MongoDB · Razorpay</p>
+  <div class="studio-visual">
+    <article class="replay-preview" id="replay-preview" aria-labelledby="replay-preview-title">
+      <header class="replay-top"><div class="replay-brand"><span class="replay-mark" aria-hidden="true">K</span><span><strong>Krikbuzz Live</strong><small>My flagship project</small></span></div><span class="replay-flag"><i aria-hidden="true"></i> Interactive demo</span></header>
+      <div class="replay-content">
+        <div class="replay-heading"><div><h2 id="replay-preview-title">Recover the stream.</h2><p>Two events were missed while the fan was offline.</p></div><span class="replay-indicator" id="preview-indicator">Offline</span></div>
+        <div class="replay-track" aria-label="Event sequence">
+          <div class="replay-row"><span class="row-label">Server</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div></div>
+          <div class="replay-row"><span class="row-label">Fan</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
+        </div>
+        <div class="replay-readout"><span id="preview-status" role="status"><strong>2</strong> events to replay</span><button type="button" class="replay-button" id="preview-action">Replay events <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="replay-bottom"><span>Illustrative local simulation</span><a href="krikbuzz.html">How it works <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article id="showcase-cp" class="featured-card cp-puzzles">
-      <p class="eyebrow">Multiplayer product · Competitive programming</p><h3>CP Puzzles</h3>
-      <p>A mobile-first algorithm game with 55 reviewed puzzles and timed friend challenges. Versioned server-side grading and match-row locks protect retries and deadlines.</p>
-      <div class="proof-line"><strong>Match consistency</strong><span>Shared pack → transactional grading → saved verdict</span></div>
-      <div class="project-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
-      <p class="stack">React · TypeScript · Java · Spring Boot · PostgreSQL</p>
-    </article>
-  </div>
-  <section class="more-work" id="more-work" aria-labelledby="more-title">
-  <h3 id="more-title">More engineering projects</h3>
-  <div class="more-project-grid">
-    <article class="more-project-card recovery" id="showcase-recovery">
-      <p class="eyebrow">Backend reliability · Team project</p>
-      <h4>DevForge Recovery Console</h4>
-      <p>Crash-safe key rotation with recovery fixtures.</p>
-      <p class="mini-proof">Key state survives worker restarts.</p>
-      <div class="more-project-actions"><a class="button" href="devforge.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
-    </article>
-<article class="more-project-card rendering" id="showcase-shell">
-      <p class="eyebrow">Command-line tools · CodeCrafters</p>
-      <h4>Java Shell</h4>
-      <p>Unix-style shell with pipes, redirection and background jobs.</p>
-      <p class="mini-proof">Connects processes through stdin and stdout.</p>
-      <div class="more-project-actions"><a class="button" href="java-shell.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/shell-java">Source</a></div>
-    </article>
-<article class="more-project-card ai" id="showcase-yaml">
-      <p class="eyebrow">Applied AI · Team prototype</p>
-      <h4>YAML Multi-Agent Engine</h4>
-      <p>Agent workflows with tool routing and persistent context.</p>
-      <p class="mini-proof">Preserves execution history on failure.</p>
-      <div class="more-project-actions"><a class="button" href="yaml-engine.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source</a></div>
-    </article>
+    <p class="visual-caption"><span>Built for India AI Open · Solo project</span><a href="https://krikbuzz.com/">Open Krikbuzz <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
+<section id="projects" class="section studio-work" aria-labelledby="project-title">
+  <div class="studio-section-heading"><h2 id="project-title">Selected work<span>.</span></h2><a href="https://github.com/viveksarathe?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
+  <article id="showcase-krikbuzz" class="work-flagship">
+    <div class="work-flagship-copy">
+      <p class="eyebrow">Real-time systems · Solo build</p>
+      <h3><a href="krikbuzz.html">Krikbuzz Live <span aria-hidden="true">↗</span></a></h3>
+      <p>Simulated T20 match centre with committed ball-by-ball events, reconnect-safe updates and AI answers grounded in match data.</p>
+      <div class="work-links"><a href="krikbuzz.html">Case study</a><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a></div>
+    </div>
+    <div class="work-benchmark"><span class="benchmark-label">Documented local load test</span><dl><div><dt>Clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl><small>1,500 event deliveries · Dec 24, 2026</small></div>
+  </article>
+  <div class="studio-projects">
+    <article id="showcase-store" class="studio-project store-project">
+      <a class="project-art payment-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
+        <div class="payment-receipt"><span class="art-overline">PAYMENT RECEIVED</span><strong>Verified <span aria-hidden="true">✓</span></strong><div class="receipt-rule"></div><div class="receipt-row"><span>Order</span><b>Confirmed</b></div><div class="receipt-row"><span>Inventory</span><b>Updated once</b></div></div>
+        <div class="payment-stamp"><b>Retry?</b><span>Already processed</span><strong>✓</strong></div>
+        <span class="art-label">Payment integrity · Illustration</span>
+      </a>
+      <div class="studio-project-copy"><p class="eyebrow">Live client project</p><h3><a href="sahuji-papad.html">Sahuji Papad <span aria-hidden="true">↗</span></a></h3><p>Commerce platform, checkout and admin dashboard. Signed webhooks and atomic updates protect payments and stock.</p><div class="work-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div><p class="work-stack">React · Node.js · MongoDB · Razorpay</p></div>
+    </article>
+    <article id="showcase-cp" class="studio-project puzzle-project">
+      <a class="project-art puzzle-art" href="cp-puzzles.html" aria-label="Read the CP Puzzles multiplayer engineering case study">
+        <div class="puzzle-panel"><div class="puzzle-top"><span>FRIEND CHALLENGE</span><span class="puzzle-badge">55 puzzles</span></div><div class="puzzle-grid"><div><span>PLAYER A</span><strong>Submit</strong></div><div class="puzzle-versus">VS</div><div><span>PLAYER B</span><strong>Submit</strong></div></div><div class="puzzle-shared"><span aria-hidden="true">✓</span> Same puzzle pack. Same grading rules.</div></div>
+        <span class="art-label">Multiplayer consistency · Illustration</span>
+      </a>
+      <div class="studio-project-copy"><p class="eyebrow">Competitive programming product</p><h3><a href="cp-puzzles.html">CP Puzzles <span aria-hidden="true">↗</span></a></h3><p>55 reviewed algorithm puzzles and timed friend challenges, with versioned server-side grading and safe retries.</p><div class="work-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div><p class="work-stack">React · TypeScript · Spring Boot · PostgreSQL</p></div>
+    </article>
+  </div>
+  <section class="studio-more" id="more-work" aria-labelledby="more-title">
+    <h3 id="more-title">More projects</h3>
+    <div class="studio-project-list">
+      <article id="showcase-recovery"><div><h4><a href="devforge.html">DevForge Recovery Console</a></h4><p>Crash-safe key rotation · Python</p></div><a class="row-walkthrough" href="devforge.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-shell"><div><h4><a href="java-shell.html">Java Shell</a></h4><p>Unix pipes and process execution · Java</p></div><a class="row-walkthrough" href="java-shell.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-yaml"><div><h4><a href="yaml-engine.html">YAML Multi-Agent Engine</a></h4><p>Agent orchestration · Python, ChromaDB</p></div><a class="row-walkthrough" href="yaml-engine.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
 </section>
 <section id="about" class="section about" aria-labelledby="about-title">
   <div class="about-grid">
