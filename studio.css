@@ -158,3 +158,13 @@
   .project-art { height: 190px; }
 }
 @media (max-width: 360px) { .studio-hero h1 { font-size: 2.8rem; } .studio-description { font-size: .95rem; } .replay-top { gap: .65rem; } .row-walkthrough { flex-shrink: 1; } }
+
+
+/* Final visual refinements from desktop review: no hidden receipt labels. */
+@media (min-width: 821px) {
+  .studio-hero { padding-block: clamp(2.4rem,4vw,3.6rem) clamp(2.1rem,3.5vw,3rem); }
+}
+.payment-art { display: flex; justify-content: center; align-items: center; gap: clamp(.55rem,1.4vw,1rem); padding: .8rem 1rem 1.5rem; }
+.payment-receipt { margin-right: 0; width: min(55%,230px); flex-shrink: 0; min-width: 136px; }
+.payment-stamp { position: relative; top: auto; left: auto; width: min(34%,140px); transform: rotate(5deg); flex-shrink: 0; }
+@media (max-width: 400px) { .payment-receipt { padding: .65rem; } .receipt-row { font-size: .56rem; } .payment-stamp { padding: .45rem; } }
