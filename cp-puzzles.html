@@ -1,39 +1,253 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CP Puzzles · Vivek Sarathe</title><meta name="description" content="Fair multiplayer algorithm challenges."><link rel="canonical" href="https://viveksarathe.tech/cp-puzzles.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Competitive programming · React and Spring Boot</p><h1>CP Puzzles</h1><p><strong>Fair multiplayer algorithm challenges.</strong> Both players need an identical puzzle set and deadline. Submissions and retries must not change a finished match inconsistently.</p></div><article class="project cp-puzzles" id="showcase-cp">
-          <div class="project-copy">
-            <p class="eyebrow">Competitive programming · Multiplayer game</p>
-            <h3>Overview</h3>
-            <p>I built a mobile-first game for practising algorithmic decisions without an IDE: 55 reviewed puzzles, topic-based practice and timed head-to-head challenges with shared puzzle packs.</p>
-            <p>Spring Boot grades versioned solutions on the server. PostgreSQL row locks serialize match submissions, deduplicate retries and prevent an accepted last-second attempt from racing the final result.</p>
-            <p class="stack">React · TypeScript · Java 21 · Spring Boot · PostgreSQL</p>
-            <div class="project-links"><a href="https://cp-puzzles.vercel.app/">Play CP Puzzles</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading architecture</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Match consistency</strong><span>One shared challenge</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Match consistency flow">
-                  <div class="case-node"><strong>Shared pack</strong><small>Same puzzle versions</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Match lock</strong><small>Deadline + retry check</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Grader</strong><small>Persist verdict</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>reviewed puzzles</dt><dd>55</dd></div>
-                  <div><dt>timed matches</dt><dd>1v1</dd></div>
-                  <div><dt>verdict per attempt</dt><dd>One</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Server-side grading · PostgreSQL row locking</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a last-second submission</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Create a match.</strong> Both players receive the same ordered pack and deadline.</li>
-                <li><strong>Submit near the deadline.</strong> The API locks the match row, checks the attempt ID and deadline, grades the blocks, then saves the verdict.</li>
-                <li><strong>Retry and finish.</strong> The saved verdict is returned on retry. Final reads use the same lock, so a valid final attempt is not lost.</li>
-              </ol>
-            </details>
-          </div>
-        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>The server retrieves the saved puzzle version and grades blocks. The transactional match submission locks its row, checks attempt ID and deadline, then saves the verdict. Final reads use the same lock.</p></article><article><h2>Evidence and limits</h2><p>The repository documents 55 reviewed puzzles and examples of server grading. The implementation can be inspected directly; dedicated multiplayer regression test results are not claimed.</p><p><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/ChallengeService.java">Challenge service</a> · <a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/PuzzleGrader.java">Puzzle grader</a></p></article></div><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CP Puzzles · Vivek Sarathe</title>
+<meta name="description" content="Engineering case study: versioned algorithm grading, transactional multiplayer matches and deadline-safe submissions.">
+<link rel="canonical" href="https://viveksarathe.tech/cp-puzzles.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="studio.css">
+<style>
+.cp-case .case-page{padding-block:clamp(2rem,5vw,4rem)}
+.cp-case .case-masthead{padding-bottom:2.25rem}
+.cp-case .case-masthead h1{font-size:clamp(2.8rem,7vw,5.3rem);line-height:1.02}
+.cp-case .case-tagline{font:750 clamp(1.23rem,2.7vw,1.85rem)/1.35 var(--display);margin:.85rem 0;color:var(--ink);letter-spacing:-.035em}
+.cp-case .case-lede{font-size:1.06rem;max-width:70ch;line-height:1.65;color:var(--muted);margin:.65rem 0 1.35rem}
+.cp-case .case-links{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;align-items:center}
+.cp-case .case-links>a:not(.button){font-weight:700;font-size:.88rem}
+.cp-case .quick-metrics{border-block:var(--quiet-line);padding:1.55rem 0 1.35rem}
+.cp-case .quick-metrics h2{font-size:1.12rem;letter-spacing:-.035em;margin-bottom:1rem}
+.cp-case .quick-metrics dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 .75rem}
+.cp-case .quick-metrics dl>div{display:flex;flex-direction:column-reverse;gap:.35rem;border-left:var(--quiet-line);padding-left:1.1rem}
+.cp-case .quick-metrics dl>div:first-child{border:0;padding-left:0}
+.cp-case .quick-metrics dd{margin:0;font:800 clamp(1.8rem,4.6vw,3.2rem)/1 var(--display);letter-spacing:-.07em}
+.cp-case .quick-metrics dt,.cp-case .fine-print{font-size:.8rem;color:var(--muted);line-height:1.5}
+.cp-case .fine-print{margin:.5rem 0 0}
+.cp-case .case-section{padding-block:clamp(1.9rem,4vw,3.25rem);border-bottom:var(--quiet-line)}
+.cp-case .case-section h2{font-size:clamp(1.65rem,3.4vw,2.4rem);letter-spacing:-.055em;margin-bottom:1.1rem}
+.cp-case .case-section p,.cp-case .case-section li{line-height:1.65}
+.cp-case .challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,4vw,3.5rem)}
+.cp-case .challenge-grid p{margin:0;color:var(--muted)}
+.cp-case .principles{margin:0;padding-left:1.25rem}
+.cp-case .principles li+li{margin-top:.45rem}
+.cp-case .arch-board{background:#dfe9df;background-image:linear-gradient(#293e3510 1px,transparent 1px),linear-gradient(90deg,#293e3510 1px,transparent 1px);background-size:18px 18px;border:1px solid #aebdac;padding:clamp(.95rem,3vw,1.65rem);display:grid;gap:1.3rem}
+.cp-case .arch-lane{display:grid;gap:.6rem;min-width:0}
+.cp-case .lane-label{font:750 .72rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.045em;color:#405c4d}
+.cp-case .arch-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr) auto) minmax(0,1fr);gap:.4rem;align-items:stretch}
+.cp-case .arch-flow.ai-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+.cp-case .arch-node{display:grid;align-content:center;min-width:0;gap:.35rem;text-align:center;background:var(--white);border:1px solid #a2b0a2;padding:.72rem .4rem}
+.cp-case .arch-node b{font:750 .79rem/1.35 var(--display);overflow-wrap:anywhere}
+.cp-case .arch-node small{font-size:.71rem;line-height:1.35;color:var(--muted)}
+.cp-case .arch-node.durable{border:1.5px solid #496b56;background:#f9f9ef}
+.cp-case .arch-node.durable b{color:#294c3e}
+.cp-case .arch-arrow{align-self:center;color:#536b5c;font-weight:750}
+.cp-case .arch-note{margin:0;font:650 .75rem/1.5 var(--display);color:#365b47}
+.cp-case .architecture-copy{max-width:78ch;color:var(--muted);margin:1rem 0 0}
+.cp-case .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0 2.3rem}
+.cp-case .decision{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.65rem;padding:1rem 0;border-top:var(--quiet-line)}
+.cp-case .decision-num{font:750 .83rem/1.5 var(--display);color:var(--copper)}
+.cp-case .decision h3{font-size:1.12rem;letter-spacing:-.035em}
+.cp-case .decision p{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+.cp-case .case-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+.cp-case .case-table caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:.65rem}
+.cp-case .case-table th,.cp-case .case-table td{text-align:left;vertical-align:top;padding:.75rem .7rem;border-bottom:var(--quiet-line);line-height:1.45;font-size:.87rem;overflow-wrap:anywhere}
+.cp-case .case-table th{background:#e7e4d9;font:750 .77rem/1.5 var(--display)}
+.cp-case .case-table th:first-child{width:39%}
+.cp-case .case-table td:first-child{font-weight:650}
+.cp-case .test-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin-top:1rem;font-weight:700;font-size:.88rem}
+.cp-case .replay-lab{border:1px solid #aebdac;background:#e1e9de;margin:0;padding:clamp(.85rem,2.5vw,1.4rem)}
+.cp-case .lab-header{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.cp-case .lab-header h3{font-size:1.2rem}
+.cp-case .lab-state{font:750 .72rem/1.5 var(--display);color:#2c5b3f;border:1px solid #8eac92;padding:.25rem .55rem;background:#f5faf1}
+.cp-case .lab-state.offline{color:#805127;border-color:#c5a77d;background:#fff3dd}
+.cp-case .lab-instruction{margin:.7rem 0;font-size:.88rem;color:var(--muted)}
+.cp-case .replay-lab .metrics{gap:.65rem}
+.cp-case .replay-lab .metrics div{padding:.75rem;background:var(--white);border-color:#a7b5a2}
+.cp-case .replay-lab .metrics dd{font-size:clamp(1.5rem,3.5vw,2.3rem)}
+.cp-case .replay-lab .metrics dt{font-size:.72rem}
+.cp-case .history-title{font:750 .76rem var(--display);margin:1rem 0 .55rem}
+.cp-case .delivery-history{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .85rem;min-height:2.2rem}
+.cp-case .delivery-history span{display:inline-grid;place-items:center;min-width:2.2rem;padding:.5rem .55rem;border:1px solid #98b299;font:750 .82rem var(--display);background:#f5faf1;color:#2c5b3f}
+.cp-case .delivery-history span.pending{border-style:dashed;border-color:#b59a73;background:#fff3dd;color:#805127}
+.cp-case .history-legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.cp-case .history-legend span:before{content:'';display:inline-block;width:.75rem;height:.75rem;border:1px solid #98b299;background:#f5faf1;margin-right:.35rem;vertical-align:-.06rem}
+.cp-case .history-legend span+span:before{border:1px dashed #b59a73;background:#fff3dd}
+.cp-case .replay-lab .event-log{background:var(--white);color:var(--ink);border:1px solid #a7b5a2;margin-bottom:0;min-height:3rem}
+.cp-case .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem;margin:0;padding-left:1.25rem;color:var(--muted)}
+.cp-case .stack-list{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 2rem;margin:0}
+.cp-case .stack-list div{border-top:var(--quiet-line);padding-top:.7rem}
+.cp-case .stack-list dt{font:750 .8rem var(--display);color:var(--copper)}
+.cp-case .stack-list dd{margin:.3rem 0 0;font-size:.93rem;line-height:1.5}
+.cp-case .reflection{max-width:77ch;margin:0;color:var(--muted)}
+.cp-case .case-end{display:flex;flex-wrap:wrap;gap:1rem;margin:1.7rem 0 0}
+@media(max-width:760px){
+.cp-case .challenge-grid,.cp-case .decisions{grid-template-columns:1fr;gap:0}
+.cp-case .principles{margin-top:1rem}
+.cp-case .arch-flow{grid-template-columns:minmax(0,1fr)}
+.cp-case .arch-flow.ai-flow{grid-template-columns:minmax(0,1fr)}
+.cp-case .arch-arrow{justify-self:center;transform:rotate(90deg)}
+.cp-case .arch-node{text-align:left;padding:.65rem .8rem}
+.cp-case .arch-board{gap:1rem}
+.cp-case .arch-flow{gap:.25rem}
+}
+@media(max-width:480px){
+.cp-case .quick-metrics dl{grid-template-columns:1fr 1fr;gap:1.05rem .7rem}
+.cp-case .quick-metrics dl>div:nth-child(3){border:0;padding-left:0}
+.cp-case .feature-list,.cp-case .stack-list{grid-template-columns:1fr}
+.cp-case .case-table th,.cp-case .case-table td{padding:.65rem .35rem;font-size:.79rem}
+.cp-case .case-table th:first-child{width:38%}
+.cp-case .replay-lab .metrics div{padding:.6rem .45rem}
+.cp-case .replay-lab .metrics dt{font-size:.65rem}
+}
+
+.cp-case .arch-flow{grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1fr)}
+.cp-case .arch-flow.short-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+.cp-case .quick-metrics dd{font-size:clamp(1.6rem,3.7vw,2.65rem)}
+.cp-case .grade-example{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.cp-case .grade-example article{border:var(--quiet-line);background:var(--white);padding:1rem;min-width:0}
+.cp-case .grade-example h3{font-size:1rem}
+.cp-case .grade-example p{font-size:.86rem;color:var(--muted);margin:.5rem 0 0}
+.cp-case .grade-example code{overflow-wrap:anywhere;font-size:.8rem}
+.cp-case .verdict-label{font:750 .72rem/1.4 var(--display);color:#375f46}
+.cp-case .verdict-label.wrong{color:var(--copper)}
+.cp-case .lab-state.waiting{color:#805127;border-color:#c5a77d;background:#fff3dd}
+.cp-case .race-queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.cp-case .race-step{display:grid;gap:.3rem;min-width:0;border:1px dashed #a1ad9f;background:var(--white);padding:.65rem .55rem}
+.cp-case .race-step strong{font:750 .78rem/1.4 var(--display)}
+.cp-case .race-step span{font-size:.73rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.cp-case .race-step.done{background:#f0f7ed;border:1px solid #8eac92}
+.cp-case .race-step.waiting{background:#fff3dd;border:1px solid #c5a77d}
+.cp-case .race-step.waiting span{color:#805127}
+.cp-case .replay-lab .metrics dd{font-size:clamp(1.35rem,3.4vw,2.1rem)}
+.cp-case .source-links{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;font-size:.85rem;font-weight:700;margin-top:1.15rem}
+@media(max-width:760px){.cp-case .arch-flow,.cp-case .arch-flow.short-flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cp-case .race-queue,.cp-case .grade-example{grid-template-columns:1fr}.cp-case .race-step{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.cp-case .replay-lab .metrics dd{font-size:1.2rem}.cp-case .replay-lab .metrics dt{font-size:.65rem}}
+</style>
+</head>
+<body class="studio-home cp-case">
+<header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header>
+<main class="wrap case-page">
+<section class="case-masthead" aria-labelledby="case-title">
+<p class="eyebrow">Competitive programming · Multiplayer systems</p>
+<h1 id="case-title">CP Puzzles<span style="color:var(--copper)">.</span></h1>
+<p class="case-tagline">Same challenge. Same rules. Consistent results.</p>
+<p class="case-lede">A mobile-first algorithm game that lets players practise contest decisions without an IDE, then compete in timed friend challenges. I built a versioned, server-side grading engine and a transactional match system that handles simultaneous submissions, retries and deadline races.</p>
+<div class="case-links"><a class="button solid" href="https://cp-puzzles.vercel.app/">Play CP Puzzles ↗</a><a class="button" href="https://github.com/viveksarathe/CP-Puzzle.com">Source code ↗</a><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Grading walkthrough ↗</a></div>
+</section>
+<section class="quick-metrics" aria-labelledby="scope"><h2 id="scope">System at a glance</h2>
+<dl><div><dt>Reviewed puzzles</dt><dd>55</dd></div><div><dt>Algorithm topics</dt><dd>17</dd></div><div><dt>Grading formats</dt><dd>3</dd></div><div><dt>Match durations (min)</dt><dd>3/5/10</dd></div></dl>
+<p class="fine-print">Verified from the repository's active puzzle catalog: 35 easy, 15 medium and 5 hard; 37 build, 4 repair and 14 prove-or-break puzzles. <a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/resources/playable-puzzles.json">Puzzle catalog ↗</a></p>
+</section>
+<section class="case-section" aria-labelledby="challenge"><h2 id="challenge">The challenge</h2>
+<div class="challenge-grid"><p>Creating algorithm questions is only part of the problem. Multiplayer matches need a common set of questions, stable grading rules and a reliable result even when two players submit simultaneously, a request is retried, or the timer expires during a transaction.</p><ul class="principles"><li>Both participants must play the same ordered puzzle versions.</li><li>The server determines eligibility, verdicts and points.</li><li>A retry must not score twice; final results must include committed accepted attempts.</li></ul></div>
+</section>
+<section class="case-section" aria-labelledby="architecture"><h2 id="architecture">System architecture</h2>
+<div class="arch-board" aria-label="Puzzle grading and transactional match architecture">
+<div class="arch-lane"><span class="lane-label">Match creation · pin one shared challenge</span><div class="arch-flow">
+<div class="arch-node"><b>React lobby</b><small>Both players ready</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Challenge service</b><small>Exclude previous solves</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>PostgreSQL</b><small>Pin ordered puzzle IDs + versions</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Shared schedule</b><small>Server start + deadline</small></div>
+</div></div>
+<div class="arch-lane"><span class="lane-label">Submission · one transaction per match</span><div class="arch-flow">
+<div class="arch-node"><b>Player attempt</b><small>Attempt ID, position, version</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Match row lock</b><small>Authenticate, retry, deadline, progress</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Puzzle grader</b><small>Saved version + reviewed answers</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Attempt ledger</b><small>Persist verdict + timestamp</small></div>
+</div><p class="arch-note">Same attempt ID + same payload → return saved verdict, even after the deadline.</p></div>
+<div class="arch-lane"><span class="lane-label">Final result · consistent read</span><div class="arch-flow short-flow">
+<div class="arch-node"><b>Result request</b><small>Check match state</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Same row lock</b><small>Wait for accepted in-flight write</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Scorecard</b><small>Aggregate persisted verdicts</small></div>
+</div></div>
+</div>
+<p class="architecture-copy">Spring Boot handles match orchestration and deterministic grading; PostgreSQL persists puzzle versions, participants, match schedules and attempts. The match row is the serialization boundary for state changes and result reads, while different matches do not need to share that row lock.</p>
+</section>
+<section class="case-section" aria-labelledby="decisions"><h2 id="decisions">Engineering decisions</h2>
+<div class="decisions">
+<article class="decision"><span class="decision-num">01</span><div><h3>Immutable grading versions</h3><p>Public puzzle content and grading data live in separate JSONB columns keyed by puzzle ID and version. New content versions are inserted without replacing existing ones, so a saved draft or pinned match uses the same definition.</p></div></article>
+<article class="decision"><span class="decision-num">02</span><div><h3>Deterministic, server-side grading</h3><p>The grader validates nonempty, distinct blocks or a supported verdict/evidence pair. It compares against reviewed answers and distinguishes CORRECT, KNOWN_WRONG and UNREVIEWED rather than pretending to execute arbitrary code.</p></div></article>
+<article class="decision"><span class="decision-num">03</span><div><h3>Shared, unseen puzzle packs</h3><p>When both players are ready, the service creates one ordered pack, excluding puzzles either player has previously solved. It pins every puzzle version and a shared server schedule. Too few eligible puzzles leaves the match in the lobby.</p></div></article>
+<article class="decision"><span class="decision-num">04</span><div><h3>Concurrency at the database boundary</h3><p>Each transactional submission uses PostgreSQL <code>SELECT … FOR UPDATE</code> on the match row. It checks the authenticated player, active position and deadline before grading and persisting a new attempt. Result reads take the same lock.</p></div></article>
+<article class="decision"><span class="decision-num">05</span><div><h3>Retries are not new submissions</h3><p>An attempt ID is unique within a match and player. The service returns the stored verdict for an identical retry even after time expires, rejects a reused ID with a different payload, and rejects new late attempts. A partial unique index allows at most one correct verdict per player and puzzle position.</p></div></article>
+<article class="decision"><span class="decision-num">06</span><div><h3>Scores from persisted outcomes</h3><p>Points derive from stored attempts: 100/150/200 for easy/medium/hard solves, a 25-point first-solve bonus and a 30-point noncorrect-attempt penalty. Progress and final results use the same persisted history, not client-reported scores.</p></div></article>
+<article class="decision"><span class="decision-num">07</span><div><h3>Participant identity and recovery</h3><p>Guest slots use hashed participant tokens, while private matches authenticate account subjects. Match state derives from server time; a player who explicitly exits has a bounded resume window. The shared deadline continues rather than restarting.</p></div></article>
+</div>
+<div class="source-links"><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/ChallengeService.java">Challenge service ↗</a><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/ChallengeRepository.java">SQL repository ↗</a><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/resources/schema.sql">Database constraints ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="grading"><h2 id="grading">How grading works</h2>
+<p class="architecture-copy">Maximum Meetings, version 2, is a concrete example of a reviewed algorithmic decision. The player chooses and orders blocks; the grader returns feedback from the saved answer definition.</p>
+<div class="grade-example">
+<article><span class="verdict-label wrong">KNOWN_WRONG</span><h3>Sort by earliest start</h3><p><code>start → pick → count</code></p><p>For intervals <code>[[0,10],[1,2],[2,3]]</code>, this selects the long meeting first and returns 1; the reviewed expected result is 2.</p></article>
+<article><span class="verdict-label">CORRECT</span><h3>Sort by earliest finish</h3><p><code>end → pick → count</code></p><p>The reviewed greedy plan chooses the compatible meeting that ends earliest, leaving room for subsequent meetings.</p></article>
+</div>
+<p class="fine-print">An unreviewed but valid block sequence returns UNREVIEWED, not a claim of incorrectness. A malformed answer returns HTTP 400. This is reviewed-plan grading, not a general-purpose online judge.</p>
+<div class="test-links"><a href="https://github.com/viveksarathe/CP-Puzzle.com#learn-spring-boot-through-maximum-meetings">Reproduce the documented API example ↗</a><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/PuzzleGrader.java">Grader source ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="verification"><h2 id="verification">Reliability mechanisms and evidence</h2>
+<table class="case-table"><caption>Source-verified safeguards and documented grading examples; not a benchmark or an executed multiplayer test report.</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Implementation behavior</th></tr></thead><tbody>
+<tr><td>Puzzle content updated</td><td>Match pins a specific puzzle ID and version through a foreign key.</td></tr>
+<tr><td>Same attempt sent twice</td><td>Existing attempt ID returns the saved verdict if position and answer match.</td></tr>
+<tr><td>Attempt ID reused with changed answer</td><td>409 conflict; saved attempt is not overwritten.</td></tr>
+<tr><td>Fresh submission after deadline</td><td>409 conflict; eligibility is checked against server time after obtaining the lock.</td></tr>
+<tr><td>Final read races an accepted write</td><td>Both acquire the same match row lock, so the read waits for the transaction to complete.</td></tr>
+<tr><td>Second correct verdict for same position</td><td>Database partial unique index protects the correct-attempt invariant.</td></tr>
+<tr><td>Malformed or unreviewed answer</td><td>Documented grading example distinguishes HTTP 400 from UNREVIEWED.</td></tr>
+</tbody></table>
+<p class="fine-print">These safeguards are visible in the service, schema and documented API examples. Dedicated concurrent-match regression results and production load measurements have not been claimed. Public practice solutions are available, so equal puzzle packs and consistent grading are not a guarantee against cheating.</p>
+<div class="test-links"><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/java/com/cppuzzles/ChallengeService.java">Submission implementation ↗</a><a href="https://github.com/viveksarathe/CP-Puzzle.com/blob/main/backend/src/main/resources/schema.sql">Schema and unique indexes ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="race-heading"><h2 id="race-heading">Explore a last-second submission</h2>
+<div class="replay-lab">
+<div class="lab-header"><h3>Submission vs. final result</h3><span class="lab-state" id="race-state">Playing</span></div>
+<p class="lab-instruction">A valid easy-puzzle attempt acquires the match lock one second before the deadline. Advance the clock while the write is in flight, then commit the verdict and retry the original attempt.</p>
+<dl class="metrics"><div><dt>Server time left</dt><dd id="race-time">1s</dd></div><div><dt>Match row</dt><dd id="race-lock">Free</dd></div><div><dt>Player points</dt><dd id="race-points">0</dd></div></dl>
+<div class="race-queue" aria-label="Transaction progress">
+<div class="race-step" id="race-attempt-step"><strong>Attempt A</strong><span id="race-attempt-text">Not submitted</span></div>
+<div class="race-step" id="race-read-step"><strong>Final result read</strong><span id="race-read-text">Not requested</span></div>
+<div class="race-step" id="race-retry-step"><strong>Retry / late request</strong><span id="race-retry-text">Not sent</span></div>
+</div>
+<div class="actions"><button class="button solid" type="button" id="race-submit">Accept attempt &amp; lock</button><button class="button" type="button" id="race-finish" disabled>Reach deadline &amp; read</button><button class="button" type="button" id="race-commit" disabled>Commit verdict</button><button class="button" type="button" id="race-retry" disabled>Retry same attempt</button><button class="button" type="button" id="race-late" disabled>Try new late attempt</button><button class="button" type="button" id="race-reset">Reset</button></div>
+<p id="race-log" class="event-log" role="status">One second remains. No attempt has been saved.</p>
+</div><p class="fine-print">Illustrative simulation of the source-code ordering, not a concurrent backend test. The example assumes an easy first solve worth 100 + 25 points. Requests that acquire the lock after the deadline are not admitted as new attempts.</p>
+</section>
+<section class="case-section" aria-labelledby="features"><h2 id="features">Beyond the match engine</h2><ul class="feature-list"><li>Mobile-first block assembly and repair puzzles</li><li>Proof and counterexample challenges</li><li>Topic and difficulty-based practice</li><li>Invite-link and account-based friend challenges</li><li>Google sign-in, player profiles and persistent sessions</li><li>Reviewed explanations, feedback and puzzle reporting</li></ul></section>
+<section class="case-section" aria-labelledby="stack"><h2 id="stack">Technology stack</h2><dl class="stack-list"><div><dt>Frontend</dt><dd>React, TypeScript, Vite</dd></div><div><dt>Backend</dt><dd>Java 21, Spring Boot, Spring MVC, JDBC</dd></div><div><dt>Data</dt><dd>PostgreSQL, JSONB, row locks, unique indexes</dd></div><div><dt>Authentication</dt><dd>Spring Security, Google identity, hashed session tokens</dd></div><div><dt>Deployment</dt><dd>Vercel, Render, Docker, Maven</dd></div></dl></section>
+<section class="case-section" aria-labelledby="learned"><h2 id="learned">What I learned</h2><p class="reflection">Building multiplayer systems is about more than synchronizing a countdown. Correctness depends on choosing a consistent transaction boundary, preserving the meaning of previous submissions, and defining what happens when requests race the deadline. CP Puzzles helped me connect algorithmic reasoning with database constraints and concurrent backend design.</p></section>
+<div class="case-end"><a class="button" href="./#projects">← All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé ↗</a></div>
+</main>
+<script>
+(() => {
+const get=id=>document.getElementById(id);
+let phase=0,retry="",points=0;
+function render(message){
+const locked=phase===1||phase===2,finished=phase>=3;
+get("race-time").textContent=phase>=2?"0s":"1s";
+get("race-lock").textContent=locked?"Locked":"Free";
+get("race-points").textContent=points;
+get("race-state").textContent=finished?"Finished":phase===2?"Final read waiting":"Playing";
+get("race-state").classList.toggle("waiting",phase===2);
+get("race-attempt-text").textContent=finished?"CORRECT · committed":locked?"Accepted · uncommitted":"Not submitted";
+get("race-read-text").textContent=finished?"Returned 125 points":phase===2?"Waiting on row lock":"Not requested";
+get("race-retry-text").textContent=retry||"Not sent";
+get("race-attempt-step").classList.toggle("done",finished);
+get("race-attempt-step").classList.toggle("waiting",locked);
+get("race-read-step").classList.toggle("waiting",phase===2);
+get("race-read-step").classList.toggle("done",finished);
+get("race-retry-step").classList.toggle("done",Boolean(retry));
+get("race-submit").disabled=phase!==0;get("race-finish").disabled=phase!==1;get("race-commit").disabled=phase!==2;
+get("race-retry").disabled=!finished;get("race-late").disabled=!finished;
+get("race-log").textContent=message;
+}
+get("race-submit").addEventListener("click",()=>{if(phase!==0)return;phase=1;render("Attempt A takes the match row lock before the deadline. The server admits it; its verdict is not yet committed.");});
+get("race-finish").addEventListener("click",()=>{if(phase!==1)return;phase=2;render("Deadline reached. Final result read requests the same row lock and must wait for attempt A to commit.");});
+get("race-commit").addEventListener("click",()=>{if(phase!==2)return;phase=3;points=125;render("CORRECT committed. The lock releases and the final read includes 125 points, not the old score of 0.");});
+get("race-retry").addEventListener("click",()=>{if(phase<3)return;retry="Saved CORRECT · unchanged";render("Same attempt ID and payload: the stored verdict is returned even after time expires. Score remains 125.");});
+get("race-late").addEventListener("click",()=>{if(phase<3)return;retry="409 conflict · new attempt";render("A different attempt ID arrives after the deadline. The server rejects it with 409; score remains 125.");});
+get("race-reset").addEventListener("click",()=>{phase=0;points=0;retry="";render("One second remains. No attempt has been saved.");});
+render("One second remains. No attempt has been saved.");
+})();
+</script>
+</body></html>
