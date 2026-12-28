@@ -1,42 +1,191 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live · Vivek Sarathe</title><meta name="description" content="Real-time cricket, without lost events."><link rel="canonical" href="https://viveksarathe.tech/krikbuzz.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Simulated T20 scoring · India AI Open · Solo build</p><h1>Krikbuzz Live</h1><p><strong>Real-time cricket, without lost events.</strong> The difficult part is not rendering scores; it is delivering the right state when an event arrives twice, Redis fails, or the browser reconnects.</p></div><article class="project krikbuzz" id="showcase-krikbuzz">
-          <div class="project-copy">
-            <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
-            <h3>Overview</h3>
-            <p>I built a live cricket match centre driven by a simulated T20 match. Each delivery, score update and outbox event commits atomically in PostgreSQL. Redis and WebSocket subscribers receive ordered updates, with cursor-based catch-up after reconnecting.</p>
-            <p>Fans can predict over totals, follow a leaderboard and ask AI questions grounded in committed ball-by-ball data. In a documented local load test, 50 clients received 1,500 deliveries without misses or duplicates (28 ms p95).</p>
-            <p class="stack">React · Node.js · Express · PostgreSQL · Redis · WebSocket · Sarvam AI</p>
-            <div class="project-links"><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test</a><a href="https://github.com/viveksarathe/krikbuzz-live">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Event delivery</strong><span>Reconnect-safe scoring</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Event delivery flow">
-                  <div class="case-node"><strong>Ball event</strong><small>Simulator</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>DB + outbox</strong><small>Atomic commit</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Redis / WS</strong><small>Live + replay</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>local clients</dt><dd>50</dd></div>
-                  <div><dt>p95 latency</dt><dd>28 ms</dd></div>
-                  <div><dt>missed events</dt><dd>0</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Local load test · 24 Dec 2026 · 1,500 deliveries</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a missed delivery</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Commit ball 10.</strong> The simulator commits the delivery, score and outbox record in one PostgreSQL transaction.</li>
-                <li><strong>Disconnect the fan.</strong> Balls 11 and 12 still commit while the fan is offline. Their last applied sequence stays at 10.</li>
-                <li><strong>Resume the stream.</strong> The socket replays events after cursor 10 from PostgreSQL in order before sending live updates.</li>
-              </ol>
-            </details>
-          </div>
-        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>A PostgreSQL transaction commits score, sequence and outbox together. Redis accelerates distribution rather than owning the source of truth; a reconnect cursor retrieves committed events in order.</p></article><article><h2>Evidence and limits</h2><p>On 24 Dec, a one-replica loopback test sent 30 balls to 50 clients: 1,500 event deliveries, zero misses and duplicates, 28 ms p95. A documented two-replica rehearsal also recovered affected sockets after one replica stopped. These are local measurements, not production traffic.</p><p><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load report</a> · <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/TEST_REPORT.md">Test report and limits</a></p></article></div><section class="replay-lab" aria-labelledby="replay-heading">
-<h2 id="replay-heading">Try a reconnect</h2><p>Illustrative local simulation, not a live server test. Generate balls while the fan is disconnected, then replay exactly the missed events.</p>
-<dl class="metrics"><div><dt>Server sequence</dt><dd id="lab-server">10</dd></div><div><dt>Fan cursor</dt><dd id="lab-client">10</dd></div><div><dt>Missing</dt><dd id="lab-missed">0</dd></div></dl>
-<div class="actions"><button class="button" id="lab-disconnect">Disconnect fan</button><button class="button solid" id="lab-ball">Generate ball</button><button class="button" id="lab-reconnect" disabled>Reconnect &amp; replay</button><button class="button" id="lab-reset">Reset</button></div><p id="lab-log" class="event-log" role="status">Connected. Both cursors are at 10.</p></section><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krikbuzz Live · Vivek Sarathe</title>
+<meta name="description" content="Engineering case study: durable real-time cricket scoring, failure recovery and grounded AI.">
+<link rel="canonical" href="https://viveksarathe.tech/krikbuzz.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="studio.css">
+<style>
+.krik-case .case-page{padding-block:clamp(2rem,5vw,4rem)}
+.krik-case .case-masthead{padding-bottom:2.25rem}
+.krik-case .case-masthead h1{font-size:clamp(2.8rem,7vw,5.3rem);line-height:1.02}
+.krik-case .case-tagline{font:750 clamp(1.23rem,2.7vw,1.85rem)/1.35 var(--display);margin:.85rem 0;color:var(--ink);letter-spacing:-.035em}
+.krik-case .case-lede{font-size:1.06rem;max-width:70ch;line-height:1.65;color:var(--muted);margin:.65rem 0 1.35rem}
+.krik-case .case-links{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;align-items:center}
+.krik-case .case-links>a:not(.button){font-weight:700;font-size:.88rem}
+.krik-case .quick-metrics{border-block:var(--quiet-line);padding:1.55rem 0 1.35rem}
+.krik-case .quick-metrics h2{font-size:1.12rem;letter-spacing:-.035em;margin-bottom:1rem}
+.krik-case .quick-metrics dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 .75rem}
+.krik-case .quick-metrics dl>div{display:flex;flex-direction:column-reverse;gap:.35rem;border-left:var(--quiet-line);padding-left:1.1rem}
+.krik-case .quick-metrics dl>div:first-child{border:0;padding-left:0}
+.krik-case .quick-metrics dd{margin:0;font:800 clamp(1.8rem,4.6vw,3.2rem)/1 var(--display);letter-spacing:-.07em}
+.krik-case .quick-metrics dt,.krik-case .fine-print{font-size:.8rem;color:var(--muted);line-height:1.5}
+.krik-case .fine-print{margin:.5rem 0 0}
+.krik-case .case-section{padding-block:clamp(1.9rem,4vw,3.25rem);border-bottom:var(--quiet-line)}
+.krik-case .case-section h2{font-size:clamp(1.65rem,3.4vw,2.4rem);letter-spacing:-.055em;margin-bottom:1.1rem}
+.krik-case .case-section p,.krik-case .case-section li{line-height:1.65}
+.krik-case .challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,4vw,3.5rem)}
+.krik-case .challenge-grid p{margin:0;color:var(--muted)}
+.krik-case .principles{margin:0;padding-left:1.25rem}
+.krik-case .principles li+li{margin-top:.45rem}
+.krik-case .arch-board{background:#dfe9df;background-image:linear-gradient(#293e3510 1px,transparent 1px),linear-gradient(90deg,#293e3510 1px,transparent 1px);background-size:18px 18px;border:1px solid #aebdac;padding:clamp(.95rem,3vw,1.65rem);display:grid;gap:1.3rem}
+.krik-case .arch-lane{display:grid;gap:.6rem;min-width:0}
+.krik-case .lane-label{font:750 .72rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.045em;color:#405c4d}
+.krik-case .arch-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr) auto) minmax(0,1fr);gap:.4rem;align-items:stretch}
+.krik-case .arch-flow.ai-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+.krik-case .arch-node{display:grid;align-content:center;min-width:0;gap:.35rem;text-align:center;background:var(--white);border:1px solid #a2b0a2;padding:.72rem .4rem}
+.krik-case .arch-node b{font:750 .79rem/1.35 var(--display);overflow-wrap:anywhere}
+.krik-case .arch-node small{font-size:.71rem;line-height:1.35;color:var(--muted)}
+.krik-case .arch-node.durable{border:1.5px solid #496b56;background:#f9f9ef}
+.krik-case .arch-node.durable b{color:#294c3e}
+.krik-case .arch-arrow{align-self:center;color:#536b5c;font-weight:750}
+.krik-case .arch-note{margin:0;font:650 .75rem/1.5 var(--display);color:#365b47}
+.krik-case .architecture-copy{max-width:78ch;color:var(--muted);margin:1rem 0 0}
+.krik-case .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0 2.3rem}
+.krik-case .decision{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.65rem;padding:1rem 0;border-top:var(--quiet-line)}
+.krik-case .decision-num{font:750 .83rem/1.5 var(--display);color:var(--copper)}
+.krik-case .decision h3{font-size:1.12rem;letter-spacing:-.035em}
+.krik-case .decision p{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+.krik-case .case-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+.krik-case .case-table caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:.65rem}
+.krik-case .case-table th,.krik-case .case-table td{text-align:left;vertical-align:top;padding:.75rem .7rem;border-bottom:var(--quiet-line);line-height:1.45;font-size:.87rem;overflow-wrap:anywhere}
+.krik-case .case-table th{background:#e7e4d9;font:750 .77rem/1.5 var(--display)}
+.krik-case .case-table th:first-child{width:39%}
+.krik-case .case-table td:first-child{font-weight:650}
+.krik-case .test-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin-top:1rem;font-weight:700;font-size:.88rem}
+.krik-case .replay-lab{border:1px solid #aebdac;background:#e1e9de;margin:0;padding:clamp(.85rem,2.5vw,1.4rem)}
+.krik-case .lab-header{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.krik-case .lab-header h3{font-size:1.2rem}
+.krik-case .lab-state{font:750 .72rem/1.5 var(--display);color:#2c5b3f;border:1px solid #8eac92;padding:.25rem .55rem;background:#f5faf1}
+.krik-case .lab-state.offline{color:#805127;border-color:#c5a77d;background:#fff3dd}
+.krik-case .lab-instruction{margin:.7rem 0;font-size:.88rem;color:var(--muted)}
+.krik-case .replay-lab .metrics{gap:.65rem}
+.krik-case .replay-lab .metrics div{padding:.75rem;background:var(--white);border-color:#a7b5a2}
+.krik-case .replay-lab .metrics dd{font-size:clamp(1.5rem,3.5vw,2.3rem)}
+.krik-case .replay-lab .metrics dt{font-size:.72rem}
+.krik-case .history-title{font:750 .76rem var(--display);margin:1rem 0 .55rem}
+.krik-case .delivery-history{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .85rem;min-height:2.2rem}
+.krik-case .delivery-history span{display:inline-grid;place-items:center;min-width:2.2rem;padding:.5rem .55rem;border:1px solid #98b299;font:750 .82rem var(--display);background:#f5faf1;color:#2c5b3f}
+.krik-case .delivery-history span.pending{border-style:dashed;border-color:#b59a73;background:#fff3dd;color:#805127}
+.krik-case .history-legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.krik-case .history-legend span:before{content:'';display:inline-block;width:.75rem;height:.75rem;border:1px solid #98b299;background:#f5faf1;margin-right:.35rem;vertical-align:-.06rem}
+.krik-case .history-legend span+span:before{border:1px dashed #b59a73;background:#fff3dd}
+.krik-case .replay-lab .event-log{background:var(--white);color:var(--ink);border:1px solid #a7b5a2;margin-bottom:0;min-height:3rem}
+.krik-case .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem;margin:0;padding-left:1.25rem;color:var(--muted)}
+.krik-case .stack-list{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 2rem;margin:0}
+.krik-case .stack-list div{border-top:var(--quiet-line);padding-top:.7rem}
+.krik-case .stack-list dt{font:750 .8rem var(--display);color:var(--copper)}
+.krik-case .stack-list dd{margin:.3rem 0 0;font-size:.93rem;line-height:1.5}
+.krik-case .reflection{max-width:77ch;margin:0;color:var(--muted)}
+.krik-case .case-end{display:flex;flex-wrap:wrap;gap:1rem;margin:1.7rem 0 0}
+@media(max-width:760px){
+.krik-case .challenge-grid,.krik-case .decisions{grid-template-columns:1fr;gap:0}
+.krik-case .principles{margin-top:1rem}
+.krik-case .arch-flow{grid-template-columns:minmax(0,1fr)}
+.krik-case .arch-flow.ai-flow{grid-template-columns:minmax(0,1fr)}
+.krik-case .arch-arrow{justify-self:center;transform:rotate(90deg)}
+.krik-case .arch-node{text-align:left;padding:.65rem .8rem}
+.krik-case .arch-board{gap:1rem}
+.krik-case .arch-flow{gap:.25rem}
+}
+@media(max-width:480px){
+.krik-case .quick-metrics dl{grid-template-columns:1fr 1fr;gap:1.05rem .7rem}
+.krik-case .quick-metrics dl>div:nth-child(3){border:0;padding-left:0}
+.krik-case .feature-list,.krik-case .stack-list{grid-template-columns:1fr}
+.krik-case .case-table th,.krik-case .case-table td{padding:.65rem .35rem;font-size:.79rem}
+.krik-case .case-table th:first-child{width:38%}
+.krik-case .replay-lab .metrics div{padding:.6rem .45rem}
+.krik-case .replay-lab .metrics dt{font-size:.65rem}
+}
+</style>
+</head>
+<body class="studio-home krik-case">
+<header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header>
+<main class="wrap case-page">
+<section class="case-masthead" aria-labelledby="case-title">
+  <p class="eyebrow">Solo build · India AI Open · December 2026</p>
+  <h1 id="case-title">Krikbuzz Live<span style="color:var(--copper)">.</span></h1>
+  <p class="case-tagline">Built for real-time. Designed for failure.</p>
+  <p class="case-lede">A simulated live T20 cricket platform engineered to deliver consistent scores, recover missed events, and provide AI-powered match insights — even when connections fail.</p>
+  <div class="case-links"><a class="button solid" href="https://krikbuzz.com/">Live application ↗</a><a class="button" href="https://github.com/viveksarathe/krikbuzz-live">Source code ↗</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/DEMO.md">Technical walkthrough ↗</a></div>
+</section>
+<section class="quick-metrics" aria-labelledby="performance"><h2 id="performance">Performance at a glance</h2>
+<dl><div><dt>Concurrent clients</dt><dd>50</dd></div><div><dt>Event deliveries</dt><dd>1,500</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl>
+<p class="fine-print">Controlled local load test · 24 Dec 2026 · real PostgreSQL, Redis and loopback WebSockets. <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load report ↗</a></p>
+</section>
+<section class="case-section" aria-labelledby="challenge">
+<h2 id="challenge">The challenge</h2>
+<div class="challenge-grid"><p>Displaying live scores is straightforward. Keeping every connected user synchronized when networks disconnect, messages arrive twice, or servers fail is the real challenge.</p><ul class="principles"><li>Every committed delivery must be recoverable.</li><li>Live scoring must remain independent of AI services.</li><li>AI answers must be grounded in actual match data.</li></ul></div>
+</section>
+<section class="case-section" aria-labelledby="architecture">
+<h2 id="architecture">System architecture</h2>
+<div class="arch-board" aria-label="Scoring and AI architecture">
+  <div class="arch-lane"><div class="lane-label">Real-time scoring path</div>
+  <div class="arch-flow"><div class="arch-node"><b>Match simulator</b><small>Node.js</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node durable"><b>PostgreSQL</b><small>Score + transactional outbox</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Outbox dispatcher</b><small>Retry publication</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Redis Pub/Sub</b><small>Notify WebSocket hubs</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>React client</b><small>Store last sequence</small></div></div>
+  <p class="arch-note">Reconnect → read missed committed deliveries from PostgreSQL, then resume live.</p></div>
+  <div class="arch-lane"><div class="lane-label">Separate AI path · independent of score commits</div><div class="arch-flow ai-flow"><div class="arch-node durable"><b>Committed match data</b><small>Pinned cycle + sequence</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>AI planning + workers</b><small>Validated tools · budget guard</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Evidence / commentary</b><small>Computed answers · labelled fallback</small></div></div></div>
+</div>
+<p class="architecture-copy">PostgreSQL acts as the source of truth. Redis distributes event notifications across instances, while WebSockets deliver updates to fans. AI commentary runs asynchronously, and validated match queries calculate answers from committed data without blocking the scoring engine.</p>
+</section>
+<section class="case-section" aria-labelledby="decisions"><h2 id="decisions">Engineering decisions</h2>
+<div class="decisions">
+<article class="decision"><span class="decision-num">01</span><div><h3>Atomic scoring</h3><p>Each ball, score update, player statistic, sequence number and outbox event commits in a single PostgreSQL transaction. If any operation fails, the entire transaction rolls back.</p></div></article>
+<article class="decision"><span class="decision-num">02</span><div><h3>Reconnect and event recovery</h3><p>Every committed delivery receives an increasing sequence number. The browser persists its last processed event; on reconnect, missing events replay in order before live updates resume.</p></div></article>
+<article class="decision"><span class="decision-num">03</span><div><h3>Multi-server synchronization</h3><p>WebSocket servers share PostgreSQL and Redis. Clients can reconnect through a different API instance without losing their position. Redis accelerates distribution; PostgreSQL provides durable recovery.</p></div></article>
+<article class="decision"><span class="decision-num">04</span><div><h3>Grounded AI</h3><p>The model selects from validated query tools rather than inventing statistics or executing arbitrary SQL. The backend pins a match sequence, calculates answers and attaches supporting evidence.</p></div></article>
+<article class="decision"><span class="decision-num">05</span><div><h3>Cost-aware AI generation</h3><p>Commentary generation runs asynchronously. Viewer-aware generation and a shared spending limit reduce unnecessary requests, with clearly labelled score-based fallbacks.</p></div></article>
+</div></section>
+<section class="case-section" aria-labelledby="reliability"><h2 id="reliability">Reliability experiments</h2>
+<table class="case-table"><caption>Recorded results from the project’s test documentation.</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Documented result</th></tr></thead><tbody>
+<tr><td>50 concurrent connections</td><td>All 1,500 event deliveries received</td></tr>
+<tr><td>Duplicate or missed events</td><td>Zero observed in the local load run</td></tr>
+<tr><td>Event delivery latency</td><td>28 ms p95, 47 ms maximum (one local replica)</td></tr>
+<tr><td>API replica failure</td><td>All 25 affected clients recovered through the other replica in a separate local rehearsal</td></tr>
+<tr><td>Redis interruption</td><td>Recovery through PostgreSQL in integration tests</td></tr>
+<tr><td>Browser restart</td><td>Persisted cursor recovery verified in Chromium, including a deployed smoke check</td></tr>
+</tbody></table>
+<p class="fine-print">Controlled tests, not production-scale traffic. The load test used a shared clock and includes pre-commit time. The failover and browser checks are separate experiments.</p>
+<div class="test-links"><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Load test results ↗</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/TEST_REPORT.md">Full test report ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="replay-heading"><h2 id="replay-heading">Explore event recovery</h2>
+<div class="replay-lab">
+<div class="lab-header"><h3>Reconnect recovery</h3><span class="lab-state" id="lab-state">Connected</span></div>
+<p class="lab-instruction">Disconnect the client, generate new deliveries, then reconnect to replay the missing events.</p>
+<dl class="metrics"><div><dt>Server seq</dt><dd id="lab-server">10</dd></div><div><dt>Client cursor</dt><dd id="lab-client">10</dd></div><div><dt>Missing</dt><dd id="lab-missed">0</dd></div></dl>
+<div class="history-title">Delivery history <span id="lab-window" class="fine-print"></span></div><div class="delivery-history" id="lab-history"><span>10</span></div>
+<div class="history-legend"><span>Received</span><span>Pending replay</span></div>
+<div class="actions"><button type="button" class="button" id="lab-disconnect">Disconnect</button><button type="button" class="button solid" id="lab-ball">Generate ball</button><button type="button" class="button" id="lab-reconnect" disabled>Reconnect &amp; replay</button><button type="button" class="button" id="lab-reset">Reset</button></div>
+<p id="lab-log" class="event-log" role="status">Client synchronized with the server.</p>
+</div><p class="fine-print">Interactive architecture demonstration — illustrative simulation, no live backend requests.</p>
+</section>
+<section class="case-section" aria-labelledby="features"><h2 id="features">Beyond live scoring</h2><ul class="feature-list"><li>Interactive scorecards and ball-by-ball commentary</li><li>Over predictions and real-time leaderboards</li><li>AI-moderated chat with Redis rate limiting</li><li>Evidence-backed match questions</li><li>Innings highlights</li><li>Offline scorecards, wicket notifications and voice queries</li></ul><p class="fine-print">Push and voice flows were verified with controlled fixtures; physical-device push and live microphone checks were not documented as passed.</p></section>
+<section class="case-section" aria-labelledby="stack"><h2 id="stack">Technology stack</h2><dl class="stack-list"><div><dt>Frontend</dt><dd>React, Vite, PWA</dd></div><div><dt>Backend</dt><dd>Node.js, Express, WebSockets</dd></div><div><dt>Data and messaging</dt><dd>PostgreSQL, Redis, BullMQ</dd></div><div><dt>AI</dt><dd>Sarvam AI</dd></div><div><dt>Infrastructure</dt><dd>Docker, Nginx, AWS EC2, GitHub Actions</dd></div></dl></section>
+<section class="case-section" aria-labelledby="learned"><h2 id="learned">What I learned</h2><p class="reflection">Building a reliable real-time application is less about sending messages quickly and more about maintaining correctness when individual components fail. Krikbuzz Live helped me explore database concurrency, distributed event delivery, asynchronous processing, AI grounding and infrastructure trade-offs within one complete system.</p></section>
+<div class="case-end"><a class="button" href="./#projects">← All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé ↗</a></div>
+</main>
+<script>
+(() => {
+const get=id=>document.getElementById(id);
+let server=10,client=10,connected=true;
+function render(message){
+get("lab-server").textContent=server;get("lab-client").textContent=client;get("lab-missed").textContent=server-client;
+get("lab-state").textContent=connected?"Connected":"Disconnected";get("lab-state").classList.toggle("offline",!connected);
+get("lab-disconnect").disabled=!connected;get("lab-reconnect").disabled=connected;
+const history=get("lab-history");history.replaceChildren();
+const first=Math.max(10,server-11);
+for(let seq=first;seq<=server;seq++){const tile=document.createElement("span");tile.textContent=seq;tile.classList.toggle("pending",seq>client);tile.setAttribute("aria-label","Delivery "+seq+(seq>client?", pending replay":", received"));history.append(tile);}
+get("lab-window").textContent=first>10?"· latest 12 deliveries":"";
+get("lab-log").textContent=message;
+}
+get("lab-disconnect").addEventListener("click",()=>{connected=false;render("Client disconnected at "+client+". The server keeps committing deliveries.");});
+get("lab-ball").addEventListener("click",()=>{server++;if(connected)client=server;render("Committed delivery "+server+(connected?"; delivered live.":"; saved for replay."));});
+get("lab-reconnect").addEventListener("click",()=>{const first=client+1,missed=server-client;client=server;connected=true;render(missed?"Replayed "+missed+" committed events in order ("+first+"–"+server+"). Client synchronized.":"No missing events. Live stream resumed.");});
+get("lab-reset").addEventListener("click",()=>{server=client=10;connected=true;render("Client synchronized with the server.");});
+render("Client synchronized with the server.");
+})();
+</script>
+</body></html>
