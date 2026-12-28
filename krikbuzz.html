@@ -35,7 +35,7 @@
 .krik-case .arch-board{background:#dfe9df;background-image:linear-gradient(#293e3510 1px,transparent 1px),linear-gradient(90deg,#293e3510 1px,transparent 1px);background-size:18px 18px;border:1px solid #aebdac;padding:clamp(.95rem,3vw,1.65rem);display:grid;gap:1.3rem}
 .krik-case .arch-lane{display:grid;gap:.6rem;min-width:0}
 .krik-case .lane-label{font:750 .72rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.045em;color:#405c4d}
-.krik-case .arch-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr) auto) minmax(0,1fr);gap:.4rem;align-items:stretch}
+.krik-case .arch-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr) auto) minmax(0,1fr);gap:.4rem;align-items:stretch}
 .krik-case .arch-flow.ai-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
 .krik-case .arch-node{display:grid;align-content:center;min-width:0;gap:.35rem;text-align:center;background:var(--white);border:1px solid #a2b0a2;padding:.72rem .4rem}
 .krik-case .arch-node b{font:750 .79rem/1.35 var(--display);overflow-wrap:anywhere}
@@ -125,7 +125,7 @@
 <h2 id="architecture">System architecture</h2>
 <div class="arch-board" aria-label="Scoring and AI architecture">
   <div class="arch-lane"><div class="lane-label">Real-time scoring path</div>
-  <div class="arch-flow"><div class="arch-node"><b>Match simulator</b><small>Node.js</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node durable"><b>PostgreSQL</b><small>Score + transactional outbox</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Outbox dispatcher</b><small>Retry publication</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Redis Pub/Sub</b><small>Notify WebSocket hubs</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>React client</b><small>Store last sequence</small></div></div>
+  <div class="arch-flow"><div class="arch-node"><b>Match simulator</b><small>Node.js</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node durable"><b>PostgreSQL</b><small>Score + transactional outbox</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Outbox dispatcher</b><small>Retry publication</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Redis Pub/Sub</b><small>Event notification</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>WebSocket servers</b><small>Live fan-out + replay</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>React client</b><small>Store last sequence</small></div></div>
   <p class="arch-note">Reconnect → read missed committed deliveries from PostgreSQL, then resume live.</p></div>
   <div class="arch-lane"><div class="lane-label">Separate AI path · independent of score commits</div><div class="arch-flow ai-flow"><div class="arch-node durable"><b>Committed match data</b><small>Pinned cycle + sequence</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>AI planning + workers</b><small>Validated tools · budget guard</small></div><span class="arch-arrow" aria-hidden="true">→</span><div class="arch-node"><b>Evidence / commentary</b><small>Computed answers · labelled fallback</small></div></div></div>
 </div>
