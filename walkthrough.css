@@ -1,0 +1,61 @@
+
+/* Compact engineering walkthroughs; matches the main paper-and-ink case studies. */
+.walk-case .walk-main{padding-block:clamp(2rem,5vw,3.8rem)}
+.walk-case .walk-hero{padding-bottom:clamp(1.7rem,4vw,2.5rem)}
+.walk-case .walk-hero h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.04;overflow-wrap:anywhere}
+.walk-case .walk-hero h1 span{color:var(--copper)}
+.walk-case .walk-tagline{font:750 clamp(1.1rem,2.4vw,1.65rem)/1.4 var(--display);letter-spacing:-.035em;margin:.85rem 0}
+.walk-case .walk-lede{max-width:76ch;margin:.6rem 0 1.2rem;color:var(--muted);font-size:1.02rem;line-height:1.65}
+.walk-case .walk-links{display:flex;flex-wrap:wrap;gap:.75rem 1.15rem;align-items:center}
+.walk-case .walk-links>a:not(.button){font-size:.85rem;font-weight:700}
+.walk-case .walk-proof{padding:1.35rem 0;border-block:var(--quiet-line)}
+.walk-case .walk-proof h2{font-size:1.12rem;margin-bottom:.9rem;letter-spacing:-.035em}
+.walk-case .walk-proof dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin:0}
+.walk-case .walk-proof dl>div{display:flex;flex-direction:column-reverse;gap:.35rem;padding-left:1rem;border-left:var(--quiet-line);min-width:0}
+.walk-case .walk-proof dl>div:first-child{padding-left:0;border:0}
+.walk-case .walk-proof dd{margin:0;font:800 clamp(1.55rem,3.6vw,2.6rem)/1.15 var(--display);letter-spacing:-.055em;overflow-wrap:anywhere}
+.walk-case .walk-proof dt,.walk-case .walk-caption{color:var(--muted);font-size:.78rem;line-height:1.5}
+.walk-case .walk-caption{margin:.75rem 0 0}
+.walk-case .walk-section{padding-block:clamp(1.65rem,3.5vw,2.8rem);border-bottom:var(--quiet-line)}
+.walk-case .walk-section h2{font-size:clamp(1.55rem,3vw,2.25rem);letter-spacing:-.05em;margin-bottom:.95rem}
+.walk-case .walk-section p{line-height:1.65}
+.walk-case .walk-copy{max-width:78ch;color:var(--muted);margin:0}
+.walk-case .walk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.walk-case .walk-decision{padding:1rem 0;border-top:var(--quiet-line)}
+.walk-case .walk-decision h3{font-size:1.08rem;letter-spacing:-.03em}
+.walk-case .walk-decision p{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+.walk-case .walk-board{background:#dfe9df;background-image:linear-gradient(#293e3510 1px,transparent 1px),linear-gradient(90deg,#293e3510 1px,transparent 1px);background-size:18px 18px;border:1px solid #aebdac;padding:clamp(.85rem,2.5vw,1.4rem);display:grid;gap:1rem}
+.walk-case .walk-board[data-tone="sand"]{background:#ebdfc9;background-image:radial-gradient(#8d42281d .75px,transparent .75px);background-size:12px 12px;border-color:#c7b69a}
+.walk-case .walk-lane{display:grid;gap:.65rem}
+.walk-case .walk-lane-label{font:750 .72rem/1.35 var(--display);letter-spacing:.05em;text-transform:uppercase;color:#405c4d}
+.walk-case .walk-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.45rem;align-items:stretch}
+.walk-case .walk-flow.cols4{grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1fr)}
+.walk-case .walk-node{min-width:0;display:grid;align-content:center;gap:.35rem;background:var(--white);border:1px solid #a8b5a8;padding:.75rem .45rem;text-align:center}
+.walk-case .walk-node strong{font:750 .81rem/1.35 var(--display);overflow-wrap:anywhere}
+.walk-case .walk-node small{font-size:.72rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.walk-case .walk-node.core{background:#eff3e9;border-color:#6e9277}
+.walk-case .walk-arrow{align-self:center;color:#536b5c;font-weight:750}
+.walk-case .walk-note{margin:0;font:700 .73rem/1.5 var(--display);color:#365b47}
+.walk-case .walk-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0}
+.walk-case .walk-table th,.walk-case .walk-table td{padding:.75rem .65rem;text-align:left;vertical-align:top;border-bottom:var(--quiet-line);font-size:.86rem;line-height:1.5;overflow-wrap:anywhere}
+.walk-case .walk-table th{background:#e7e4d9;font:750 .77rem/1.4 var(--display)}
+.walk-case .walk-table th:first-child{width:40%}
+.walk-case .walk-table td:first-child{font-weight:650}
+.walk-case .walk-lab{border:1px solid #aebdac;padding:clamp(.85rem,2.2vw,1.35rem);background:#e1e9de}
+.walk-case .walk-lab[data-tone="sand"]{background:#eadfc9;border-color:#c7b69a}
+.walk-case .walk-lab h3{font-size:1.15rem}
+.walk-case .walk-lab p{font-size:.88rem;margin:.6rem 0;color:var(--muted)}
+.walk-case .walk-lab .actions{gap:.55rem;margin-top:.9rem}
+.walk-case .walk-lab button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.walk-case .walk-state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.9rem 0}
+.walk-case .walk-state-grid>div{display:grid;gap:.3rem;background:var(--white);border:1px solid #a8b6a4;padding:.8rem;min-width:0}
+.walk-case .walk-state-grid label{font:750 .7rem/1.4 var(--display);color:var(--muted)}
+.walk-case .walk-state-grid output{font:800 clamp(.95rem,2.6vw,1.65rem)/1.35 var(--display);letter-spacing:-.045em;overflow-wrap:anywhere}
+.walk-case .walk-state-grid .done{background:#f0f7ed;border-color:#8eac92}
+.walk-case .walk-state-grid .fail{background:#f9e7da;border-color:#c3977b}
+.walk-case .walk-log{margin:.9rem 0 0!important;background:var(--white);color:var(--ink)!important;border:1px solid #a8b6a4;padding:.75rem;min-height:3rem;font: .8rem/1.5 var(--display);overflow-wrap:anywhere}
+.walk-case .walk-terminal{margin:.65rem 0;padding:.85rem 1rem;background:var(--ink);color:#fffaf2;font: .83rem/1.5 var(--display);white-space:pre-wrap;overflow-wrap:anywhere;min-height:4.5rem}
+.walk-case .walk-end{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.walk-case code{overflow-wrap:anywhere}
+@media(max-width:720px){.walk-case .walk-grid{grid-template-columns:1fr}.walk-case .walk-flow,.walk-case .walk-flow.cols4{grid-template-columns:minmax(0,1fr)}.walk-case .walk-arrow{justify-self:center;transform:rotate(90deg)}.walk-case .walk-node{text-align:left;padding:.6rem .75rem}}
+@media(max-width:440px){.walk-case .walk-proof dl{gap:.5rem}.walk-case .walk-proof dl>div{padding-left:.55rem}.walk-case .walk-proof dd{font-size:1.55rem}.walk-case .walk-proof dt{font-size:.69rem}.walk-case .walk-state-grid{grid-template-columns:1fr;gap:.4rem}.walk-case .walk-state-grid>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.walk-case .walk-table th,.walk-case .walk-table td{padding:.55rem .35rem;font-size:.76rem}}
