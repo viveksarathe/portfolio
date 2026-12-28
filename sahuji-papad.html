@@ -1,38 +1,240 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sahuji Papad · Vivek Sarathe</title><meta name="description" content="Reliable payments for a real business."><link rel="canonical" href="https://viveksarathe.tech/sahuji-papad.html"><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="portfolio.css"><script type="module" src="case.js"></script></head><body><header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header><main class="wrap case-study"><div class="case-intro"><p class="eyebrow">Live client project · Sole developer</p><h1>Sahuji Papad</h1><p><strong>Reliable payments for a real business.</strong> The challenge: a payment may be captured even if the customer's browser closes. A repeated notification must not deduct stock again.</p></div><article class="project commerce" id="showcase-store">
-          <div class="project-copy">
-            <p class="eyebrow">Live client project · Sole developer</p>
-            <h3>Overview</h3>
-            <p>I built and deployed a commerce platform for a real business: catalog, cart, checkout, order tracking and a role-protected admin dashboard. Signed Razorpay webhooks confirm payments even after checkout closes. A MongoDB transaction updates the order, stock and purchased cart lines together; a replay leaves stock unchanged.</p>
-            <p class="stack">React · Express · MongoDB · Razorpay</p>
-            <div class="project-links"><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a><a href="https://github.com/viveksarathe/sahujipapad">Source</a></div>
-          </div>
-          <div class="project-case">
-            <figure class="case-cover">
-              <figcaption class="case-cover-heading"><strong>Payment integrity</strong><span>Real commerce workflow</span></figcaption>
-              <div class="case-cover-body">
-                <div class="case-flow" aria-label="Payment integrity flow">
-                  <div class="case-node"><strong>Razorpay</strong><small>Signed capture</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>Express</strong><small>Verify stored order</small></div>
-                  <span class="case-arrow" aria-hidden="true">→</span>
-                  <div class="case-node"><strong>MongoDB</strong><small>Atomic finalization</small></div>
-                </div>
-                <dl class="case-evidence">
-                  <div><dt>order confirmed</dt><dd>Paid</dd></div>
-                  <div><dt>stock in example</dt><dd>−1</dd></div>
-                  <div><dt>extra on retry</dt><dd>0</dd></div>
-                </dl>
-              </div>
-              <p class="case-cover-note">Illustrated single-item checkout · payment regression tests</p>
-            </figure>
-            <details class="journal-demo case-demo" data-replay>
-              <summary>Replay a duplicate payment webhook</summary>
-              <p class="case-demo-label">Illustrative walkthrough · no live backend call</p>
-              <ol class="journal-steps">
-                <li><strong>Capture payment.</strong> Example: one item is purchased with eight units in stock. The buyer closes checkout before the callback.</li>
-                <li><strong>Finalize via webhook.</strong> The server verifies the signed event and matches stored order, amount and currency. A MongoDB transaction marks the order paid and reduces stock to seven.</li>
-                <li><strong>Replay the webhook.</strong> The order is already finalized. The duplicate event does not decrement stock again; seven remain.</li>
-              </ol>
-            </details>
-          </div>
-        </article><div class="technical-notes"><article><h2>Architecture decisions</h2><p>Verify amount, currency and stored Razorpay order; both callback and signed webhook use the same finalization path. The database transaction updates order, stock and cart together.</p></article><article><h2>Evidence and limits</h2><p>Regression tests use a temporary local MongoDB replica set and mocked payment responses. They cover missing callback, duplicate capture and incorrect amount/currency. The portfolio never exposes live customer information.</p><p><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment verification PR</a> · <a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression tests</a></p></article></div><div class="actions"><a class="button" href="./#projects">All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé</a></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahuji Papad · Vivek Sarathe</title>
+<meta name="description" content="Engineering case study: secure payment verification, idempotent order finalization and inventory consistency for a real client.">
+<link rel="canonical" href="https://viveksarathe.tech/sahuji-papad.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="studio.css">
+<style>
+.sahu-case .case-page{padding-block:clamp(2rem,5vw,4rem)}
+.sahu-case .case-masthead{padding-bottom:2.25rem}
+.sahu-case .case-masthead h1{font-size:clamp(2.8rem,7vw,5.3rem);line-height:1.02}
+.sahu-case .case-tagline{font:750 clamp(1.23rem,2.7vw,1.85rem)/1.35 var(--display);margin:.85rem 0;color:var(--ink);letter-spacing:-.035em}
+.sahu-case .case-lede{font-size:1.06rem;max-width:70ch;line-height:1.65;color:var(--muted);margin:.65rem 0 1.35rem}
+.sahu-case .case-links{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;align-items:center}
+.sahu-case .case-links>a:not(.button){font-weight:700;font-size:.88rem}
+.sahu-case .quick-metrics{border-block:var(--quiet-line);padding:1.55rem 0 1.35rem}
+.sahu-case .quick-metrics h2{font-size:1.12rem;letter-spacing:-.035em;margin-bottom:1rem}
+.sahu-case .quick-metrics dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0 0 .75rem}
+.sahu-case .quick-metrics dl>div{display:flex;flex-direction:column-reverse;gap:.35rem;border-left:var(--quiet-line);padding-left:1.1rem}
+.sahu-case .quick-metrics dl>div:first-child{border:0;padding-left:0}
+.sahu-case .quick-metrics dd{margin:0;font:800 clamp(1.8rem,4.6vw,3.2rem)/1 var(--display);letter-spacing:-.07em}
+.sahu-case .quick-metrics dt,.sahu-case .fine-print{font-size:.8rem;color:var(--muted);line-height:1.5}
+.sahu-case .fine-print{margin:.5rem 0 0}
+.sahu-case .case-section{padding-block:clamp(1.9rem,4vw,3.25rem);border-bottom:var(--quiet-line)}
+.sahu-case .case-section h2{font-size:clamp(1.65rem,3.4vw,2.4rem);letter-spacing:-.055em;margin-bottom:1.1rem}
+.sahu-case .case-section p,.sahu-case .case-section li{line-height:1.65}
+.sahu-case .challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,4vw,3.5rem)}
+.sahu-case .challenge-grid p{margin:0;color:var(--muted)}
+.sahu-case .principles{margin:0;padding-left:1.25rem}
+.sahu-case .principles li+li{margin-top:.45rem}
+.sahu-case .arch-board{background:#dfe9df;background-image:linear-gradient(#293e3510 1px,transparent 1px),linear-gradient(90deg,#293e3510 1px,transparent 1px);background-size:18px 18px;border:1px solid #aebdac;padding:clamp(.95rem,3vw,1.65rem);display:grid;gap:1.3rem}
+.sahu-case .arch-lane{display:grid;gap:.6rem;min-width:0}
+.sahu-case .lane-label{font:750 .72rem/1.4 var(--display);text-transform:uppercase;letter-spacing:.045em;color:#405c4d}
+.sahu-case .arch-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr) auto) minmax(0,1fr);gap:.4rem;align-items:stretch}
+.sahu-case .arch-flow.ai-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+.sahu-case .arch-node{display:grid;align-content:center;min-width:0;gap:.35rem;text-align:center;background:var(--white);border:1px solid #a2b0a2;padding:.72rem .4rem}
+.sahu-case .arch-node b{font:750 .79rem/1.35 var(--display);overflow-wrap:anywhere}
+.sahu-case .arch-node small{font-size:.71rem;line-height:1.35;color:var(--muted)}
+.sahu-case .arch-node.durable{border:1.5px solid #496b56;background:#f9f9ef}
+.sahu-case .arch-node.durable b{color:#294c3e}
+.sahu-case .arch-arrow{align-self:center;color:#536b5c;font-weight:750}
+.sahu-case .arch-note{margin:0;font:650 .75rem/1.5 var(--display);color:#365b47}
+.sahu-case .architecture-copy{max-width:78ch;color:var(--muted);margin:1rem 0 0}
+.sahu-case .decisions{display:grid;grid-template-columns:1fr 1fr;gap:0 2.3rem}
+.sahu-case .decision{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.65rem;padding:1rem 0;border-top:var(--quiet-line)}
+.sahu-case .decision-num{font:750 .83rem/1.5 var(--display);color:var(--copper)}
+.sahu-case .decision h3{font-size:1.12rem;letter-spacing:-.035em}
+.sahu-case .decision p{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+.sahu-case .case-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+.sahu-case .case-table caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:.65rem}
+.sahu-case .case-table th,.sahu-case .case-table td{text-align:left;vertical-align:top;padding:.75rem .7rem;border-bottom:var(--quiet-line);line-height:1.45;font-size:.87rem;overflow-wrap:anywhere}
+.sahu-case .case-table th{background:#e7e4d9;font:750 .77rem/1.5 var(--display)}
+.sahu-case .case-table th:first-child{width:39%}
+.sahu-case .case-table td:first-child{font-weight:650}
+.sahu-case .test-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin-top:1rem;font-weight:700;font-size:.88rem}
+.sahu-case .replay-lab{border:1px solid #aebdac;background:#e1e9de;margin:0;padding:clamp(.85rem,2.5vw,1.4rem)}
+.sahu-case .lab-header{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.sahu-case .lab-header h3{font-size:1.2rem}
+.sahu-case .lab-state{font:750 .72rem/1.5 var(--display);color:#2c5b3f;border:1px solid #8eac92;padding:.25rem .55rem;background:#f5faf1}
+.sahu-case .lab-state.offline{color:#805127;border-color:#c5a77d;background:#fff3dd}
+.sahu-case .lab-instruction{margin:.7rem 0;font-size:.88rem;color:var(--muted)}
+.sahu-case .replay-lab .metrics{gap:.65rem}
+.sahu-case .replay-lab .metrics div{padding:.75rem;background:var(--white);border-color:#a7b5a2}
+.sahu-case .replay-lab .metrics dd{font-size:clamp(1.5rem,3.5vw,2.3rem)}
+.sahu-case .replay-lab .metrics dt{font-size:.72rem}
+.sahu-case .history-title{font:750 .76rem var(--display);margin:1rem 0 .55rem}
+.sahu-case .delivery-history{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .85rem;min-height:2.2rem}
+.sahu-case .delivery-history span{display:inline-grid;place-items:center;min-width:2.2rem;padding:.5rem .55rem;border:1px solid #98b299;font:750 .82rem var(--display);background:#f5faf1;color:#2c5b3f}
+.sahu-case .delivery-history span.pending{border-style:dashed;border-color:#b59a73;background:#fff3dd;color:#805127}
+.sahu-case .history-legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.sahu-case .history-legend span:before{content:'';display:inline-block;width:.75rem;height:.75rem;border:1px solid #98b299;background:#f5faf1;margin-right:.35rem;vertical-align:-.06rem}
+.sahu-case .history-legend span+span:before{border:1px dashed #b59a73;background:#fff3dd}
+.sahu-case .replay-lab .event-log{background:var(--white);color:var(--ink);border:1px solid #a7b5a2;margin-bottom:0;min-height:3rem}
+.sahu-case .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem;margin:0;padding-left:1.25rem;color:var(--muted)}
+.sahu-case .stack-list{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 2rem;margin:0}
+.sahu-case .stack-list div{border-top:var(--quiet-line);padding-top:.7rem}
+.sahu-case .stack-list dt{font:750 .8rem var(--display);color:var(--copper)}
+.sahu-case .stack-list dd{margin:.3rem 0 0;font-size:.93rem;line-height:1.5}
+.sahu-case .reflection{max-width:77ch;margin:0;color:var(--muted)}
+.sahu-case .case-end{display:flex;flex-wrap:wrap;gap:1rem;margin:1.7rem 0 0}
+@media(max-width:760px){
+.sahu-case .challenge-grid,.sahu-case .decisions{grid-template-columns:1fr;gap:0}
+.sahu-case .principles{margin-top:1rem}
+.sahu-case .arch-flow{grid-template-columns:minmax(0,1fr)}
+.sahu-case .arch-flow.ai-flow{grid-template-columns:minmax(0,1fr)}
+.sahu-case .arch-arrow{justify-self:center;transform:rotate(90deg)}
+.sahu-case .arch-node{text-align:left;padding:.65rem .8rem}
+.sahu-case .arch-board{gap:1rem}
+.sahu-case .arch-flow{gap:.25rem}
+}
+@media(max-width:480px){
+.sahu-case .quick-metrics dl{grid-template-columns:1fr 1fr;gap:1.05rem .7rem}
+.sahu-case .quick-metrics dl>div:nth-child(3){border:0;padding-left:0}
+.sahu-case .feature-list,.sahu-case .stack-list{grid-template-columns:1fr}
+.sahu-case .case-table th,.sahu-case .case-table td{padding:.65rem .35rem;font-size:.79rem}
+.sahu-case .case-table th:first-child{width:38%}
+.sahu-case .replay-lab .metrics div{padding:.6rem .45rem}
+.sahu-case .replay-lab .metrics dt{font-size:.65rem}
+}
+
+.sahu-case .arch-board{background:#ebdfc9;background-image:radial-gradient(#8d42281e .7px,transparent .7px);background-size:12px 12px;border-color:#c7b69a}
+.sahu-case .arch-flow{grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1fr)}
+.sahu-case .arch-flow.short-flow{grid-template-columns:repeat(2,minmax(0,1fr) auto) minmax(0,1fr)}
+.sahu-case .quick-metrics dd{font-size:clamp(1.65rem,3.7vw,2.7rem)}
+.sahu-case .replay-lab{background:#eadfc9;border-color:#c7b69a}
+.sahu-case .replay-lab .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sahu-case #payment-status{font-size:clamp(1.12rem,2.7vw,1.7rem);overflow-wrap:anywhere;letter-spacing:-.045em}
+.sahu-case .pay-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.sahu-case .pay-step{border:1px dashed #ad9c7d;background:#fffaf2;padding:.7rem .65rem;display:grid;gap:.35rem;min-width:0}
+.sahu-case .pay-step strong{font:750 .78rem/1.4 var(--display)}
+.sahu-case .pay-step span{font-size:.73rem;color:var(--muted);line-height:1.4}
+.sahu-case .pay-step.done{background:#e5eee1;border:1px solid #8eac92}
+.sahu-case .pay-step.done span{color:#2c5b3f}
+.sahu-case .lab-state.pending{background:#fff3dd;border-color:#c5a77d;color:#805127}
+.sahu-case .lab-state.paid{background:#f5faf1;border-color:#8eac92;color:#2c5b3f}
+.sahu-case .lab-state{white-space:nowrap}
+.sahu-case .case-table th:first-child{width:40%}
+.sahu-case .source-links{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;font-size:.85rem;font-weight:700;margin-top:1.15rem}
+@media(max-width:760px){.sahu-case .arch-flow,.sahu-case .arch-flow.short-flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sahu-case .pay-timeline{grid-template-columns:1fr;gap:.4rem}.sahu-case .pay-step{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.sahu-case .replay-lab .metrics dt{font-size:.66rem}.sahu-case .replay-lab .metrics dd{font-size:1.5rem}.sahu-case #payment-status{font-size:1.05rem}}
+</style>
+</head>
+<body class="studio-home sahu-case">
+<header class="top"><div class="wrap top-inner"><a class="wordmark" href="./">VIVEK SARATHE</a><nav aria-label="Navigation"><a href="./#projects">All work</a><a href="https://viveksarathe.cv/">Résumé</a><a href="mailto:senv9098@gmail.com">Contact</a></nav></div></header>
+<main class="wrap case-page">
+<section class="case-masthead" aria-labelledby="case-title">
+<p class="eyebrow">Live client project · Sole developer</p>
+<h1 id="case-title">Sahuji Papad<span style="color:var(--copper)">.</span></h1>
+<p class="case-tagline">Payments can fail. Order integrity must not.</p>
+<p class="case-lede">I built and deployed a full-stack commerce platform for a real business, with verifiable payments, inventory-safe order finalization, customer order tracking and a role-protected operations dashboard. The system recovers a captured payment even when the buyer closes checkout.</p>
+<div class="case-links"><a class="button solid" href="https://sahujipapad.com/">Live store ↗</a><a class="button" href="https://github.com/viveksarathe/sahujipapad">Source code ↗</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design ↗</a></div>
+</section>
+<section class="quick-metrics" aria-labelledby="evidence"><h2 id="evidence">Payment integrity at a glance</h2>
+<dl><div><dt>Regression tests passed</dt><dd>3/3</dd></div><div><dt>Stock after checkout</dt><dd>8 → 6</dd></div><div><dt>Cart quantity preserved</dt><dd>3 → 1</dd></div><div><dt>Extra deduction on replay</dt><dd>0</dd></div></dl>
+<p class="fine-print">Documented two-item checkout fixture · real Express route, MongoDB replica set and mocked Razorpay responses. PR #7's payment-test CI passed. <a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression evidence ↗</a></p>
+</section>
+<section class="case-section" aria-labelledby="challenge">
+<h2 id="challenge">The challenge</h2>
+<div class="challenge-grid"><p>A customer can pay successfully but lose their connection before checkout confirms it. A payment provider may deliver the same notification more than once. The business needs to recover the paid order without double-deducting stock, losing cart changes or shipping an unverified payment.</p><ul class="principles"><li>The backend, not the browser, determines what the customer owes.</li><li>Payment capture and fulfillment are separate states.</li><li>Order, inventory and cart updates must remain consistent across retries.</li></ul></div>
+</section>
+<section class="case-section" aria-labelledby="architecture"><h2 id="architecture">System architecture</h2>
+<div class="arch-board" aria-label="Commerce checkout and payment recovery architecture">
+<div class="arch-lane"><span class="lane-label">Checkout · authoritative pricing</span><div class="arch-flow">
+<div class="arch-node"><b>React checkout</b><small>Cart + expected total</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Express API</b><small>Recalculate prices and delivery</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Razorpay order</b><small>Amount in paise</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>MongoDB</b><small>Pending order snapshot</small></div>
+</div></div>
+<div class="arch-lane"><span class="lane-label">Confirmation · either path works</span><div class="arch-flow">
+<div class="arch-node"><b>Callback or webhook</b><small>Signed notification</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Payment verifier</b><small>Check gateway capture, order, amount, currency</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Shared finalizer</b><small>Idempotency + stock checks</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>MongoDB transaction</b><small>Order + inventory + cart</small></div>
+</div><p class="arch-note">Already verified payment → acknowledge duplicate without applying stock changes again.</p></div>
+<div class="arch-lane"><span class="lane-label">Fulfillment · separate from payment</span><div class="arch-flow short-flow">
+<div class="arch-node"><b>Verified live payment</b><small>Eligible status, no stock hold</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node durable"><b>Admin dispatch</b><small>Guard against overlapping requests</small></div><span class="arch-arrow" aria-hidden="true">→</span>
+<div class="arch-node"><b>Shiprocket</b><small>Create shipment + tracking</small></div>
+</div></div>
+</div>
+<p class="architecture-copy">The checkout callback is an optional recovery path, not the only way to confirm a purchase. Both confirmation routes use the same transaction service. Shipment creation is deliberately kept outside the payment transaction and requires an eligible, verified live order.</p>
+</section>
+<section class="case-section" aria-labelledby="decisions"><h2 id="decisions">Engineering decisions</h2>
+<div class="decisions">
+<article class="decision"><span class="decision-num">01</span><div><h3>Server-authoritative pricing</h3><p>Product prices and stock are read from the database. The backend calculates the subtotal, delivery fee and total in paise, rejects a stale displayed total before contacting Razorpay, and stores an order snapshot.</p></div></article>
+<article class="decision"><span class="decision-num">02</span><div><h3>Trust the gateway, not the browser</h3><p>The checkout signature is checked against the stored Razorpay order. The server fetches the payment and verifies capture status, amount, currency, order ID and payment mode. An unconfirmed payment stays pending.</p></div></article>
+<article class="decision"><span class="decision-num">03</span><div><h3>Recover checkout without the tab</h3><p>A separately signed <code>payment.captured</code> webhook verifies the original raw request body with HMAC and can finalize the order even if the customer never returns to the website.</p></div></article>
+<article class="decision"><span class="decision-num">04</span><div><h3>Idempotent, atomic finalization</h3><p>Both routes call one MongoDB transaction. The order's recorded payment ID prevents duplicate writes, while conditional inventory updates prevent decrementing unavailable stock. If a transactional write fails, the order, inventory and cart changes roll back together.</p></div></article>
+<article class="decision"><span class="decision-num">05</span><div><h3>Preserve legitimate cart changes</h3><p>Purchased cart-line IDs and quantities are saved with the order. Finalization subtracts only those purchased quantities instead of clearing the whole cart, so remaining items survive payment confirmation and retries.</p></div></article>
+<article class="decision"><span class="decision-num">06</span><div><h3>Separate payment from fulfillment</h3><p>A captured payment with unavailable stock is recorded as paid but placed on fulfillment hold for admin review. Dispatch requires a verified live payment and no hold; test payments cannot ship. A conditional dispatch claim blocks overlapping requests.</p></div></article>
+</div>
+<div class="source-links"><a href="https://github.com/viveksarathe/sahujipapad/blob/main/server/services/payment-finalization.service.js">Transaction service ↗</a><a href="https://github.com/viveksarathe/sahujipapad/blob/main/server/controllers/payment.controllers.js">Payment verification ↗</a><a href="https://github.com/viveksarathe/sahujipapad/pull/3">Pricing and delivery PR ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="reliability"><h2 id="reliability">Reliability experiments</h2>
+<table class="case-table"><caption>Results from the project's documented payment regressions and implementation checks.</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Documented result</th></tr></thead><tbody>
+<tr><td>Customer closes checkout</td><td>Signed capture webhook returns 204; order becomes PAID / PLACED without a browser callback.</td></tr>
+<tr><td>Duplicate capture</td><td>Replay returns 204 without a second gateway fetch. Stock stays at 6 and cart quantity stays at 1.</td></tr>
+<tr><td>Wrong captured amount</td><td>422; payment stays pending, stock remains 8 and cart quantity remains 3.</td></tr>
+<tr><td>Wrong currency</td><td>422; order and inventory remain unchanged.</td></tr>
+<tr><td>Stale checkout total</td><td>Rejected before Razorpay order creation in the delivery-pricing PR's local checks.</td></tr>
+<tr><td>Invalid signature or unavailable stock</td><td>Rejection and fulfillment-hold behavior covered by PR #2's mocked local HTTP checks.</td></tr>
+</tbody></table>
+<p class="fine-print">The three regression tests ran against a real temporary MongoDB replica set with mocked gateway responses; CI passed. Pricing and stock-hold checks were separate local checks. These are not live transaction volume, payment success rates or production reliability measurements.</p>
+<div class="test-links"><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Regression test PR ↗</a><a href="https://github.com/viveksarathe/sahujipapad/blob/main/server/test/payment.test.js">Test implementation ↗</a><a href="https://github.com/viveksarathe/sahujipapad/pull/2">Payment design and checks ↗</a></div>
+</section>
+<section class="case-section" aria-labelledby="replay-heading"><h2 id="replay-heading">Explore payment recovery</h2>
+<div class="replay-lab">
+<div class="lab-header"><h3>Recover and replay a capture</h3><span class="lab-state pending" id="pay-state">Checkout open</span></div>
+<p class="lab-instruction">Start with eight items in inventory and three in the cart. A two-item order is captured, but checkout closes before its callback. Try the signed webhook, then send it again.</p>
+<dl class="metrics"><div><dt>Order payment</dt><dd id="payment-status">Pending</dd></div><div><dt>Stock remaining</dt><dd id="pay-stock">8</dd></div><div><dt>Cart quantity</dt><dd id="pay-cart">3</dd></div></dl>
+<div class="pay-timeline" aria-label="Payment state">
+<div class="pay-step" id="pay-capture-step"><strong>Gateway capture</strong><span id="pay-capture-text">Not captured</span></div>
+<div class="pay-step" id="pay-final-step"><strong>Database finalization</strong><span id="pay-final-text">Pending</span></div>
+<div class="pay-step" id="pay-retry-step"><strong>Duplicate notification</strong><span id="pay-retry-text">Not sent</span></div>
+</div>
+<div class="actions"><button type="button" class="button solid" id="pay-capture">Capture &amp; close checkout</button><button type="button" class="button" id="pay-webhook" disabled>Deliver webhook</button><button type="button" class="button" id="pay-mismatch" disabled>Try wrong amount</button><button type="button" class="button" id="pay-reset">Reset</button></div>
+<p id="pay-log" class="event-log" role="status">Order pending. No stock has been deducted.</p>
+</div><p class="fine-print">Illustrative simulation based on the documented regression fixture — no live payments, network requests or customer records.</p>
+</section>
+<section class="case-section" aria-labelledby="features"><h2 id="features">Beyond payment processing</h2>
+<ul class="feature-list"><li>Product catalogue, cart and checkout</li><li>Customer-owned order history and tracking</li><li>Role-protected product and order administration</li><li>Product image uploads via Cloudinary</li><li>Delivery serviceability and pricing</li><li>Manual fulfillment and Shiprocket shipment tracking</li></ul>
+</section>
+<section class="case-section" aria-labelledby="stack"><h2 id="stack">Technology stack</h2><dl class="stack-list"><div><dt>Frontend</dt><dd>React, Vite, Redux</dd></div><div><dt>Backend</dt><dd>Node.js, Express</dd></div><div><dt>Database</dt><dd>MongoDB, Mongoose, replica-set transactions</dd></div><div><dt>Integrations</dt><dd>Razorpay, Shiprocket, Cloudinary</dd></div><div><dt>Testing and CI</dt><dd>Node test runner, temporary MongoDB replica set, Nock, GitHub Actions</dd></div></dl></section>
+<section class="case-section" aria-labelledby="learned"><h2 id="learned">What I learned</h2><p class="reflection">In a real client project, the hardest part of checkout is not accepting a payment — it is deciding what can safely be considered true after a failure. Sahuji Papad taught me to separate payment from fulfillment, use database transactions at consistency boundaries, design for repeat delivery and preserve data the customer did not intend to change.</p></section>
+<div class="case-end"><a class="button" href="./#projects">← All work</a><a class="button solid" href="https://viveksarathe.cv/">View résumé ↗</a></div>
+</main>
+<script>
+(() => {
+const get=id=>document.getElementById(id);
+let captured=false,paid=false,retries=0;
+function render(message){
+get("payment-status").textContent=paid?"Paid":"Pending";
+get("pay-stock").textContent=paid?6:8;
+get("pay-cart").textContent=paid?1:3;
+get("pay-state").textContent=paid?"Payment verified":captured?"Checkout closed":"Checkout open";
+get("pay-state").classList.toggle("paid",paid);get("pay-state").classList.toggle("pending",!paid);
+get("pay-capture-text").textContent=captured?"Captured · tab closed":"Not captured";
+get("pay-final-text").textContent=paid?"Committed atomically":"Pending";
+get("pay-retry-text").textContent=retries?retries+" acknowledged · unchanged":"Not sent";
+get("pay-capture-step").classList.toggle("done",captured);
+get("pay-final-step").classList.toggle("done",paid);
+get("pay-retry-step").classList.toggle("done",retries>0);
+get("pay-capture").disabled=captured;
+get("pay-webhook").disabled=!captured;
+get("pay-webhook").textContent=paid?"Replay webhook":"Deliver webhook";
+get("pay-mismatch").disabled=!captured||paid;
+get("pay-log").textContent=message;
+}
+get("pay-capture").addEventListener("click",()=>{captured=true;render("Razorpay captured the payment. Checkout closed before confirmation; the order remains pending.");});
+get("pay-webhook").addEventListener("click",()=>{if(!captured)return;if(paid){retries++;render("204 acknowledged. Already verified payment: stock stays at 6 and cart stays at 1.");}else{paid=true;render("204 acknowledged. Payment verified and order finalized. Stock 8 → 6; cart 3 → 1.");}});
+get("pay-mismatch").addEventListener("click",()=>{if(!captured||paid)return;render("422 rejected: captured amount does not match the stored order. Pending order, stock 8 and cart 3 remain unchanged.");});
+get("pay-reset").addEventListener("click",()=>{captured=false;paid=false;retries=0;render("Order pending. No stock has been deducted.");});
+render("Order pending. No stock has been deducted.");
+})();
+</script>
+</body></html>

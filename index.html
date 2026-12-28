@@ -13,9 +13,10 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="studio.css">
   <script type="module" src="portfolio.js"></script>
 </head>
-<body>
+<body class="studio-home">
   <header class="top">
     <div class="wrap top-inner">
       <a class="wordmark" href="./">VIVEK SARATHE</a>
@@ -23,83 +24,83 @@
     </div>
   </header>
   <main class="wrap">
-    <section class="intro" aria-labelledby="intro">
-  <div class="intro-copy">
-    <p class="eyebrow">Bengaluru, India</p>
-    <h1 id="intro">Vivek Sarathe<span class="intro-period">.</span></h1>
-    <p class="intro-role">Backend &amp; full-stack developer</p>
-    <p class="intro-description">I build real-time systems, reliable payments and concurrent applications.</p>
-  </div>
-  <div class="intro-actions">
-    <a class="button solid" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-    <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-<section id="projects" class="section selected-work" aria-labelledby="project-title">
-  <div class="section-header"><h2 id="project-title">Selected work</h2><a href="https://github.com/viveksarathe?tab=repositories">All repos</a></div>
-  <article class="flagship-feature" id="showcase-krikbuzz" aria-labelledby="flagship-title">
-  <div class="flagship-copy">
-    <p class="eyebrow">Flagship project · India AI Open · Solo build</p>
-    <h3 id="flagship-title">Krikbuzz Live</h3>
-    <p>Real-time simulated T20 cricket, with event delivery and replay that recover from dropped connections.</p>
-    <div class="flagship-links">
-      <a class="button solid" href="krikbuzz.html">View case study <span aria-hidden="true">↗</span></a>
-      <a href="https://krikbuzz.com/">Live app</a>
-      <a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a>
+    <section class="studio-hero" aria-labelledby="intro">
+  <div class="studio-intro">
+    <p class="eyebrow studio-kicker"><span class="location-mark" aria-hidden="true"></span> Bengaluru, India</p>
+    <h1 id="intro">Vivek<br>Sarathe<span>.</span></h1>
+    <p class="studio-role">Backend &amp; full-stack developer</p>
+    <p class="studio-description">I build real-time products and backend systems that keep working when things go wrong.</p>
+    <div class="actions studio-actions">
+      <a class="button solid" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
     </div>
+    <a class="studio-cp" href="#codeforces"><span>Competitive programmer</span><span aria-hidden="true">·</span><strong>1,230 peak rating</strong><span aria-hidden="true">↗</span></a>
   </div>
-  <div class="flagship-results">
-    <p class="results-label">Local load test</p>
-    <dl class="results-metrics">
-      <div><dt>Clients</dt><dd>50</dd></div>
-      <div><dt>p95 latency</dt><dd>28 ms</dd></div>
-      <div><dt>Missed events</dt><dd>0</dd></div>
-    </dl>
-    <p class="results-note">1,500 event deliveries · 24 Dec 2026</p>
-  </div>
-</article>
-  <div class="selected-grid">
-    <article id="showcase-store" class="featured-card commerce">
-      <p class="eyebrow">Live client project · Sole developer</p><h3>Sahuji Papad</h3>
-      <p>Commerce platform for a real business. Signed payment webhooks recover abandoned checkout; duplicate events cannot decrement inventory twice.</p>
-      <div class="proof-line"><strong>Payment integrity</strong><span>Razorpay → verified order → MongoDB transaction</span></div>
-      <div class="project-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div>
-      <p class="stack">React · Express · MongoDB · Razorpay</p>
-    </article>
-    <article id="showcase-cp" class="featured-card cp-puzzles">
-      <p class="eyebrow">Multiplayer product · Competitive programming</p><h3>CP Puzzles</h3>
-      <p>A mobile-first algorithm game with 55 reviewed puzzles and timed friend challenges. Versioned server-side grading and match-row locks protect retries and deadlines.</p>
-      <div class="proof-line"><strong>Match consistency</strong><span>Shared pack → transactional grading → saved verdict</span></div>
-      <div class="project-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div>
-      <p class="stack">React · TypeScript · Java · Spring Boot · PostgreSQL</p>
-    </article>
-  </div>
-  <section class="more-work" id="more-work" aria-labelledby="more-title">
-  <h3 id="more-title">More engineering projects</h3>
-  <div class="more-project-grid">
-    <article class="more-project-card recovery" id="showcase-recovery">
-      <p class="eyebrow">Backend reliability · Team project</p>
-      <h4>DevForge Recovery Console</h4>
-      <p>Crash-safe key rotation with recovery fixtures.</p>
-      <p class="mini-proof">Key state survives worker restarts.</p>
-      <div class="more-project-actions"><a class="button" href="devforge.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/devforge-key-identity-guard">Source</a></div>
-    </article>
-<article class="more-project-card rendering" id="showcase-shell">
-      <p class="eyebrow">Command-line tools · CodeCrafters</p>
-      <h4>Java Shell</h4>
-      <p>Unix-style shell with pipes, redirection and background jobs.</p>
-      <p class="mini-proof">Connects processes through stdin and stdout.</p>
-      <div class="more-project-actions"><a class="button" href="java-shell.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/shell-java">Source</a></div>
-    </article>
-<article class="more-project-card ai" id="showcase-yaml">
-      <p class="eyebrow">Applied AI · Team prototype</p>
-      <h4>YAML Multi-Agent Engine</h4>
-      <p>Agent workflows with tool routing and persistent context.</p>
-      <p class="mini-proof">Preserves execution history on failure.</p>
-      <div class="more-project-actions"><a class="button" href="yaml-engine.html">View walkthrough <span aria-hidden="true">↗</span></a><a href="https://github.com/viveksarathe/YAML-based-Multi-Agent-AI-orchestrator-Engine">Source</a></div>
+  <div class="studio-visual">
+    <article class="replay-preview replay-sketch" id="replay-preview" aria-labelledby="replay-preview-title">
+      <header class="sketch-caption">
+        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Durable event delivery</span></p>
+        <a href="krikbuzz.html">Case study <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="replay-board">
+        <div class="replay-paper">
+          <div class="paper-header"><span class="paper-title">Event log</span><span class="replay-indicator" id="preview-indicator">Offline</span></div>
+          <div class="replay-track" aria-label="Event sequence">
+            <div class="replay-row"><span class="row-label">Server</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div></div>
+            <div class="replay-row"><span class="row-label">Fan</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
+          </div>
+          <div class="paper-foot"><span id="preview-status" role="status">2 events to replay</span><span class="paper-arrow" aria-hidden="true">↻</span></div>
+        </div>
+        <button type="button" class="replay-button sketch-action" id="preview-action">Replay events <span aria-hidden="true">→</span></button>
+        <span class="art-label">Reconnect-safe delivery · Local simulation</span>
+      </div>
+      <p class="visual-caption"><span>India AI Open · Solo build</span><a href="https://krikbuzz.com/">Live project <span aria-hidden="true">↗</span></a></p>
     </article>
   </div>
 </section>
+<section id="projects" class="section studio-work" aria-labelledby="project-title">
+  <div class="studio-section-heading"><h2 id="project-title">Selected work<span>.</span></h2><a href="https://github.com/viveksarathe?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
+  <article id="showcase-krikbuzz" class="work-flagship">
+    <div class="work-flagship-copy">
+      <p class="eyebrow">Real-time reliability · Grounded AI · Solo build</p>
+      <h3><a href="krikbuzz.html">Krikbuzz Live <span aria-hidden="true">↗</span></a></h3>
+      <p>A failure-aware real-time system: atomic scoring, durable event recovery across server instances, and evidence-backed AI insights that do not block the scoring engine.</p>
+      <div class="work-links"><a href="krikbuzz.html">Case study</a><a href="https://krikbuzz.com/">Live app</a><a href="https://github.com/viveksarathe/krikbuzz-live/blob/main/docs/m3-load-fixed.json">Test report</a></div>
+    </div>
+    <div class="flagship-architecture"><div class="system-architecture"><span class="benchmark-label">Event delivery architecture</span><div class="system-flow" role="img" aria-label="Node.js simulator writes score and outbox atomically to PostgreSQL; Redis and WebSocket distribute live events."><div class="system-node"><strong>Node.js</strong><small>Ball simulator</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>PostgreSQL</strong><small>Atomic score + outbox</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>Redis / WS</strong><small>Live fan-out</small></div></div><p class="system-note">Durable replay from PostgreSQL · Separate grounded AI pipeline</p></div><div class="work-benchmark"><span class="benchmark-label">Documented local load test</span><dl><div><dt>Clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl><small>1,500 event deliveries · Dec 24, 2026</small></div></div>
+  </article>
+  <div class="studio-projects">
+    <article id="showcase-store" class="studio-project store-project">
+      <a class="project-art payment-art architecture-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
+        <div class="diagram-paper">
+          <div class="diagram-title"><span>Payment finalization</span><span>Idempotent</span></div>
+          <div class="system-flow" role="img" aria-label="Razorpay sends signed webhook to Express; verified payment finalizes order, stock and cart in MongoDB transaction."><div class="system-node"><strong>Razorpay</strong><small>Signed webhook</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>Express</strong><small>Verify payment</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>MongoDB</strong><small>Order + stock + cart</small></div></div>
+          <p class="system-note">↻ Duplicate event → no second stock deduction</p>
+        </div>
+        <span class="art-label">Payment integrity · Architecture</span>
+      </a>
+      <div class="studio-project-copy"><p class="eyebrow">Live client project</p><h3><a href="sahuji-papad.html">Sahuji Papad <span aria-hidden="true">↗</span></a></h3><p>Checkout callbacks and signed webhooks share one finalization path. A MongoDB transaction updates order, stock and cart together—even when payment notifications retry.</p><div class="work-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div><p class="work-stack">React · Node.js · MongoDB · Razorpay</p></div>
+    </article>
+    <article id="showcase-cp" class="studio-project puzzle-project">
+      <a class="project-art puzzle-art architecture-art" href="cp-puzzles.html" aria-label="Read the CP Puzzles multiplayer engineering case study">
+        <div class="diagram-paper">
+          <div class="diagram-title"><span>Match submission</span><span>55 reviewed puzzles</span></div>
+          <div class="system-flow" role="img" aria-label="Both players submit attempts; PostgreSQL match row is locked, deadline and retry are checked, then server grading saves verdict."><div class="system-node"><strong>Player A / B</strong><small>Submit attempt</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>Match row lock</strong><small>Deadline + retry check</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>Server grader</strong><small>Save verdict</small></div></div>
+          <p class="system-note">↻ Same attempt ID → return saved verdict</p>
+        </div>
+        <span class="art-label">Concurrency control · Architecture</span>
+      </a>
+      <div class="studio-project-copy"><p class="eyebrow">Concurrent multiplayer grading</p><h3><a href="cp-puzzles.html">CP Puzzles <span aria-hidden="true">↗</span></a></h3><p>PostgreSQL row locks serialize submissions and final reads. Versioned server-side grading, deadline checks and attempt IDs protect the match result from retries and finish races.</p><div class="work-links"><a href="cp-puzzles.html">Case study</a><a href="https://cp-puzzles.vercel.app/">Play</a><a href="https://github.com/viveksarathe/CP-Puzzle.com">Source</a></div><p class="work-stack">React · TypeScript · Spring Boot · PostgreSQL</p></div>
+    </article>
+  </div>
+  <section class="studio-more" id="more-work" aria-labelledby="more-title">
+    <h3 id="more-title">More projects</h3>
+    <div class="studio-project-list">
+      <article id="showcase-recovery"><div><h4><a href="devforge.html">DevForge Recovery Console</a></h4><p>Team project · Recovery before and after key commit; revoked devices stay blocked</p></div><a class="row-walkthrough" href="devforge.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-shell"><div><h4><a href="java-shell.html">Java Shell</a></h4><p>Java · Quote parsing, process pipelines, redirection and background jobs</p></div><a class="row-walkthrough" href="java-shell.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+      <article id="showcase-yaml"><div><h4><a href="yaml-engine.html">YAML Multi-Agent Engine</a></h4><p>Team prototype · YAML execution, context persistence and halting on step failure</p></div><a class="row-walkthrough" href="yaml-engine.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
 </section>
 <section id="about" class="section about" aria-labelledby="about-title">
   <div class="about-grid">
