@@ -1,6 +1,6 @@
 {
   "codeforces": {
-    "updatedAt": "2026-12-28T09:57:28.396Z",
+    "updatedAt": "2026-12-29T09:44:29.595Z",
     "current": 1163,
     "peak": 1230,
     "problemsSolved": 511,
@@ -254,8 +254,8 @@
     ]
   },
   "github": {
-    "updatedAt": "2026-12-28T09:57:28.396Z",
-    "repositories": 30,
+    "updatedAt": "2026-12-29T09:44:29.595Z",
+    "repositories": 31,
     "stars": 4,
     "languages": [
       {
@@ -272,7 +272,7 @@
       },
       {
         "name": "Java",
-        "count": 3
+        "count": 4
       },
       {
         "name": "CSS",
