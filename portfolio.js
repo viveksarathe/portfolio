@@ -103,9 +103,13 @@ function renderCodeforces(stats) {
   const { contests, updatedAt } = stats;
   for (const [id, value] of Object.entries({
     "cf-peak": stats.peak,
+    "hero-cf-peak": stats.peak,
     "cf-current": stats.current,
     "cf-contests": contests.length,
-  })) get(id).textContent = number.format(value);
+  })) {
+    const metric = get(id);
+    if (metric) metric.textContent = number.format(value);
+  }
   if (Number.isSafeInteger(stats.problemsSolved) && stats.problemsSolved >= 0) {
     const solved = number.format(stats.problemsSolved);
     get("cf-solved").textContent = solved;
@@ -286,6 +290,9 @@ worldCard?.addEventListener("pointerleave", () => {
 if ("IntersectionObserver" in window) {
   const reveals = document.querySelectorAll([
     ".section-header",
+    ".studio-section-heading",
+    ".work-flagship",
+    ".studio-project",
     ".project-demos",
     "#codeforces .metrics",
     "#codeforces .trend",
