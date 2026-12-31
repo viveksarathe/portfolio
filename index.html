@@ -13,54 +13,64 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="home.css">
+  <meta name="theme-color" content="#191d18">
   <script type="module" src="portfolio.js"></script>
 </head>
 <body class="studio-home">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap top-inner">
-      <a class="wordmark" href="./">VIVEK SARATHE</a>
-      <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#about">About</a><a href="https://viveksarathe.cv/">Résumé</a><a href="https://github.com/viveksarathe">GitHub</a><a class="nav-contact" href="mailto:senv9098@gmail.com">Contact</a></nav>
+      <a class="wordmark" href="./">Vivek Sarathe</a>
+      <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#about">About</a><a href="https://viveksarathe.cv/">Résumé</a><a href="#codeforces">Codeforces</a><a class="nav-contact" href="#contact">Contact</a></nav>
     </div>
   </header>
-  <main class="wrap">
-    <section class="studio-hero" aria-labelledby="intro">
+  <main id="main">
+    <div class="intro-stage">
+    <section class="studio-hero wrap" aria-labelledby="intro">
   <div class="studio-intro">
     <p class="eyebrow studio-kicker"><span class="location-mark" aria-hidden="true"></span> Bengaluru, India</p>
-    <h1 id="intro">Vivek<br>Sarathe<span>.</span></h1>
+    <h1 id="intro">Vivek <em>Sarathe</em></h1>
     <p class="studio-role">Backend &amp; full-stack developer</p>
     <p class="studio-description">I build real-time products and backend systems that keep working when things go wrong.</p>
+    <a class="studio-cp" href="#codeforces"><span class="cp-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Codeforces</span><strong><span id="hero-cf-peak">1,230</span> peak rating</strong><span aria-hidden="true">↗</span></a>
     <div class="actions studio-actions">
       <a class="button solid" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
       <a class="button" href="https://viveksarathe.cv/">Résumé <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="studio-cp" href="#codeforces"><span>Competitive programmer</span><span aria-hidden="true">·</span><strong>1,230 peak rating</strong><span aria-hidden="true">↗</span></a>
   </div>
   <div class="studio-visual">
     <article class="replay-preview replay-sketch" id="replay-preview" aria-labelledby="replay-preview-title">
       <header class="sketch-caption">
-        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Durable event delivery</span></p>
+        <p><strong id="replay-preview-title">Krikbuzz Live</strong><span>Interactive demo</span></p>
         <a href="krikbuzz.html">Case study <span aria-hidden="true">↗</span></a>
       </header>
       <div class="replay-board">
         <div class="replay-paper">
-          <div class="paper-header"><span class="paper-title">Event log</span><span class="replay-indicator" id="preview-indicator">Offline</span></div>
+          <div class="paper-header"><span class="paper-title">Event replay</span><span class="replay-indicator" id="preview-indicator">Offline</span></div>
           <div class="replay-track" aria-label="Event sequence">
             <div class="replay-row"><span class="row-label">Server</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div></div>
-            <div class="replay-row"><span class="row-label">Fan</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
+            <div class="replay-row"><span class="row-label">Fan device</span><div class="event-sequence"><span>21</span><span>22</span><span>23</span><span class="event-missing" id="event24">–</span><span class="event-missing" id="event25">–</span></div></div>
           </div>
           <div class="paper-foot"><span id="preview-status" role="status">2 events to replay</span><span class="paper-arrow" aria-hidden="true">↻</span></div>
         </div>
         <button type="button" class="replay-button sketch-action" id="preview-action">Replay events <span aria-hidden="true">→</span></button>
-        <span class="art-label">Reconnect-safe delivery · Local simulation</span>
+        <span class="art-label">Local simulation</span>
       </div>
       <p class="visual-caption"><span>India AI Open · Solo build</span><a href="https://krikbuzz.com/">Live project <span aria-hidden="true">↗</span></a></p>
     </article>
   </div>
 </section>
+    </div>
+    <div class="wrap content-wrap">
 <section id="projects" class="section studio-work" aria-labelledby="project-title">
-  <div class="studio-section-heading"><h2 id="project-title">Selected work<span>.</span></h2><a href="https://github.com/viveksarathe?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
-  <article id="showcase-krikbuzz" class="work-flagship">
+  <div class="studio-section-heading"><h2 id="project-title">Selected work</h2><a href="https://github.com/viveksarathe?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
+  <nav class="project-index" aria-label="Jump to a featured project">
+    <a href="#showcase-krikbuzz"><span class="route-stop" aria-hidden="true"></span><strong>Krikbuzz Live</strong><span>Real-time scoring</span></a>
+    <a href="#showcase-store"><span class="route-stop" aria-hidden="true"></span><strong>Sahuji Papad</strong><span>Payment integrity</span></a>
+    <a href="#showcase-cp"><span class="route-stop" aria-hidden="true"></span><strong>CP Puzzles</strong><span>Multiplayer grading</span></a>
+  </nav>
+  <article id="showcase-krikbuzz" class="work-flagship" tabindex="-1">
     <div class="work-flagship-copy">
       <p class="eyebrow">Real-time reliability · Grounded AI · Solo build</p>
       <h3><a href="krikbuzz.html">Krikbuzz Live <span aria-hidden="true">↗</span></a></h3>
@@ -70,18 +80,14 @@
     <div class="flagship-architecture"><div class="system-architecture"><span class="benchmark-label">Event delivery architecture</span><div class="system-flow" role="img" aria-label="Node.js simulator writes score and outbox atomically to PostgreSQL; Redis and WebSocket distribute live events."><div class="system-node"><strong>Node.js</strong><small>Ball simulator</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>PostgreSQL</strong><small>Atomic score + outbox</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>Redis / WS</strong><small>Live fan-out</small></div></div><p class="system-note">Durable replay from PostgreSQL · Separate grounded AI pipeline</p></div><div class="work-benchmark"><span class="benchmark-label">Documented local load test</span><dl><div><dt>Clients</dt><dd>50</dd></div><div><dt>p95 latency</dt><dd>28 ms</dd></div><div><dt>Missed events</dt><dd>0</dd></div></dl><small>1,500 event deliveries · Dec 24, 2026</small></div></div>
   </article>
   <div class="studio-projects">
-    <article id="showcase-store" class="studio-project store-project">
-      <a class="project-art payment-art architecture-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
-        <div class="diagram-paper">
-          <div class="diagram-title"><span>Payment finalization</span><span>Idempotent</span></div>
-          <div class="system-flow" role="img" aria-label="Razorpay sends signed webhook to Express; verified payment finalizes order, stock and cart in MongoDB transaction."><div class="system-node"><strong>Razorpay</strong><small>Signed webhook</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node system-core"><strong>Express</strong><small>Verify payment</small></div><span class="system-arrow" aria-hidden="true">→</span><div class="system-node"><strong>MongoDB</strong><small>Order + stock + cart</small></div></div>
-          <p class="system-note">↻ Duplicate event → no second stock deduction</p>
-        </div>
-        <span class="art-label">Payment integrity · Architecture</span>
+    <article id="showcase-store" class="studio-project store-project" tabindex="-1">
+      <a class="project-art storefront-art" href="sahuji-papad.html" aria-label="Read the Sahuji Papad payment integrity case study">
+        <img src="sahuji-storefront.webp" alt="Sahuji Papad storefront and product catalogue" width="840" height="546" loading="lazy">
+        <span class="art-label">Storefront preview <span aria-hidden="true">↗</span></span>
       </a>
       <div class="studio-project-copy"><p class="eyebrow">Live client project</p><h3><a href="sahuji-papad.html">Sahuji Papad <span aria-hidden="true">↗</span></a></h3><p>Checkout callbacks and signed webhooks share one finalization path. A MongoDB transaction updates order, stock and cart together—even when payment notifications retry.</p><div class="work-links"><a href="sahuji-papad.html">Case study</a><a href="https://sahujipapad.com/">Live store</a><a href="https://github.com/viveksarathe/sahujipapad/pull/7">Tests</a></div><p class="work-stack">React · Node.js · MongoDB · Razorpay</p></div>
     </article>
-    <article id="showcase-cp" class="studio-project puzzle-project">
+    <article id="showcase-cp" class="studio-project puzzle-project" tabindex="-1">
       <a class="project-art puzzle-art architecture-art" href="cp-puzzles.html" aria-label="Read the CP Puzzles multiplayer engineering case study">
         <div class="diagram-paper">
           <div class="diagram-title"><span>Match submission</span><span>55 reviewed puzzles</span></div>
@@ -101,31 +107,6 @@
       <article id="showcase-yaml"><div><h4><a href="yaml-engine.html">YAML Multi-Agent Engine</a></h4><p>Team prototype · YAML execution, context persistence and halting on step failure</p></div><a class="row-walkthrough" href="yaml-engine.html">Walkthrough <span aria-hidden="true">↗</span></a></article>
     </div>
   </section>
-</section>
-<section id="about" class="section about" aria-labelledby="about-title">
-  <div class="about-grid">
-    <div class="about-bio">
-      <h2 id="about-title">About me</h2>
-      <p>I build full-stack applications with a focus on reliable backend systems, from real-time event delivery to payment integrity and concurrent requests.</p>
-      <div class="about-education">
-        <strong>IIT Madras</strong>
-        <span>Data Science and Applications · Expected 2029</span>
-      </div>
-      <div class="about-links">
-        <a class="button" href="https://viveksarathe.cv/">View résumé <span aria-hidden="true">↗</span></a>
-        <a href="#codeforces">Competitive programming</a>
-        <a href="#timeline">My journey</a>
-      </div>
-    </div>
-    <div class="about-tools">
-      <h3>Technical skills</h3>
-      <dl class="skill-list">
-        <div><dt>Languages</dt><dd>JavaScript, TypeScript, Java, Python, C++, SQL</dd></div>
-        <div><dt>Development</dt><dd>React, Node.js, Spring Boot, WebSocket</dd></div>
-        <div><dt>Data &amp; tools</dt><dd>PostgreSQL, MongoDB, Redis, Git</dd></div>
-      </dl>
-    </div>
-  </div>
 </section>
 <section id="codeforces" class="section" aria-labelledby="cf-title">
       <div class="section-header">
@@ -180,6 +161,31 @@
       <p class="source" id="cf-source">Codeforces snapshot · 27 Dec 2026</p>
     </section>
 
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div class="about-bio">
+      <h2 id="about-title">About me</h2>
+      <p>I build full-stack applications with a focus on reliable backend systems, from real-time event delivery to payment integrity and concurrent requests.</p>
+      <div class="about-education">
+        <strong>IIT Madras</strong>
+        <span>Data Science and Applications · Expected 2029</span>
+      </div>
+      <div class="about-links">
+        <a class="button" href="https://viveksarathe.cv/">View résumé <span aria-hidden="true">↗</span></a>
+        <a href="#codeforces">Competitive programming</a>
+        <a href="#timeline">My journey</a>
+      </div>
+    </div>
+    <div class="about-tools">
+      <h3>Technical skills</h3>
+      <dl class="skill-list">
+        <div><dt>Languages</dt><dd>JavaScript, TypeScript, Java, Python, C++, SQL</dd></div>
+        <div><dt>Development</dt><dd>React, Node.js, Spring Boot, WebSocket</dd></div>
+        <div><dt>Data &amp; tools</dt><dd>PostgreSQL, MongoDB, Redis, Git</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
     <section id="timeline" class="section timeline" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Timeline</h2>
       <ul class="timeline-highlights">
@@ -409,6 +415,7 @@
       </dl>
       <p class="source">ShowProof report snapshot · 13 Dec 2026</p>
     </section>
+    </div>
   </main>
   <footer class="footer" id="contact" aria-labelledby="contact-title">
     <div class="wrap footer-inner">
